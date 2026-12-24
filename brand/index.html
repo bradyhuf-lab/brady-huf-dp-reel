@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Brand Guide · Brady Huf</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<style>
+/* Brand guide for reel.huf.media. Built with the site's own tokens. Full written guide: BRAND.md */
+:root {
+  --ink: #0a0a0a; --ink-2: #151515; --line: rgba(244, 241, 234, .14);
+  --fg: #f4f1ea; --muted: #8d8a83; --paper: #ece8df;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --gutter: clamp(16px, 3vw, 40px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+.wrap { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: .85em; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 18px; }
+.brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; }
+
+.intro { padding-block: clamp(40px, 8vw, 120px) clamp(48px, 7vw, 100px); display: grid; gap: 14px; }
+.intro h1 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(4.5rem, 17.6vw, 21rem); line-height: .78; letter-spacing: -0.01em; }
+.intro h1 span { display: inline-block; }
+@media (max-width: 700px) { .intro h1 { font-size: 27vw; } .intro h1 span { display: block; } }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 48px) clamp(64px, 9vw, 120px); display: grid; gap: clamp(20px, 3vw, 36px); }
+.part-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 4vw, 64px); align-items: start; }
+@media (max-width: 800px) { .part-head { grid-template-columns: 1fr; } }
+.part-head h2 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 9vw, 9rem); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty; }
+
+.tiles { display: grid; gap: 2px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.tile { background: var(--ink-2); padding: clamp(16px, 2vw, 24px); display: grid; gap: 10px; align-content: start; min-width: 0; }
+.tile b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; }
+.tile p:not(.label) { color: var(--fg); max-width: 40ch; }
+
+/* Identity */
+.marks { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2px; }
+@media (max-width: 700px) { .marks { grid-template-columns: 1fr; } }
+.mark { background: var(--ink-2); padding: clamp(24px, 4vw, 56px); display: grid; gap: 16px; align-content: space-between; min-height: 240px; }
+.mark .word { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1; font-size: clamp(3rem, 8vw, 7rem); }
+.mark.paper { background: var(--paper); color: var(--ink); }
+.mark.paper .label { color: #6b675f; }
+.mark img { width: 96px; height: 96px; display: block; }
+
+/* Color */
+.swatches { display: grid; gap: 2px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.sw { display: grid; grid-template-rows: 140px auto; background: var(--ink-2); }
+.sw .chip { border-bottom: 1px solid var(--line); }
+.sw div:last-child { padding: 14px; display: grid; gap: 4px; }
+.sw b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1; }
+
+/* Type */
+.spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2px; }
+@media (max-width: 800px) { .spec { grid-template-columns: 1fr; } }
+.spec > div { background: var(--ink-2); padding: clamp(16px, 2.4vw, 32px); display: grid; gap: 8px; align-content: start; min-width: 0; }
+.spec .sample { overflow-wrap: anywhere; }
+.s-display { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(3rem, 9vw, 8rem); line-height: .8; }
+.s-body { font-size: clamp(1.1rem, 2.2vw, 2rem); line-height: 1.28; letter-spacing: -0.015em; max-width: 30ch; }
+.s-mono { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Components */
+.demo { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 800px) { .demo { grid-template-columns: 1fr; } }
+.demo > div { background: var(--ink-2); padding: clamp(16px, 2.4vw, 32px); display: grid; gap: 16px; align-content: start; min-width: 0; }
+.outlined { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 8vw, 7rem); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.q { margin: 0; display: grid; gap: 14px; }
+.q blockquote { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.5rem); line-height: 1.28; letter-spacing: -0.015em; max-width: 40ch; }
+.q figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.q figcaption b { color: var(--fg); font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+.spec b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; }
+.card { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.card .media { position: relative; aspect-ratio: 9 / 16; background: var(--ink); overflow: hidden; }
+.card .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card .media span { position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; background: var(--fg); color: var(--ink); padding: 6px 9px 5px; }
+.card figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1; }
+
+/* Rules */
+.rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px; }
+@media (max-width: 700px) { .rules { grid-template-columns: 1fr; } }
+.rules > div { background: var(--ink-2); padding: clamp(16px, 2.4vw, 32px); display: grid; gap: 14px; align-content: start; }
+.rules ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+
+footer { background: var(--paper); color: var(--ink); padding-block: clamp(48px, 7vw, 96px) max(24px, env(safe-area-inset-bottom, 0px)); }
+footer .label { color: #6b675f; }
+.big-mail { display: block; margin: 12px 0 clamp(40px, 6vw, 72px); text-decoration: none; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 12.4vw, 15rem); line-height: .82; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(10,10,10,.2); padding-top: 18px; }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <span class="brand">Brady Huf</span>
+  <span class="label">Brand guide · reel.huf.media</span>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <div class="meta"><span class="label">Photo + Video</span><span class="label">Written guide: BRAND.md</span></div>
+    <h1><span>Brand</span> <span>Guide</span></h1>
+  </section>
+
+  <section class="part wrap" aria-labelledby="pos">
+    <div class="part-head">
+      <h2 id="pos">Position</h2>
+      <p class="lede">Content Expansion Shooter. An extra shooter on the production who gets a lot more content out of the same shoot, for social media and other uses, without bothering motion or stills.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="label">The outcome</span><b>More content</b><p>More photo and video from the same shoot, for social and other uses.</p></div>
+      <div class="tile"><span class="label">The how</span><b>Shadow shooting</b><p>Working behind the stills/photo team and the video/motion team.</p></div>
+      <div class="tile"><span class="label">The promise</span><b>No friction</b><p>Motion and stills keep their pace. Nobody gets pulled off their work.</p></div>
+      <div class="tile"><span class="label">Proof</span><b>Chevy Fleet</b><p>The case study, plus the Assistant Director's quote on set.</p></div>
+    </div>
+  </section>
+
+  <section class="part wrap" aria-labelledby="id">
+    <div class="part-head">
+      <h2 id="id">Identity</h2>
+      <p class="lede">The wordmark is the logo: BRADY HUF in Big Shoulders Display 900, all caps. The BH monogram is for icons.</p>
+    </div>
+    <div class="marks">
+      <div class="mark"><span class="word">Brady Huf</span><span class="label">Wordmark · Bone on Ink</span></div>
+      <div class="mark"><img src="../favicon-192.png" alt="BH monogram"><span class="label">Monogram · favicon + app icon</span></div>
+      <div class="mark paper"><span class="word">Brady Huf</span><span class="label">Wordmark · Ink on Paper (footer)</span></div>
+      <div class="mark"><span class="s-mono">Photo + Video</span><span class="label">Descriptor · brady@huf.media</span></div>
+    </div>
+  </section>
+
+  <section class="part wrap" aria-labelledby="color">
+    <div class="part-head">
+      <h2 id="color">Color</h2>
+      <p class="lede">One dark look. No accent color and no light mode: the footage supplies the color.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div><b>Ink</b><span class="label">#0A0A0A · background</span></div></div>
+      <div class="sw"><div class="chip" style="background:#151515"></div><div><b>Ink 2</b><span class="label">#151515 · tiles, boxes</span></div></div>
+      <div class="sw"><div class="chip" style="background:#f4f1ea"></div><div><b>Bone</b><span class="label">#F4F1EA · type</span></div></div>
+      <div class="sw"><div class="chip" style="background:#8d8a83"></div><div><b>Muted</b><span class="label">#8D8A83 · labels</span></div></div>
+      <div class="sw"><div class="chip" style="background:#ece8df"></div><div><b>Paper</b><span class="label">#ECE8DF · footer</span></div></div>
+      <div class="sw"><div class="chip" style="background:#6b675f"></div><div><b>Paper label</b><span class="label">#6B675F · labels on Paper</span></div></div>
+    </div>
+  </section>
+
+  <section class="part wrap" aria-labelledby="type">
+    <div class="part-head">
+      <h2 id="type">Type</h2>
+      <p class="lede">Three Google Fonts, each with one job. Display is always uppercase. Labels are always mono, uppercase and widely tracked.</p>
+    </div>
+    <div class="spec">
+      <div><span class="label">Display</span><b>Big Shoulders Display</b><span class="label">700 · 800 · 900 · uppercase · line-height .78–1</span></div>
+      <div><p class="sample s-display">Social Reel</p></div>
+      <div><span class="label">Body</span><b>Schibsted Grotesk</b><span class="label">400 · 500 · 16px / 1.5</span></div>
+      <div><p class="sample s-body">Every setup the main teams built became more content for the brand.</p></div>
+      <div><span class="label">Labels</span><b>DM Mono</b><span class="label">400 · 500 · 0.72rem · tracking 0.14em</span></div>
+      <div><p class="sample s-mono">Video · 4 spots &nbsp; 9:16</p></div>
+    </div>
+  </section>
+
+  <section class="part wrap" aria-labelledby="parts">
+    <div class="part-head">
+      <h2 id="parts">Pieces</h2>
+      <p class="lede">The building blocks every page reuses: outlined section titles with a two-label meta row, quotes, vertical video cards and stills.</p>
+    </div>
+    <div class="demo">
+      <div>
+        <span class="label">Section title</span>
+        <div>
+          <p class="outlined">GM Fleet</p>
+          <div class="meta" style="margin-top:6px"><span class="label">Photo + Video</span><span class="label">Stills</span></div>
+        </div>
+        <p class="label">Display 800 · transparent fill · 1.5px Bone stroke</p>
+      </div>
+      <div>
+        <span class="label">Quote</span>
+        <figure class="q">
+          <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
+          <figcaption><b>Autumn Spadaro</b> · Assistant Director</figcaption>
+        </figure>
+        <p class="label">Word for word · Name bold · role after the dot</p>
+      </div>
+      <div>
+        <span class="label">Video card · 9:16</span>
+        <div class="cards">
+          <figure class="card"><div class="media"><img src="../media/farmers-market.jpg" alt="Farmers Market poster"><span>Play with sound</span></div><figcaption><h3>Farmers Market</h3><span class="label">0:14</span></figcaption></figure>
+          <figure class="card"><div class="media"><img src="../media/fishing.jpg" alt="Fishing poster"></div><figcaption><h3>Fishing</h3><span class="label">0:15</span></figcaption></figure>
+        </div>
+        <p class="label">Muted loop on page · full export with sound in viewer</p>
+      </div>
+      <div>
+        <span class="label">Stills</span>
+        <div class="cards">
+          <img src="../media/photos/1200/fleet-05.jpg" alt="White Silverado parked below quarry walls" style="width:100%;display:block">
+          <img src="../media/photos/1200/fleet-11.jpg" alt="Close-up of a Silverado grille and headlight" style="width:100%;display:block">
+        </div>
+        <p class="label">2px gaps · square corners · 800/1200/1800/3200px exports</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part wrap" aria-labelledby="rules">
+    <div class="part-head">
+      <h2 id="rules">Rules</h2>
+      <p class="lede">Lead with footage. Keep copy to labels and a short paragraph. Use + for "and" and · as a separator.</p>
+    </div>
+    <div class="rules">
+      <div>
+        <span class="label">Do</span>
+        <ul>
+          <li>Ink background, Bone type, everywhere.</li>
+          <li>Run work edge to edge with a <code>clamp(16px, 3vw, 40px)</code> gutter and 2px gaps.</li>
+          <li>Write case studies in first person, plain and factual.</li>
+          <li>Lead the pitch with more content from the same shoot, without bothering motion or stills.</li>
+          <li>Give every photo descriptive alt text.</li>
+          <li>Respect reduced motion: no autoplay, no zooms.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Don't</span>
+        <ul>
+          <li>Add colors, accent tints or a light theme.</li>
+          <li>Round corners, add drop shadows or frame footage in boxes.</li>
+          <li>Set display type in lowercase or sentence case.</li>
+          <li>Edit or paraphrase a testimonial.</li>
+          <li>Lead with "shadow shooting". It's the how, not the headline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="label">Booking + inquiries</p>
+  <a class="big-mail" href="mailto:brady@huf.media">brady@huf.media</a>
+  <div class="foot">
+    <span class="label">© 2026 Brady Huf</span>
+    <span class="label">Brand guide</span>
+  </div>
+</footer>
+
+</body>
+</html>
