@@ -21,7 +21,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
 - **Proof on the site:** the Chevy Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
-- Working name. Say "content expansion shooter" in copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
+- Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
 ### Wordmark
 - `BRADY HUF`, set in **Big Shoulders Display 900**, all caps, letter-spacing `0.02em`, line-height `1`.
