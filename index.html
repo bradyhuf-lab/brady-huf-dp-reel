@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
 <style>
 /* A wall of vertical clips fills the first screen, giant type sits on the footage,
-   work follows in full-width bands, and the page ends on an inverted paper footer. Single dark look by design. */
+   work follows in full-width bands, and the page ends on an ink footer with a cutout portrait. Single dark look by design. */
 :root {
   --ink: #0a0a0a;
   --ink-2: #151515;
@@ -52,7 +52,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--ink); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--ink);
@@ -76,20 +76,18 @@ a, button { touch-action: manipulation; }
   font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
 }
 
-/* Header: one translucent layer that fades out at its lower edge. It turns to paper over the footer. */
+/* Header: the only gradient at the top of the page. It starts as solid page ink, so it meets the overscroll area without an edge,
+   and eases out over the footage. No backdrop-filter or mask: browsers composite those apart from the header, and the layer can
+   slip out of place during the overscroll bounce. It turns to paper over the footer. */
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
   color: var(--fg); pointer-events: none; transition: color .25s;
 }
-.top::before, .top::after {
-  content: ""; position: absolute; inset: 0 0 -32px; z-index: -1; transition: opacity .25s;
-  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
-}
-.top::before { background: linear-gradient(to bottom, rgba(10,10,10,.66), rgba(10,10,10,.4) 65%, rgba(10,10,10,0)); }
-.top::after { background: linear-gradient(to bottom, rgba(236,232,223,.94), rgba(236,232,223,.7) 65%, rgba(236,232,223,0)); opacity: 0; }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .25s; }
+.top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
 .top.on-paper::before { opacity: 0; }
 .top.on-paper::after { opacity: 1; }
@@ -108,18 +106,16 @@ a, button { touch-action: manipulation; }
   .top nav a:hover, .link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 }
 
-/* Footer: inverted paper */
-footer { background: var(--paper); color: var(--ink); padding-block: clamp(64px, 8vw, 120px) max(16px, env(safe-area-inset-bottom, 0px)); }
-footer .label { color: var(--paper-label); }
-footer :focus-visible { outline-color: var(--ink); }
+/* Footer: stays on ink, so the portrait dissolves into the page */
+footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom, 0px)); }
 .big-mail {
   display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(2.4rem, 13.4vw, 17rem); line-height: .84; letter-spacing: -0.015em;
 }
 .big-mail:active { transform: scale(.985); }
-@media (hover: hover) { .big-mail:hover { color: transparent; -webkit-text-stroke: 1.5px var(--ink); } }
-.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(10,10,10,.2); padding-top: 8px; }
+@media (hover: hover) { .big-mail:hover { color: transparent; -webkit-text-stroke: 1.5px var(--fg); } }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; }
 .foot > * { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 
 /* Hero: a wall of vertical frames with the title sitting on the footage */
@@ -234,7 +230,28 @@ footer :focus-visible { outline-color: var(--ink); }
 .strip-foot > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
 
 .hero { --h1: 8.7vw; --h1-phone: 22.6vw; }
-@media (max-width: 700px) { .top nav a:not(.mail) { display: none; } }
+
+/* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
+.menu { display: contents; }
+.menu-btn { display: none; }
+@media (max-width: 700px) {
+  .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
+  .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+  .menu-btn i { width: 22px; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
+  .menu-open .menu-btn i:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .menu {
+    position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) var(--gutter) 32px; background: var(--ink); pointer-events: auto;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s;
+  }
+  .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+  .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+}
+
+/* These titles have a label above them, so they stop lower to keep it clear of the header. */
+#fleet { scroll-margin-top: 32px; }
+@media (max-width: 860px) { #about { scroll-margin-top: 32px; } }
 
 /* Chevy Fleet: a secondary section. Title, proof and link sit beside four small clips, with the stills strip below. */
 .feature-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -254,7 +271,7 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 860px) { .feature-top { grid-template-columns: minmax(0, 1fr); } }
 
 /* On set: what I do, in one read */
-.on-set { padding-top: clamp(72px, 9vw, 136px); }
+.on-set { padding-bottom: var(--band); }
 .on-set h2 { margin: 0; font-family: var(--body); font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .on-set h2 + p { margin: clamp(20px, 2vw, 28px) 0 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.008em; color: var(--muted); max-width: 52ch; text-wrap: pretty; }
 
@@ -292,8 +309,20 @@ footer :focus-visible { outline-color: var(--ink); }
 
 .case-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-weight: 500; text-decoration: none; }
 
-.me-row { display: grid; grid-template-columns: clamp(130px, 24vw, 340px) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
-.me { display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343; object-fit: cover; background: #fff; outline: 1px solid rgba(244, 241, 234, .28); outline-offset: -1px; }
+.me-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 42vw, 640px); gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+/* A faint warm light behind the head separates dark hair from the ink. The jacket fades out at the sides and base. */
+.me-frame { order: 1; position: relative; isolation: isolate; }
+.me-frame::before { content: ""; position: absolute; inset: -6% -12% 0; z-index: -1; background: radial-gradient(closest-side, rgba(244, 241, 234, .2), rgba(244, 241, 234, .07) 55%, transparent); }
+.me {
+  display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343;
+  -webkit-mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); mask-composite: intersect;
+}
+@media (max-width: 700px) {
+  .me-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .me-frame { order: 0; width: min(100%, 420px); margin-inline: auto; }
+  .me-row > :last-child { position: relative; margin-top: -40px; }
+}
 .me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -350,7 +379,7 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
-  .top::before, .top::after { bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; }
+  .top::before, .top::after { bottom: 0; }
   .top::before { background: var(--ink); }
   .top::after { background: var(--paper); }
   .vw-scrim { background: var(--ink); }
@@ -369,8 +398,13 @@ footer :focus-visible { outline-color: var(--ink); }
 <header class="top wrap">
   <span class="brand">Brady Huf</span>
   <nav aria-label="Main">
-    <a class="press" href="#mitsu">Mitsubishi</a>
-    <a class="press" href="#fleet">Chevy Fleet</a>
+    <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <a class="press" href="#mitsu">Mitsubishi</a>
+      <a class="press" href="#fleet">Chevy Fleet</a>
+      <a class="press" href="#kit">Kit</a>
+      <a class="press" href="#about">About</a>
+    </div>
     <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   </nav>
 </header>
@@ -387,14 +421,6 @@ footer :focus-visible { outline-color: var(--ink); }
     <div class="hero-text wrap">
       <p class="label">Photo + Video</p>
       <h1 id="hero-title"><span>Content</span> <span>Expansion</span> <span>Shooter</span></h1>
-    </div>
-  </section>
-
-  <section class="on-set wrap split" aria-labelledby="on-set">
-    <p class="label">On set</p>
-    <div>
-      <h2 id="on-set">What is a Content Expansion Shooter?</h2>
-      <p>As a content expansion shooter, I am a self-contained, one-person unit alongside motion and stills without ever slowing down the schedule. While the primary crew focuses on the hero spot, I capture the extra video and photography they don't have time to grab: vertical social cuts, platform-ready stills, and client requests that usually wouldn't fit into the schedule. Same shoot day, zero friction on set, up to 3× the finished assets for the client.</p>
     </div>
   </section>
 
@@ -539,17 +565,25 @@ footer :focus-visible { outline-color: var(--ink); }
       </article>
     </div>
   </section>
+
+  <section class="on-set wrap split" aria-labelledby="about">
+    <p class="label">On set</p>
+    <div>
+      <h2 id="about">What is a Content Expansion Shooter?</h2>
+      <p>As a content expansion shooter, I am a self-contained, one-person unit alongside motion and stills without ever slowing down the schedule. While the primary crew focuses on the hero spot, I capture the extra video and photography they don't have time to grab: vertical social cuts, platform-ready stills, and client requests that usually wouldn't fit into the schedule. Same shoot day, zero friction on set, up to 3× the finished assets for the client.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
   <div class="me-row">
-    <img class="me" src="media/brady-600.jpg" srcset="media/brady-600.jpg 600w, media/brady-1156.jpg 1156w" sizes="(max-width: 560px) 130px, 24vw" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343">
+    <div class="me-frame"><img class="me" src="media/brady-cutout-640.webp" srcset="media/brady-cutout-640.webp 640w, media/brady-cutout-1156.webp 1156w" sizes="(max-width: 700px) min(92vw, 420px), clamp(300px, 42vw, 640px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343"></div>
     <div>
       <p class="me-name">Brady Huf</p>
       <p class="label">Photo + Video · Content Expansion Shooter</p>
     </div>
   </div>
-  <p class="label">Booking + inquiries</p>
+  <p class="label">Bookings</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
@@ -1236,13 +1270,21 @@ footer :focus-visible { outline-color: var(--ink); }
   document.getElementById("q-next").addEventListener("click", () => pickQuote(qi + 1));
   new IntersectionObserver(([e]) => words.classList.toggle("live", e.isIntersecting), { threshold: 0.4 }).observe(words);
 
-  // Header turns from ink glass to paper glass while the footer is under it.
-  const top_ = document.querySelector(".top");
-  const footer = document.querySelector("footer");
-  const paintHeader = () => top_.classList.toggle("on-paper", footer.getBoundingClientRect().top < 30);
-  addEventListener("scroll", paintHeader, { passive: true });
-  addEventListener("resize", paintHeader);
-  paintHeader();
+  // Phone menu: the page behind is inert and locked while the sheet is open.
+  const header = document.querySelector(".top"), menuBtn = document.querySelector(".menu-btn");
+  function setMenu(open) {
+    if (open === header.classList.contains("menu-open")) return;
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    document.querySelectorAll("body > :is(main, footer)").forEach((el) => { el.inert = open; });
+  }
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
   // iOS Safari only applies :active on touch-down when a touchstart listener exists.
   document.addEventListener("touchstart", () => {}, { passive: true });
 </script>

@@ -96,7 +96,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
-- **Page order:** glass header → hero wall → on-set blurb (homepage) → quote or numbers → work bands → Paper footer with the big email.
+- **Page order:** glass header → hero wall → quote or numbers → work bands → kit and on-set blurb (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
 - **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16 · Plays with sound`).
 - **Reading rows** are two columns: mono label in the left third, text in the right two thirds. One column under 860px.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
@@ -142,7 +142,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Glass
 - Glass is for things that **float over footage or scrolling content**: the header, viewer controls and play buttons. Controls are pills or circles, at least **44px** tall.
-- The header has no bar and no border. Its blur and tint fade out at the lower edge, and it turns to Paper glass over the footer.
+- The header has no bar and no border. Its blur and tint fade out at the lower edge, and it turns to Paper glass over a Paper footer.
 - Never put glass on glass, and never use it for text blocks or footage.
 
 ### Touch
