@@ -92,7 +92,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 ## 4. Layout
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
-- **2px gaps** between photos and homepage video tiles. The 10-clip case-study grid gets wider gutters: `clamp(12px, 2vw, 32px)`, rows `clamp(32px, 4.4vw, 72px)`.
+- **2px gaps** between photos and homepage video tiles; `clamp(20px, 2vw, 32px)` between chapters in the stills strip. The 10-clip case-study grid gets wider gutters: `clamp(12px, 2vw, 32px)`, rows `clamp(32px, 4.4vw, 72px)`.
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
@@ -115,8 +115,10 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Stills
 - Exported from the full-res graded files at **800 / 1200 / 1800 / 3200px wide**, saved to `media/photos/<width>/<file>.jpg`.
-- Shown in **justified rows, never cropped**: rows of 3, with a row of 4 absorbing any remainder, so the wall always ends flush. Phones: rows of 2, opening on one full-width frame when the count is odd.
-- The case study groups its stills by vehicle and location (`group` in `PHOTOS`). The viewer still swipes through all of them.
+- Shown in **one horizontal strip, never cropped**: equal-height frames (`48svh`, 240–640px) that run off both screen edges, with a half-seen frame signaling more. Same strip on both pages, about one screen tall in total.
+- Browse by mouse drag, swipe, trackpad, arrow keys or the prev/next buttons. It never moves on its own and never captures vertical scrolling. A counter (`01–04 / 41`) and a 1px bar show position.
+- Hover lifts a frame 16px and shows its caption over a dark fade. A drag never opens a photo.
+- The case study groups its stills by vehicle and location (`group` in `PHOTOS`). Each group is a chapter with a jump link above the strip and a wider gap in it. The viewer still swipes through all of them.
 - Every photo gets descriptive alt text (what's in the frame, e.g. "White Silverado parked below quarry walls"). It doubles as the caption in the viewer.
 
 ### Viewer

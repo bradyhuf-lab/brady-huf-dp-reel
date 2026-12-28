@@ -197,12 +197,54 @@ footer :focus-visible { outline-color: var(--ink); }
 .spot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-right: 14px; }
 .spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.7rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.02; text-wrap: balance; }
 
-/* Stills: justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
-.stills { display: grid; gap: 2px; }
-.stills-row { display: flex; gap: 2px; }
-.still { flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0; background: var(--ink-2); cursor: zoom-in; overflow: hidden; }
-.still img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-@media (hover: hover) { .still:hover img { transform: scale(1.025); } }
+/* Stills strip: one row of equal-height, uncropped frames that runs off both edges. Shared by index.html and chevy-fleet.html.
+   It is a native sideways scroller, so touch, trackpad and vertical page scroll behave normally. */
+.strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.strip-nav { display: flex; align-items: center; gap: 4px; margin: 0 -14px -14px 0; }
+.strip-nav button { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; padding: 0; cursor: pointer; }
+.strip-nav button[aria-disabled="true"] { color: rgba(244, 241, 234, .34); cursor: default; }
+.strip-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.strip-nav .label { white-space: nowrap; text-align: right; }
+.strip {
+  --lift: 0px; position: relative; display: flex; gap: clamp(20px, 2vw, 32px); padding-block: calc(var(--lift) + 6px) 6px;
+  overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; -webkit-user-select: none;
+  scroll-padding-inline: var(--gutter);
+}
+.strip::-webkit-scrollbar, .strip-chapters::-webkit-scrollbar { display: none; }
+.strip-chapter { display: flex; gap: 2px; flex: none; }
+.still {
+  position: relative; flex: none; height: clamp(240px, 48vh, 640px); height: clamp(240px, 48svh, 640px); aspect-ratio: var(--r);
+  display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.still:focus-visible { z-index: 1; }
+.still-frame { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--ink-2); transition: transform .5s var(--ease); }
+.still img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.still-cap {
+  position: absolute; inset: auto 0 0; padding: 64px 16px 14px; text-align: left; font-size: 0.875rem; line-height: 1.35; text-wrap: pretty;
+  background: linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,.56) 55%, rgba(10,10,10,0)); opacity: 0; transition: opacity .3s;
+}
+.still:focus-visible .still-cap { opacity: 1; }
+.strip.dragging, .strip.dragging .still { cursor: grabbing; }
+.strip.dragging .still { transform: none; filter: none; }
+@media (hover: hover) {
+  .strip { --lift: 16px; }
+  .still:hover .still-frame { transform: translateY(calc(var(--lift) * -1)); }
+  .still:hover .still-cap { opacity: 1; }
+  .strip-nav button:not([aria-disabled="true"]):hover { background: rgba(244, 241, 234, .1); }
+  .strip-chapters button:hover { color: var(--fg); }
+}
+.strip-chapters { display: flex; gap: clamp(20px, 2vw, 32px); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip-chapters button {
+  flex: none; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; white-space: nowrap; color: var(--muted);
+  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.strip-chapters button:focus-visible { outline-offset: -3px; }
+.strip-chapters button[aria-current="true"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.strip-chapters span { opacity: .7; margin-left: .7em; }
+.strip-foot { display: grid; gap: 14px; margin-top: 10px; }
+.strip-bar { height: 1px; background: var(--line); overflow: hidden; }
+.strip-bar i { display: block; flex: none; width: 100%; height: 1px; background: var(--fg); transform-origin: left; }
+.strip-foot > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
 
 .hero { --h1: 21.9vw; --h1-phone: 36vw; }
 @media (max-width: 700px) { .top nav a:not(.mail) { display: none; } }
@@ -211,24 +253,22 @@ footer :focus-visible { outline-color: var(--ink); }
 .panel .tag::before { content: ""; display: inline-block; margin-right: 8px; border-left: 7px solid currentColor; border-block: 4px solid transparent; }
 @media (hover: none) { .panel .tag { opacity: 1; } }
 
-/* Featured case study: opens the page. Title, proof and link all land in the first screen, above the clips. */
-.feature { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(88px, 8vw, 112px)); }
-.feature-head { margin-bottom: clamp(24px, 2.6vw, 40px); }
-.feature-head > .label { color: var(--fg); font-weight: 500; }
+/* Chevy Fleet: a secondary section. Title, proof and link sit beside four small clips, with the stills strip below. */
+.feature-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-bottom: clamp(32px, 4vw, 56px); }
 .feature h2 {
-  margin: clamp(12px, 1.4vw, 20px) 0 clamp(20px, 2.2vw, 32px) -0.02em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: min(20.4vw, 42svh); line-height: .8; letter-spacing: -0.012em; white-space: nowrap;
+  margin: clamp(12px, 1.4vw, 20px) 0 clamp(20px, 2.2vw, 32px); font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(3.4rem, 7vw, 7.5rem); line-height: .86;
 }
-.feature-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: clamp(16px, 1.6vw, 24px); }
-.proof { display: flex; gap: clamp(20px, 4vw, 64px); margin: 0; }
+.feature .spots { gap: 24px clamp(8px, 1vw, 16px); }
+.feature .spot h3 { font-size: clamp(0.95rem, 1.2vw, 1.25rem); }
+.feature .strip-head h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -0.004em; }
+.feature .strip-head { align-items: center; margin-bottom: 4px; }
+.feature .strip-nav { margin-bottom: 0; }
+.proof { display: flex; flex-wrap: wrap; gap: 16px clamp(16px, 2vw, 32px); margin: 0 0 14px; border-top: 1px solid var(--line); padding-top: 16px; }
 .proof > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
-.proof dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .85; }
-.feature-cta {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; background: var(--fg); color: var(--ink); text-decoration: none;
-  font-family: var(--mono); font-weight: 500; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
-}
-@media (hover: hover) { .feature-cta:hover { background: var(--paper); text-decoration: underline; text-underline-offset: 5px; } }
-@media (max-width: 700px) { .feature-cta { width: 100%; } .proof { width: 100%; justify-content: space-between; } .proof .label { letter-spacing: 0.04em; } }
+.proof .label { letter-spacing: 0.04em; }
+.proof dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 3vw, 2.8rem); line-height: .85; }
+@media (max-width: 860px) { .feature-top { grid-template-columns: minmax(0, 1fr); } }
 
 /* On set: what I do, in one read */
 .on-set { padding-top: clamp(72px, 9vw, 136px); }
@@ -322,8 +362,8 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .press:active, .tile-press:active, .big-mail:active { transform: none; }
-  .panel video, .panel img, .spot video, .still img { transition: opacity .2s; }
-  .wall .panel:hover video, .wall .panel:hover img, .spot button:hover video, .still:hover img { transform: none; }
+  .panel video, .panel img, .spot video, .still-frame { transition: opacity .2s; }
+  .wall .panel:hover video, .wall .panel:hover img, .spot button:hover video, .still:hover .still-frame { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
@@ -353,39 +393,6 @@ footer :focus-visible { outline-color: var(--ink); }
 </header>
 
 <main>
-  <section class="band feature" aria-labelledby="fleet">
-    <div class="feature-head wrap">
-      <p class="label">Featured case study · <span style="white-space:nowrap">GM / Chevy Fleet</span></p>
-      <h2 id="fleet">Chevy Fleet</h2>
-      <div class="feature-row">
-        <dl class="proof">
-          <div><dt class="label">Pieces</dt><dd>62</dd></div>
-          <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
-          <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
-        </dl>
-        <a class="feature-cta press" href="chevy-fleet.html">View the case study →</a>
-      </div>
-    </div>
-    <div class="spots wrap" id="fleet-spots">
-      <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet01" aria-label="Play Chevy Express · Office Canopy with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy Express · Office Canopy</h3><span class="label">0:15</span></figcaption>
-      </figure>
-      <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet04" aria-label="Play Chevy Silverado · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy Silverado · Quarry</h3><span class="label">0:15</span></figcaption>
-      </figure>
-      <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy Silverado + Express · Framing Site</h3><span class="label">0:29</span></figcaption>
-      </figure>
-      <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Chevy + GMC Fleet · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy + GMC Fleet · Quarry</h3><span class="label">0:29</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="hero" aria-label="Social reel">
     <div class="wall">
       <button type="button" class="panel edge tile-press" data-clip="farmers" aria-label="Play Farmers Market with sound"><span class="tag">Farmers Market</span></button>
@@ -457,12 +464,50 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
-  <section class="band" aria-labelledby="fleet-stills">
-    <div class="band-head wrap">
-      <h2 id="fleet-stills">Stills</h2>
-      <div class="meta"><span class="label">GM / Chevy Fleet · 62 pieces</span><a class="label case-link link press" href="chevy-fleet.html">Case study →</a></div>
+  <section class="band feature" aria-labelledby="fleet">
+    <div class="feature-top wrap">
+      <div class="feature-head">
+        <p class="label">Case study · <span style="white-space:nowrap">GM / Chevy Fleet</span></p>
+        <h2 id="fleet">Chevy Fleet</h2>
+        <dl class="proof">
+          <div><dt class="label">Pieces</dt><dd>62</dd></div>
+          <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
+          <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
+        </dl>
+        <a class="label case-link link press" href="chevy-fleet.html">View the case study →</a>
+      </div>
+      <div class="spots" id="fleet-spots">
+        <figure class="spot">
+          <button type="button" class="tile-press" data-clip="fleet01" aria-label="Play Chevy Express · Office Canopy with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+          <figcaption><h3>Chevy Express&nbsp;· Office Canopy</h3><span class="label">0:15</span></figcaption>
+        </figure>
+        <figure class="spot">
+          <button type="button" class="tile-press" data-clip="fleet04" aria-label="Play Chevy Silverado · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+          <figcaption><h3>Chevy Silverado&nbsp;· Quarry</h3><span class="label">0:15</span></figcaption>
+        </figure>
+        <figure class="spot">
+          <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+          <figcaption><h3>Chevy Silverado + Express&nbsp;· Framing Site</h3><span class="label">0:29</span></figcaption>
+        </figure>
+        <figure class="spot">
+          <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Chevy + GMC Fleet · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+          <figcaption><h3>Chevy + GMC Fleet&nbsp;· Quarry</h3><span class="label">0:29</span></figcaption>
+        </figure>
+      </div>
     </div>
-    <div class="stills wrap" id="stills"></div>
+    <div class="strip-head wrap">
+      <h3 id="fleet-stills">Stills</h3>
+      <div class="strip-nav">
+        <span class="label" id="strip-range"></span>
+        <button type="button" class="press" id="strip-prev" aria-label="Previous stills" aria-controls="stills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button>
+        <button type="button" class="press" id="strip-next" aria-label="More stills" aria-controls="stills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+      </div>
+    </div>
+    <div class="strip wrap" id="stills" role="group" aria-label="Chevy Fleet stills. Arrow keys browse, Enter enlarges."></div>
+    <div class="strip-foot wrap">
+      <div class="strip-bar" aria-hidden="true"><i id="strip-bar"></i></div>
+      <div><p class="label">Drag or swipe · Select to enlarge</p></div>
+    </div>
   </section>
 
   <section class="band kit" aria-labelledby="kit">
@@ -578,6 +623,28 @@ footer :focus-visible { outline-color: var(--ink); }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = (n) => String(n).padStart(2, "0");
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
+  // Loads an image, retrying twice (0.8s, then 2.4s) past any cached failure. While it has nothing to show the
+  // tile stays plain ink: the image is hidden, so no browser draws its broken-image icon.
+  function loadImage(img, { src, srcset = "", sizes = "" }, onReady) {
+    let tries = 0;
+    const fresh = (list) => (tries ? list.replace(/\.jpg/g, `.jpg?retry=${tries}`) : list);
+    const set = () => {
+      if (sizes) img.sizes = sizes;
+      if (srcset) img.srcset = fresh(srcset);
+      img.src = fresh(src);
+    };
+    img.onload = () => { img.style.visibility = ""; if (onReady) img.decode().catch(() => {}).then(onReady); };
+    img.onerror = () => {
+      img.style.visibility = "hidden";
+      unloadImage(img);
+      if (tries < 2) setTimeout(() => { if (img.isConnected) set(); }, 800 * 3 ** tries++);
+    };
+    set();
+  }
+  function unloadImage(img) {
+    img.removeAttribute("srcset");
+    img.removeAttribute("src");
+  }
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
   // Hero panels and spot cards stay on their poster. Only the one under the pointer or keyboard focus plays its silent loop.
@@ -605,6 +672,12 @@ footer :focus-visible { outline-color: var(--ink); }
       }
     });
   }
+  // Posters load when their card is within 200px of the screen.
+  const posters = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    posters.unobserve(target);
+    target.poster = target.dataset.poster;
+  }), { rootMargin: "200px" });
   function addLoop(el, clip) {
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
@@ -612,8 +685,11 @@ footer :focus-visible { outline-color: var(--ink); }
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
     video.preload = "none";
-    if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
+    if (clip.poster) {
+      video.dataset.poster = clip.poster;
+      posters.observe(video);
+    }
     const l = { video, src: clip.loop || clip.full, active: false };
     loops.push(l);
     const start = () => {
@@ -634,47 +710,202 @@ footer :focus-visible { outline-color: var(--ink); }
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));
 
-  // Stills in justified rows. Wide: rows of 3, with rows of 4 absorbing any remainder.
-  // Phones: rows of 2, opening on a full-width frame when the count is odd.
-  function rowSizes(n, narrow) {
-    if (narrow) return [...(n % 2 ? [1] : []), ...Array(Math.floor(n / 2)).fill(2)];
-    if (n < 6) return n === 5 ? [3, 2] : [n];
-    const fours = n % 3;
-    const rows = Array((n - fours * 4) / 3).fill(3);
-    for (let i = 0; i < fours; i++) rows.splice(1 + i * 2, 0, 4);
-    return rows;
+  // ---------------------------------------------------------------------------
+  // Stills strip: drag, swipe, arrow keys or the prev/next buttons.
+  // Keep this block identical in index.html and chevy-fleet.html.
+  // Photos that share a `group` become one chapter with its own jump link.
+  // ---------------------------------------------------------------------------
+  function createStrip({ photos, onOpen }) {
+    const strip = document.getElementById("stills"), nav = document.getElementById("strip-chapters");
+    const prev = document.getElementById("strip-prev"), next = document.getElementById("strip-next");
+    const range = document.getElementById("strip-range"), bar = document.getElementById("strip-bar");
+    const chapters = [];
+    const tiles = photos.map((p, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "still tile-press";
+      btn.tabIndex = i ? -1 : 0; // one tab stop; arrow keys move along the strip
+      btn.style.setProperty("--r", ratio(p));
+      btn.setAttribute("aria-label", `View photo ${i + 1} of ${photos.length}: ${p.alt}`);
+      btn.innerHTML = '<span class="still-frame"><img alt="" decoding="async" draggable="false"><span class="still-cap"></span></span>';
+      btn.querySelector(".still-cap").textContent = p.alt;
+      const img = btn.querySelector("img");
+      img.dataset.sizes = `calc(${ratio(p).toFixed(3)} * clamp(240px, 48vh, 640px))`;
+      img.dataset.srcset = photoSet(p.file, [800, 1200, 1800]);
+      img.dataset.src = `media/photos/800/${p.file}`;
+      btn.addEventListener("click", () => onOpen(i, btn));
+
+      let chapter = chapters.find((c) => c.name === p.group);
+      if (!chapter) {
+        const el = document.createElement("div");
+        el.className = "strip-chapter";
+        if (p.group) { el.setAttribute("role", "group"); el.setAttribute("aria-label", p.group); }
+        strip.append(el);
+        chapters.push(chapter = { name: p.group, el, first: btn, size: 0 });
+      }
+      chapter.size++;
+      chapter.el.append(btn);
+      return btn;
+    });
+
+    // goal: where a button or key press is taking the strip, so quick presses add up.
+    let goal = null, settle = 0, frame = 0, glide = 0, drag = null, swallow = false, active = null;
+    const gutter = () => parseFloat(getComputedStyle(strip).paddingLeft);
+    const end = () => strip.scrollWidth - strip.clientWidth;
+    const at = () => goal ?? strip.scrollLeft;
+    const startOf = (t) => t.offsetLeft - gutter();
+    // Photo URLs wait in data attributes until a tile is on screen. Each tile loads once.
+    function load(tile) {
+      const img = tile.querySelector("img");
+      if (!img.dataset.src) return;
+      const { src, srcset, sizes } = img.dataset;
+      delete img.dataset.src;
+      watch.unobserve(tile);
+      loadImage(img, { src, srcset, sizes });
+    }
+    function travel(x) {
+      cancelAnimationFrame(glide);
+      x = Math.min(end(), Math.max(0, x));
+      goal = Math.abs(x - strip.scrollLeft) < 1 ? null : x;
+      tiles.forEach((t) => { if (t.offsetLeft < x + strip.clientWidth && t.offsetLeft + t.offsetWidth > x) load(t); });
+      strip.scrollTo({ left: x, behavior: reduced.matches ? "instant" : "smooth" });
+      paint();
+    }
+    function halt() {
+      cancelAnimationFrame(glide);
+      if (goal !== null) strip.scrollTo({ left: strip.scrollLeft, behavior: "instant" });
+      goal = null;
+    }
+    // Next: the first frame that is cut off on the right moves to the left edge. Prev: the reverse.
+    function page(dir) {
+      const x = at(), g = gutter(), w = strip.clientWidth;
+      if (dir > 0) {
+        const t = tiles.find((t) => t.offsetLeft + t.offsetWidth > x + w + 1 && startOf(t) > x + 1);
+        travel(t ? startOf(t) : end());
+      } else {
+        const before = tiles.filter((t) => startOf(t) < x - 1);
+        const t = before.find((t) => t.offsetLeft >= x + 2 * g - w) || before[before.length - 1];
+        travel(t ? startOf(t) : 0);
+      }
+    }
+    function paint() {
+      frame = 0;
+      const x = at(), g = gutter(), w = strip.clientWidth, middle = (t) => t.offsetLeft + t.offsetWidth / 2;
+      const seen = tiles.filter((t) => middle(t) > x && middle(t) < x + w);
+      const a = tiles.indexOf(seen[0]) + 1, b = a + seen.length - 1;
+      range.textContent = `${a === b ? pad(a) : `${pad(a)}–${pad(b)}`} / ${photos.length}`;
+      prev.setAttribute("aria-disabled", String(x < 2));
+      next.setAttribute("aria-disabled", String(x > end() - 2));
+      bar.style.transform = `translateX(${(strip.scrollLeft / strip.scrollWidth) * 100}%) scaleX(${Math.min(1, w / strip.scrollWidth)})`;
+      const lead = tiles.find((t) => middle(t) > x + g);
+      const now = lead && chapters.find((c) => c.el === lead.parentElement);
+      if (!nav || !now || now === active) return;
+      active = now;
+      chapters.forEach((c) => c.link.setAttribute("aria-current", String(c === now)));
+      nav.scrollTo({ left: now.link.offsetLeft - nav.offsetLeft - gutter(), behavior: reduced.matches ? "instant" : "smooth" });
+    }
+    const queue = () => { frame = frame || requestAnimationFrame(paint); };
+
+    if (nav) chapters.forEach((c) => {
+      c.link = document.createElement("button");
+      c.link.type = "button";
+      c.link.textContent = c.name;
+      const n = document.createElement("span");
+      n.textContent = c.size;
+      c.link.append(n);
+      c.link.setAttribute("aria-label", `${c.name}, ${c.size} ${c.size === 1 ? "still" : "stills"}`);
+      c.link.addEventListener("click", () => travel(startOf(c.first)));
+      nav.append(c.link);
+    });
+    prev.addEventListener("click", () => page(-1));
+    next.addEventListener("click", () => page(1));
+    strip.addEventListener("scroll", () => {
+      queue();
+      clearTimeout(settle);
+      settle = setTimeout(() => { goal = null; queue(); }, 140);
+    }, { passive: true });
+    strip.addEventListener("wheel", (e) => { if (e.deltaX || e.shiftKey) halt(); }, { passive: true });
+    addEventListener("resize", queue);
+
+    strip.addEventListener("focusin", (e) => {
+      const t = e.target.closest(".still");
+      if (t) tiles.forEach((o) => { o.tabIndex = o === t ? 0 : -1; });
+    });
+    strip.addEventListener("keydown", (e) => {
+      const i = tiles.indexOf(e.target), last = tiles.length - 1;
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: last }[e.key];
+      if (i < 0 || to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      const t = tiles[to];
+      if (!t) return;
+      t.focus({ preventScroll: true });
+      const x = at(), g = gutter(), right = t.offsetLeft + t.offsetWidth;
+      if (startOf(t) < x) travel(startOf(t));
+      else if (right > x + strip.clientWidth - g) travel(right + g - strip.clientWidth);
+    });
+
+    // Mouse drag tracks 1:1 and carries its speed on release. Touch and trackpads use the native scroll.
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return halt();
+      if (e.button !== 0) return;
+      const gliding = glide;
+      halt();
+      glide = 0;
+      drag = { id: e.pointerId, x: e.clientX, from: strip.scrollLeft, on: false, caught: Boolean(gliding), track: [] };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag.track.push({ x: e.clientX, t: e.timeStamp });
+      while (drag.track.length > 2 && e.timeStamp - drag.track[0].t > 100) drag.track.shift();
+      if (!drag.on) {
+        if (Math.abs(e.clientX - drag.x) < 6) return;
+        drag.on = true;
+        drag.x = e.clientX;
+        strip.setPointerCapture(e.pointerId);
+        strip.classList.add("dragging");
+      }
+      strip.scrollLeft = drag.from - (e.clientX - drag.x);
+    });
+    function release(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag, a = d.track[0], b = d.track[d.track.length - 1];
+      drag = null;
+      strip.classList.remove("dragging");
+      if (d.on || d.caught) { swallow = true; setTimeout(() => { swallow = false; }, 40); } // a drag never opens a photo
+      if (!d.on || reduced.matches || e.type === "pointercancel" || e.timeStamp - b.t > 90 || b.t === a.t) return;
+      let v = -(b.x - a.x) / (b.t - a.t), x = strip.scrollLeft, then = performance.now();
+      const coast = (now) => {
+        const dt = Math.min(Math.max(now - then, 0), 64);
+        then = now;
+        x += v * dt;
+        v *= 0.997 ** dt;
+        strip.scrollLeft = x;
+        glide = Math.abs(v) > 0.02 && x > 0 && x < end() ? requestAnimationFrame(coast) : 0;
+      };
+      glide = requestAnimationFrame(coast);
+    }
+    addEventListener("pointerup", release);
+    addEventListener("pointercancel", release);
+    strip.addEventListener("click", (e) => { if (swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // A tile loads after 100ms on screen, so a jump between chapters skips the photos it flies past.
+    // Observers follow the tile elements, which are built once, so moving a tile or chapter keeps them.
+    const dwell = new Map();
+    const watch = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => {
+      clearTimeout(dwell.get(target));
+      if (isIntersecting) dwell.set(target, setTimeout(load, 100, target));
+    }), { root: strip, rootMargin: "0px 40px" });
+    // The strip as root ignores the page's own scroll, so nothing is watched until the strip is nearly on screen.
+    const near = new IntersectionObserver(([s]) => {
+      if (!s.isIntersecting) return;
+      near.disconnect();
+      tiles.forEach((t) => watch.observe(t));
+    }, { rootMargin: "100px 0px" });
+    near.observe(strip);
+    paint();
+    return tiles;
   }
-  const stills = document.getElementById("stills");
-  const tiles = PHOTOS.map((p, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "still tile-press";
-    btn.style.setProperty("--r", ratio(p));
-    btn.setAttribute("aria-label", `View photo ${i + 1} of ${PHOTOS.length}: ${p.alt}`);
-    const img = new Image();
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.alt = "";
-    img.srcset = photoSet(p.file, [800, 1200, 1800]);
-    img.src = `media/photos/1200/${p.file}`;
-    btn.append(img);
-    btn.addEventListener("click", () => viewer.photo(i, btn));
-    return btn;
-  });
-  const narrow = matchMedia("(max-width: 700px)");
-  function layoutStills() {
-    let i = 0;
-    stills.replaceChildren(...rowSizes(tiles.length, narrow.matches).map((n) => {
-      const row = document.createElement("div");
-      row.className = "stills-row";
-      const group = tiles.slice(i, (i += n));
-      group.forEach((t) => { t.firstChild.sizes = `${Math.ceil(100 / n)}vw`; });
-      row.append(...group);
-      return row;
-    }));
-  }
-  layoutStills();
-  narrow.addEventListener("change", layoutStills);
+  const tiles = createStrip({ photos: PHOTOS, onOpen: (i, el) => viewer.photo(i, el) });
 
   // ---------------------------------------------------------------------------
   // Viewer: stills you can swipe, throw and dismiss, or one video with sound.
@@ -741,7 +972,7 @@ footer :focus-visible { outline-color: var(--ink); }
 
       const here = Math.round(page.x), wide = innerWidth > 720;
       const near = (i) => Math.abs(i - here) <= 1 || Math.abs(i - page.to) <= 1;
-      for (const [i, el] of slides) if (!near(i)) { el.remove(); slides.delete(i); }
+      for (const [i, el] of slides) if (!near(i)) dropSlide(i, el);
       for (const c of [here, page.to]) for (let i = c - 1; i <= c + 1; i++) if (photos[i] && !slides.has(i)) addSlide(i);
       for (const [i, el] of slides) {
         const off = i - page.x;
@@ -759,14 +990,21 @@ footer :focus-visible { outline-color: var(--ink); }
       el.innerHTML = '<div class="vw-frame"><img alt="" aria-hidden="true" draggable="false"><img class="full" draggable="false"></div>';
       el.firstChild.style.setProperty("--r", r);
       const [thumb, full] = el.querySelectorAll("img");
-      thumb.src = tiles[i].querySelector("img").currentSrc || `media/photos/800/${p.file}`;
+      const tile = tiles[i].querySelector("img");
       full.alt = p.alt;
-      full.sizes = `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`;
-      full.srcset = photoSet(p.file, [1200, 1800, 3200]);
-      full.src = `media/photos/1800/${p.file}`;
-      full.decode().then(() => full.classList.add("ready"), () => {});
       slides.set(i, el);
       area.append(el);
+      loadImage(thumb, { src: (tile.naturalWidth && tile.currentSrc) || `media/photos/800/${p.file}` });
+      loadImage(full, {
+        src: `media/photos/1800/${p.file}`,
+        srcset: photoSet(p.file, [1200, 1800, 3200]),
+        sizes: `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`,
+      }, () => full.classList.add("ready"));
+    }
+    function dropSlide(i, el) {
+      el.remove();
+      el.querySelectorAll("img").forEach(unloadImage); // cancels a download nobody is waiting for
+      slides.delete(i);
     }
 
     function describe(text) {
@@ -848,8 +1086,7 @@ footer :focus-visible { outline-color: var(--ink); }
       closing = false;
       for (const s of [page, drop, show]) { s.x = s.to = s.v = 0; s.held = false; }
       root.classList.remove("open");
-      slides.forEach((el) => el.remove());
-      slides.clear();
+      slides.forEach((el, i) => dropSlide(i, el));
       if (video.hasAttribute("src")) { video.removeAttribute("src"); video.load(); }
     }
 
