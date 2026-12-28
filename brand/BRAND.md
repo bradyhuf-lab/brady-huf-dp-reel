@@ -1,6 +1,6 @@
 # Brady Huf · Photo + Video — Brand Guide
 
-The look and voice of **reel.huf.media**, written down from the live site's code (`index.html`) so any future page, case study or social asset matches it.
+The look and voice of **reel.huf.media**, written down from the site's code (`index.html`, `chevy-fleet.html`) so any future page, case study or social asset matches it.
 
 Visual version of this guide: `brand/index.html` (open it in a browser).
 
@@ -24,7 +24,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
 ### Wordmark
-- `BRADY HUF`, set in **Big Shoulders Display 900**, all caps, letter-spacing `0.02em`, line-height `1`.
+- `BRADY HUF`, set in **Big Shoulders Display 900**, all caps, letter-spacing `0.015em`, line-height `1`.
 - Bone (`#F4F1EA`) on Ink (`#0A0A0A`), or Ink on Paper (`#ECE8DF`) in the footer.
 - There is no graphic logo. The wordmark is the logo.
 
@@ -40,15 +40,15 @@ One dark look. There is no light mode, and no accent color: the footage supplies
 | Token | Hex | Use |
 |---|---|---|
 | `--ink` | `#0A0A0A` | Page background, browser theme color |
-| `--ink-2` | `#151515` | Media tiles before they load, stat/role boxes |
+| `--ink-2` | `#151515` | Media tiles before they load |
 | `--fg` (Bone) | `#F4F1EA` | Text, outlined titles, focus rings |
-| `--muted` | `#8D8A83` | Labels, secondary text |
+| `--muted` | `#98958D` | Labels, secondary text |
 | `--line` | `rgba(244,241,234,.14)` | Hairline dividers on dark |
 | `--paper` | `#ECE8DF` | Footer background (inverted) |
-| Paper label | `#6B675F` | Labels on the Paper footer |
+| `--paper-label` | `#625E57` | Labels on the Paper footer |
 | Paper line | `rgba(10,10,10,.2)` | Dividers on the Paper footer |
-
-> Draft-only: the yellow `#E8C15A` in `chevy-fleet.html` marks **[TBD] placeholders**. It is not a brand color and should disappear once placeholders are filled.
+| `--glass` | `rgba(24,24,23,.56)` + `blur(20px) saturate(170%)` | Floating controls over footage |
+| `--glass-edge` | `rgba(244,241,234,.16)` | 1px edge on glass controls |
 
 ---
 
@@ -64,23 +64,27 @@ All three fonts are free on Google Fonts:
 |---|---|---|---|
 | Display | **Big Shoulders Display** | 700 / 800 / 900 | Always UPPERCASE. Tight line-height (`.78`–`1`). |
 | Body | **Schibsted Grotesk** | 400 / 500 | Sentence case. 16px, line-height 1.5. |
-| Labels | **DM Mono** | 400 / 500 | UPPERCASE, `0.72rem`, letter-spacing `0.14em`, Muted color. |
+| Labels | **DM Mono** | 400 / 500 | UPPERCASE, `0.72rem`, letter-spacing `0.12em`, tabular figures, Muted color. Header links and viewer controls use 500, normal case, `0.75rem`. |
 
 Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", Arial, sans-serif` (body) · `ui-monospace, Menlo, monospace` (mono).
 
 ### Type scale (from the site)
 
-| Element | Font / weight | Size | Line-height |
-|---|---|---|---|
-| Hero title ("Social Reel") | Display 900 | `clamp(5rem, 17.6vw, 21rem)`; `27vw` on phones | `.78` |
-| Section title ("Mitsubishi", "GM Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` |
-| Footer email | Display 900 | `clamp(2.6rem, 12.4vw, 15rem)` | `.82` |
-| Footer name | Display 900 | `clamp(2rem, 6.4vw, 6rem)` | `.85` |
-| Card title ("Farmers Market") | Display 800 | `clamp(1.4rem, 2.4vw, 2rem)` | `1` |
-| Header wordmark | Display 900 | `1.45rem` | `1` |
-| Quote | Body 400, letter-spacing `-0.015em`, max `40ch` | `clamp(1.1rem, 2.2vw, 2rem)` | `1.28` |
-| Body | Body 400 | `16px` | `1.5` |
-| Label | Mono 400 | `0.72rem` (`0.68rem` on media) | — |
+| Element | Font / weight | Size | Line-height | Tracking |
+|---|---|---|---|---|
+| Hero title ("Social Reel", "Chevy Fleet") | Display 900 | Fitted to the full width: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
+| Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
+| Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
+| Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
+| Footer name | Display 900 | `clamp(2.4rem, 7vw, 6.6rem)` | `.84` | `-0.015em` |
+| Card title ("Farmers Market") | Display 800 | `clamp(1.15rem, 2.3vw, 2.1rem)` | `1` | `-0.004em` |
+| Header wordmark | Display 900 | `1.45rem` | `1` | `0.015em` |
+| Quote | Body 400, max `38ch` | `clamp(1.35rem, 2.5vw, 2.4rem)` | `1.3` | `-0.018em` |
+| Case-study copy | Body 400, max `52ch` | `clamp(1.1rem, 1.6vw, 1.45rem)` | `1.5` | `-0.008em` |
+| Body | Body 400 | `1rem` | `1.5` | `0` |
+| Label | Mono 400 | `0.72rem` | `1.5` | `0.12em` |
+
+**Tracking follows size.** Big type tightens, small mono opens up. **Numbers are always tabular** (stats, durations, `01 / 13`), so counters never shift.
 
 ---
 
@@ -88,12 +92,13 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
 - **2px gaps** between photos and video tiles. They read as one wall of footage.
-- **Square corners. No shadows. No gradients**, except the dark fade that keeps text readable over footage.
-- **Hairlines** (`--line`, 1px) separate sections.
-- **Generous section spacing:** `clamp(72px, 10vw, 140px)` below each work band.
-- **Page order:** header → hero → kind words → work bands (outlined title + mono meta row) → Paper footer with portrait and big email.
-- **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16`).
-- **Responsive:** 4 video cards per row → 2 under 860px. Stills: 3 columns → 2 under 860px. Hero wall: 5 panels → 3 under 1100px → 1 under 700px.
+- **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
+- **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
+- **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
+- **Page order:** glass header → hero wall → quote or numbers → work bands → Paper footer with the big email.
+- **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16 · Plays with sound`).
+- **Reading rows** are two columns: mono label in the left third, text in the right two thirds. One column under 860px.
+- **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
 
 ---
 
@@ -101,27 +106,57 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Video
 - **Vertical 9:16** is the standard for social work.
-- Each clip has three files: a short **muted loop** (autoplays on the page), the **full export** (plays with sound in the viewer) and a **poster JPG**.
+- Each clip has three files: a short **muted loop** (plays on the page), the **full export** (plays with sound in the viewer) and a **poster JPG**.
 - Naming: `media/loop-<name>.mp4`, `media/<name>.mp4`, `media/<name>.jpg`.
-- Loops play only while on screen. Only one video plays with sound at a time.
-- Card hover label: `PLAY WITH SOUND` (`▶ SOUND` on phones), Ink on Bone.
+- Loops load as they come near the screen and play only while visible. Everything pauses while the viewer is open, so only one video is ever heard.
+- Cards carry a round 44px glass play button, bottom left.
 
 ### Stills
 - Exported from the full-res graded files at **800 / 1200 / 1800 / 3200px wide**, saved to `media/photos/<width>/<file>.jpg`.
-- Shown in a masonry of 3 columns (2 on phones), filled left to right so the first photos form the top row.
-- Click opens the full-screen viewer with `← PREV` / `NEXT →`, a `01 / 13` counter and `CLOSE ✕`.
-- Every photo gets descriptive alt text (what's in the frame, e.g. "White Silverado parked below quarry walls").
+- Shown in **justified rows, never cropped**: rows of 3, with a row of 4 absorbing any remainder, so the wall always ends flush. Phones: rows of 2, opening on one full-width frame when the count is odd.
+- Every photo gets descriptive alt text (what's in the frame, e.g. "White Silverado parked below quarry walls"). It doubles as the caption in the viewer.
 
-### Share image
-- `og-reel.jpg`, 1200×630: five vertical frames side by side, wordmark top left, mono line `PHOTO + VIDEO · BRADY@HUF.MEDIA`, giant Bone title along the bottom.
+### Viewer
+- One viewer for photos and video, identical on both pages. Counter top left, `Close` top right, arrows at the sides (bottom on phones), caption underneath.
+- The page's own thumbnail shows instantly; the large file fades in over it.
+- Keyboard: `Esc` closes, `←` `→` move between stills.
+- Touch or drag: sideways for the next still, down to dismiss.
+
+### Adding Chevy Fleet work
+- Everything goes in the `VIDEOS` and `PHOTOS` lists at the top of the script in `chevy-fleet.html`, one line per item. Add `size: [width, height]` only if a still isn't 2:3.
+- The Video section appears with the first clip. The "being added" note disappears at 42 stills and 8 videos.
+- `index.html` has its own `PHOTOS` list for the homepage.
+
+### Share images
+- `og-reel.jpg` (homepage) and `og-chevy-fleet.jpg` (case study), 1200×630: five vertical frames side by side, wordmark top left, one mono line, giant Bone title along the bottom.
 
 ---
 
-## 6. Motion
+## 6. Material + motion
 
-- Slow and quiet: hover zoom on footage `scale(1.03–1.04)` over `.8s`.
-- Kind words crossfade every **8 seconds**, with a 1px progress bar; pause on hover or focus.
-- Respect **reduced motion**: no autoplay, no zooms, no auto-advancing quotes.
+### Glass
+- Glass is for things that **float over footage or scrolling content**: the header, viewer controls and play buttons. Controls are pills or circles, at least **44px** tall.
+- The header has no bar and no border. Its blur and tint fade out at the lower edge, and it turns to Paper glass over the footer.
+- Never put glass on glass, and never use it for text blocks or footage.
+
+### Touch
+- **Everything answers on press, not release:** controls scale to `.95` and tiles to `.975` in 80ms, then ease back over `.4–.5s`.
+- Hover zoom on footage is `scale(1.025–1.03)` over `.9s`.
+
+### Viewer physics
+- Opens by blur, scale and opacity together, growing from the tile that was pressed and shrinking back to it.
+- Drags track the finger 1:1. A flick carries its speed, the ends rubber-band, and any motion can be caught midway.
+- Springs: critically damped, response `0.32–0.38s`. A little bounce (damping `.86`) only after a flick.
+
+### Kind words
+- One quote at a time, **12 seconds** each, with a 1px progress bar. Pauses on hover, on focus and off screen.
+
+### Accessibility settings
+| Setting | What changes |
+|---|---|
+| Reduced motion | No looping video, zooms, scaling or auto-advancing quotes. Stills crossfade instead of sliding. |
+| Reduced transparency | Glass becomes solid Ink or Paper. |
+| High contrast | Solid black and white, defined borders, filled section titles. |
 
 ---
 
@@ -130,10 +165,10 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **Short.** Labels are a few words. Let the work talk.
 - **`+` instead of "and"** in labels: `Photo + Video`, `Booking + inquiries`, `Video + motion`.
 - **`·` as a separator:** `Video · 4 spots`, `Autumn Spadaro · Assistant Director`.
-- Labels and headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
+- Labels and display headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
 - Case-study copy is **first person**, plain and factual.
 - Testimonials: the quote word for word, then **Name** (bold) · role or company. Never edit a client's words.
-- Client names are the section titles (`Mitsubishi`, `GM Fleet`, `Chevy Fleet`).
+- Client names are the section titles (`Mitsubishi`, `Chevy Fleet`). It is always **Chevy Fleet**; use `GM / Chevy Fleet` only in a small label.
 - When describing the service, lead with the outcome (**more content from the same shoot**) and the low-friction part (**without bothering motion or stills**). Shadow shooting is the how, not the headline.
 
 ---
@@ -144,10 +179,12 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Keep everything on Ink with Bone type.
 - Use the three fonts only, each in its role.
 - Lead with footage; keep copy to labels and a short paragraph.
+- Use only real, verified numbers: 3,509 photos shot, 42 deliverable stills, 8 motion cuts.
 
 **Don't**
 - Add colors, accent tints or a light theme.
-- Round corners, add drop shadows or put boxes around footage.
+- Round, shadow or box the footage. Only floating controls are pills.
+- Publish placeholders. If work isn't ready, leave it out and say more is coming.
 - Set display type in lowercase or sentence case.
 - Paraphrase or "clean up" testimonials.
 
@@ -158,9 +195,9 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | File | What it is |
 |---|---|
 | `index.html` | Live homepage (Social Reel) |
-| `chevy-fleet.html` | Chevy Fleet case study — **draft**, not linked from the homepage, marked `noindex` |
+| `chevy-fleet.html` | Live Chevy Fleet case study, linked from the homepage |
 | `brand/BRAND.md` | This guide |
-| `brand/index.html` | Visual version of this guide |
+| `brand/index.html` | Visual version of this guide (`noindex`) |
 | `media/` | Videos, posters, portrait, stills (`media/photos/<width>/`) |
-| `og-reel.jpg` | Share image |
+| `og-reel.jpg`, `og-chevy-fleet.jpg` | Share images |
 | `CNAME` | Custom domain: `reel.huf.media` |
