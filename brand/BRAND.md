@@ -12,7 +12,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 |---|---|
 | Name | **Brady Huf** |
 | Descriptor | **Photo + Video** |
-| Site / reel title | **Social Reel** |
+| Site title | **Content Expansion Shooter** |
 | Contact | **brady@huf.media** |
 | Domain | **reel.huf.media** |
 
@@ -73,7 +73,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
-| Hero title ("Social Reel", "Chevy Fleet") | Display 900 | Fitted to the full width: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
+| Hero title ("Content Expansion Shooter", "Chevy Fleet") | Display 900 | Fitted to the full width. Homepage: `8.7vw`; `22.6vw` on three lines on phones (line-height `.87`). Case study: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
 | Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
@@ -109,7 +109,8 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **Vertical 9:16** is the standard for social work.
 - Each clip has three files: a short **muted loop** (plays on hover or focus), the **full export** (plays with sound in the viewer) and a **poster JPG**.
 - Naming: `media/loop-<name>.mp4`, `media/<name>.mp4`, `media/<name>.jpg`.
-- Every clip rests on its **poster**, homepage hero included. Only the one under the pointer or keyboard focus plays its loop, then resets. Touch screens stay on posters; a tap opens the full clip with sound.
+- The homepage hero is **decorative background**: its muted loops autoplay on load and are not clickable.
+- Every other clip rests on its **poster**. Only the one under the pointer or keyboard focus plays its loop, then resets. Touch screens stay on posters; a tap opens the full clip with sound.
 - Case-study clips are titled `<Vehicle Model> · <Location>`. Use only models confirmed by a badge or grille.
 - Cards carry a round 44px glass play button, bottom left.
 
@@ -199,7 +200,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | File | What it is |
 |---|---|
-| `index.html` | Live homepage (Social Reel) |
+| `index.html` | Live homepage (Content Expansion Shooter) |
 | `chevy-fleet.html` | Live Chevy Fleet case study, linked from the homepage |
 | `brand/BRAND.md` | This guide |
 | `brand/index.html` | Visual version of this guide (`noindex`) |

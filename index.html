@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brady Huf · Social Reel</title>
-<meta name="description" content="Brady Huf, photo + video. Content expansion shooter: more content from the same shoot. Social reel, Mitsubishi video spots, and Chevy Fleet photo + video.">
+<title>Brady Huf · Content Expansion Shooter</title>
+<meta name="description" content="Brady Huf, photo + video. Content expansion shooter: more content from the same shoot. Mitsubishi video spots and Chevy Fleet photo + video.">
 <link rel="canonical" href="https://reel.huf.media/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brady Huf">
-<meta property="og:title" content="Brady Huf · Social Reel">
-<meta property="og:description" content="Photo + Video · Content Expansion Shooter. Social reel, Mitsubishi video spots, and Chevy Fleet photo + video.">
+<meta property="og:title" content="Brady Huf · Content Expansion Shooter">
+<meta property="og:description" content="Photo + Video · More content from the same shoot. Mitsubishi video spots and Chevy Fleet photo + video.">
 <meta property="og:url" content="https://reel.huf.media/">
 <meta property="og:image" content="https://reel.huf.media/og-reel.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Five vertical frames from Brady Huf's social reel under the title Social Reel">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Brady Huf · Social Reel">
-<meta name="twitter:description" content="Photo + Video · Content Expansion Shooter. Social reel, Mitsubishi video spots, and Chevy Fleet photo + video.">
+<meta name="twitter:title" content="Brady Huf · Content Expansion Shooter">
+<meta name="twitter:description" content="Photo + Video · More content from the same shoot. Mitsubishi video spots and Chevy Fleet photo + video.">
 <meta name="twitter:image" content="https://reel.huf.media/og-reel.jpg">
-<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's social reel under the title Social Reel">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -124,22 +124,9 @@ footer :focus-visible { outline-color: var(--ink); }
 
 /* Hero: a wall of vertical frames with the title sitting on the footage */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--ink); }
-.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--panels, 5), minmax(0, 1fr)); gap: 2px; }
-.panel { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: var(--ink-2); cursor: pointer; }
-.panel:focus-visible { outline-offset: -6px; }
-.panel video, .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .9s var(--ease); }
-.panel .tag {
-  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 84px); left: 14px; z-index: 1;
-  font-family: var(--mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
-  text-shadow: 0 0 12px rgba(10,10,10,.6);
-  opacity: 0; transition: opacity .3s;
-}
-.panel:focus-visible .tag { opacity: 1; }
-@media (hover: hover) {
-  .wall:hover .panel video, .wall:hover .panel img { opacity: .4; }
-  .wall .panel:hover video, .wall .panel:hover img { opacity: 1; transform: scale(1.025); }
-  .panel:hover .tag { opacity: 1; }
-}
+.wall { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(var(--panels, 5), minmax(0, 1fr)); gap: 2px; }
+.panel { position: relative; overflow: hidden; background: var(--ink-2); }
+.panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after {
   content: ""; position: absolute; inset: auto 0 0; height: 66%; pointer-events: none;
   background: linear-gradient(to top, rgba(10,10,10,.94) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.18) 74%, rgba(10,10,10,0) 100%);
@@ -154,7 +141,7 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
   .wall { --panels: 1; } .panel:not(.center) { display: none; }
-  .hero h1 { font-size: min(var(--h1-phone, 34vw), 30svh); line-height: .8; }
+  .hero h1 { font-size: min(var(--h1-phone, 34vw), 22svh); line-height: .87; }
   .hero h1 span { display: block; }
 }
 
@@ -246,12 +233,8 @@ footer :focus-visible { outline-color: var(--ink); }
 .strip-bar i { display: block; flex: none; width: 100%; height: 1px; background: var(--fg); transform-origin: left; }
 .strip-foot > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
 
-.hero { --h1: 21.9vw; --h1-phone: 36vw; }
+.hero { --h1: 8.7vw; --h1-phone: 22.6vw; }
 @media (max-width: 700px) { .top nav a:not(.mail) { display: none; } }
-
-/* Hero clips rest on a poster, so the tag carries a small play mark. Touch screens always show it. */
-.panel .tag::before { content: ""; display: inline-block; margin-right: 8px; border-left: 7px solid currentColor; border-block: 4px solid transparent; }
-@media (hover: none) { .panel .tag { opacity: 1; } }
 
 /* Chevy Fleet: a secondary section. Title, proof and link sit beside four small clips, with the stills strip below. */
 .feature-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -362,8 +345,8 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .press:active, .tile-press:active, .big-mail:active { transform: none; }
-  .panel video, .panel img, .spot video, .still-frame { transition: opacity .2s; }
-  .wall .panel:hover video, .wall .panel:hover img, .spot button:hover video, .still:hover .still-frame { transform: none; }
+  .spot video, .still-frame { transition: opacity .2s; }
+  .spot button:hover video, .still:hover .still-frame { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
@@ -393,17 +376,17 @@ footer :focus-visible { outline-color: var(--ink); }
 </header>
 
 <main>
-  <section class="hero" aria-label="Social reel">
-    <div class="wall">
-      <button type="button" class="panel edge tile-press" data-clip="farmers" aria-label="Play Farmers Market with sound"><span class="tag">Farmers Market</span></button>
-      <button type="button" class="panel tile-press" data-clip="fishing" aria-label="Play Fishing with sound"><span class="tag">Fishing</span></button>
-      <button type="button" class="panel center tile-press" data-clip="reel" aria-label="Play Social Reel with sound"><span class="tag">Social Reel</span></button>
-      <button type="button" class="panel tile-press" data-clip="picnic" aria-label="Play Picnic with sound"><span class="tag">Picnic</span></button>
-      <button type="button" class="panel edge tile-press" data-clip="prom" aria-label="Play Prom with sound"><span class="tag">Prom</span></button>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wall" aria-hidden="true">
+      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/farmers-market.jpg"><source src="media/loop-farmers-market.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
+      <div class="panel"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fishing.jpg"><source src="media/loop-fishing.mp4" type="video/mp4" media="(min-width: 701px)"></video></div>
+      <div class="panel center"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/reel.jpg"><source src="media/loop-reel.mp4" type="video/mp4"></video></div>
+      <div class="panel"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/picnic.jpg"><source src="media/loop-picnic.mp4" type="video/mp4" media="(min-width: 701px)"></video></div>
+      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/prom.jpg"><source src="media/loop-prom.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
     </div>
     <div class="hero-text wrap">
-      <p class="label">Photo + Video · <span style="white-space:nowrap">Content Expansion Shooter</span></p>
-      <h1><span>Social</span> <span>Reel</span></h1>
+      <p class="label">Photo + Video</p>
+      <h1 id="hero-title"><span>Content</span> <span>Expansion</span> <span>Shooter</span></h1>
     </div>
   </section>
 
@@ -593,7 +576,6 @@ footer :focus-visible { outline-color: var(--ink); }
 <script>
   // Each clip has a short muted loop for the page and the full export for playback with sound.
   const CLIPS = {
-    reel:    { title: "Social Reel",    loop: "media/loop-reel.mp4",           full: "media/reel.mp4",           poster: "media/reel.jpg" },
     farmers: { title: "Farmers Market", client: "Mitsubishi", loop: "media/loop-farmers-market.mp4", full: "media/farmers-market.mp4", poster: "media/farmers-market.jpg" },
     fishing: { title: "Fishing",        client: "Mitsubishi", loop: "media/loop-fishing.mp4",        full: "media/fishing.mp4",        poster: "media/fishing.jpg" },
     picnic:  { title: "Picnic",         client: "Mitsubishi", loop: "media/loop-picnic.mp4",         full: "media/picnic.mp4",         poster: "media/picnic.jpg" },
@@ -647,7 +629,7 @@ footer :focus-visible { outline-color: var(--ink); }
   }
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Hero panels and spot cards stay on their poster. Only the one under the pointer or keyboard focus plays its silent loop.
+  // Spot cards stay on their poster. Only the one under the pointer or keyboard focus plays its silent loop.
   // Touch devices keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
@@ -710,6 +692,31 @@ footer :focus-visible { outline-color: var(--ink); }
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));
 
+  // Hero background: silent loops that start on load and never stop for hover, focus or the viewer, so they stay out of `loops`.
+  // Reduced motion rests them on their posters. Panels hidden at this width have no matching <source>, so they download nothing.
+  const heroVideos = [...document.querySelectorAll(".wall video")];
+  const playHero = () => heroVideos.forEach((v) => {
+    if (reduced.matches) {
+      v.autoplay = false;
+      v.pause();
+    } else if (v.offsetParent) {
+      v.autoplay = true;
+      if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) v.load(); // the panel appeared after a resize or rotation
+      if (v.paused) v.play().catch(() => {});
+    }
+  });
+  heroVideos.forEach((v) => {
+    v.muted = v.defaultMuted = v.loop = v.playsInline = true; // iOS checks the properties as well as the attributes
+    posters.observe(v);
+  });
+  playHero();
+  reduced.addEventListener("change", playHero);
+  addEventListener("resize", playHero);
+  addEventListener("pageshow", playHero);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) playHero(); });
+  // Low Power Mode on iPhone blocks autoplay until the first touch.
+  document.addEventListener("touchend", playHero, { once: true, passive: true });
+
   // ---------------------------------------------------------------------------
   // Stills strip: drag, swipe, arrow keys or the prev/next buttons.
   // Keep this block identical in index.html and chevy-fleet.html.
@@ -765,6 +772,7 @@ footer :focus-visible { outline-color: var(--ink); }
     }
     function travel(x) {
       cancelAnimationFrame(glide);
+      glide = 0;
       x = Math.min(end(), Math.max(0, x));
       goal = Math.abs(x - strip.scrollLeft) < 1 ? null : x;
       tiles.forEach((t) => { if (t.offsetLeft < x + strip.clientWidth && t.offsetLeft + t.offsetWidth > x) load(t); });
@@ -773,6 +781,7 @@ footer :focus-visible { outline-color: var(--ink); }
     }
     function halt() {
       cancelAnimationFrame(glide);
+      glide = 0;
       if (goal !== null) strip.scrollTo({ left: strip.scrollLeft, behavior: "instant" });
       goal = null;
     }
@@ -850,7 +859,6 @@ footer :focus-visible { outline-color: var(--ink); }
       if (e.button !== 0) return;
       const gliding = glide;
       halt();
-      glide = 0;
       drag = { id: e.pointerId, x: e.clientX, from: strip.scrollLeft, on: false, caught: Boolean(gliding), track: [] };
     });
     addEventListener("pointermove", (e) => {

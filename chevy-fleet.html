@@ -654,6 +654,7 @@ footer :focus-visible { outline-color: var(--ink); }
     const startOf = (t) => t.offsetLeft - gutter();
     function travel(x) {
       cancelAnimationFrame(glide);
+      glide = 0;
       x = Math.min(end(), Math.max(0, x));
       goal = Math.abs(x - strip.scrollLeft) < 1 ? null : x;
       fill();
@@ -662,6 +663,7 @@ footer :focus-visible { outline-color: var(--ink); }
     }
     function halt() {
       cancelAnimationFrame(glide);
+      glide = 0;
       if (goal !== null) strip.scrollTo({ left: strip.scrollLeft, behavior: "instant" });
       goal = null;
       fill();
@@ -740,7 +742,6 @@ footer :focus-visible { outline-color: var(--ink); }
       if (e.button !== 0) return;
       const gliding = glide;
       halt();
-      glide = 0;
       drag = { id: e.pointerId, x: e.clientX, from: strip.scrollLeft, on: false, caught: Boolean(gliding), track: [] };
     });
     addEventListener("pointermove", (e) => {
