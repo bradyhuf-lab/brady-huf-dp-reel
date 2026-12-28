@@ -165,7 +165,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
-.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 28%; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2, #141414); filter: grayscale(1); }
+.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
 /* Work bands: outlined title, then a meta row */
@@ -206,6 +206,26 @@ footer :focus-visible { outline-color: var(--ink); }
 
 .hero { --h1: 21.9vw; --h1-phone: 36vw; }
 @media (max-width: 700px) { .top nav a:not(.mail) { display: none; } }
+
+/* Hero clips rest on a poster, so the tag carries a small play mark. Touch screens always show it. */
+.panel .tag::before { content: ""; display: inline-block; margin-right: 8px; border-left: 7px solid currentColor; border-block: 4px solid transparent; }
+@media (hover: none) { .panel .tag { opacity: 1; } }
+
+/* On set: what I do, in one read */
+.on-set { padding-top: clamp(72px, 9vw, 136px); }
+.on-set h2 { margin: 0; font-family: var(--body); font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
+.on-set h2 + p { margin: clamp(20px, 2vw, 28px) 0 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.008em; color: var(--muted); max-width: 52ch; text-wrap: pretty; }
+
+/* Kit: a spec sheet. Hairlines and type only. */
+.kit-item { padding-block: clamp(28px, 3.4vw, 52px); border-top: 1px solid var(--line); }
+.kit-item > * { min-width: 0; }
+.kit-item .label { margin: 0; }
+.kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -0.004em; text-wrap: balance; }
+.kit-lead { margin: clamp(12px, 1.2vw, 18px) 0 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.008em; max-width: 52ch; text-wrap: pretty; }
+.kit-specs { margin: clamp(20px, 2vw, 28px) 0 0; }
+.kit-specs > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--line); }
+.kit-specs dd { margin: 0; }
+@media (max-width: 560px) { .kit-specs > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* Kind words: one quote at a time. The progress bar is the timer. */
 .words { padding-block: clamp(72px, 9vw, 136px) var(--band); }
@@ -328,6 +348,14 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
+  <section class="on-set wrap split" aria-labelledby="on-set">
+    <p class="label">On set</p>
+    <div>
+      <h2 id="on-set">What is a Content Expansion Shooter?</h2>
+      <p>As a content expansion shooter, I am a self-contained, one-person unit alongside motion and stills without ever slowing down the schedule. While the primary crew focuses on the hero spot, I capture the extra video and photography they don't have time to grab: vertical social cuts, platform-ready stills, and client requests that usually wouldn't fit into the schedule. Same shoot day, zero friction on set, up to 3× the finished assets for the client.</p>
+    </div>
+  </section>
+
   <section class="words wrap" aria-roledescription="carousel" aria-label="Kind words">
     <div class="q-progress"><i id="q-bar"></i></div>
     <div class="split">
@@ -392,15 +420,62 @@ footer :focus-visible { outline-color: var(--ink); }
         <figcaption><h3>Chevy Silverado · Quarry</h3><span class="label">0:15</span></figcaption>
       </figure>
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Chevy Express · Framing Site with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy Express · Framing Site</h3><span class="label">0:29</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy Silverado + Express · Framing Site</h3><span class="label">0:29</span></figcaption>
       </figure>
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Chevy Fleet · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Chevy Fleet · Quarry</h3><span class="label">0:29</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Chevy + GMC Fleet · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy + GMC Fleet · Quarry</h3><span class="label">0:29</span></figcaption>
       </figure>
     </div>
     <div class="stills wrap" id="stills"></div>
+  </section>
+
+  <section class="band kit" aria-labelledby="kit">
+    <div class="band-head wrap">
+      <h2 id="kit">Kit</h2>
+      <div class="meta"><span class="label">Camera · Lens · Audio</span><span class="label">One-person unit</span></div>
+    </div>
+    <div class="wrap">
+      <article class="kit-item split">
+        <p class="label">Camera</p>
+        <div>
+          <h3>Canon EOS C50</h3>
+          <p class="kit-lead">3:2 Open Gate uses the full frame, so one take cleanly delivers 9:16 vertical, 4:5, and 16:9.</p>
+          <dl class="kit-specs">
+            <div><dt class="label">Video</dt><dd>7K full-frame 3:2 Open Gate, internal 12-bit Cinema RAW Light</dd></div>
+            <div><dt class="label">Frame rates</dt><dd>Up to 7K 60p · 4K 120p · 7K-oversampled 4K</dd></div>
+            <div><dt class="label">Image</dt><dd>Canon Log 2/3 · 15+ stops dynamic range · Dual Base ISO 800 / 6400</dd></div>
+            <div><dt class="label">Focus</dt><dd>Dual Pixel CMOS AF II</dd></div>
+            <div><dt class="label">Sync + sound</dt><dd>Timecode · Dual XLR</dd></div>
+            <div><dt class="label">Photo</dt><dd>32.3 MP full-frame stills, RAW / C-RAW, up to 40 fps burst</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="kit-item split">
+        <p class="label">Lens</p>
+        <div>
+          <h3>Canon RF 24–105mm f/2.8 L IS USM Z</h3>
+          <p class="kit-lead">Wide set coverage to tight portraits with zero lens-swap downtime.</p>
+          <dl class="kit-specs">
+            <div><dt class="label">Aperture</dt><dd>Constant f/2.8 across 24–105mm</dd></div>
+            <div><dt class="label">Stabilization</dt><dd>5.5-stop Optical IS</dd></div>
+            <div><dt class="label">Control</dt><dd>Cinema iris ring · Dual Nano USM</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="kit-item split">
+        <p class="label">Audio</p>
+        <div>
+          <h3>Full Social Audio Kit</h3>
+          <p class="kit-lead">Directional dialogue, interviews, and clean ambient sound.</p>
+          <dl class="kit-specs">
+            <div><dt class="label">DJI Mic 3</dt><dd>Dual-file 32-bit float internal backup recording · Built-in timecode sync · Dual-band wireless, up to 400 m · Adaptive gain control</dd></div>
+            <div><dt class="label">Shotgun mic</dt><dd>Setup available, plus dual XLR on the C50</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
   </section>
 </main>
 
@@ -446,8 +521,8 @@ footer :focus-visible { outline-color: var(--ink); }
     prom:    { title: "Prom",           client: "Mitsubishi", loop: "media/loop-prom.mp4",           full: "media/prom.mp4",           poster: "media/prom.jpg" },
     fleet01: { title: "Chevy Express · Office Canopy", client: "Chevy Fleet", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
     fleet04: { title: "Chevy Silverado · Quarry", client: "Chevy Fleet", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
-    fleet08: { title: "Chevy Express · Framing Site", client: "Chevy Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
-    fleet10: { title: "Chevy Fleet · Quarry", client: "Chevy Fleet", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
+    fleet08: { title: "Chevy Silverado + Express · Framing Site", client: "Chevy Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    fleet10: { title: "Chevy + GMC Fleet · Quarry", client: "Chevy Fleet", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   };
 
   // Chevy Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
@@ -471,35 +546,26 @@ footer :focus-visible { outline-color: var(--ink); }
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Hero panels keep a muted loop while they are on screen.
-  // Spot cards stay on their poster. Only the card under the pointer or keyboard focus plays its silent loop.
+  // Hero panels and spot cards stay on their poster. Only the one under the pointer or keyboard focus plays its silent loop.
   // Touch devices keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
-    const want = l.hoverPlay ? l.active : l.visible;
-    if (want && !viewerOpen && !reduced.matches) {
-      if (!l.video.src) l.video.src = l.src;
+    if (l.active && !viewerOpen && !reduced.matches) {
+      if (!l.video.getAttribute("src")) l.video.src = l.src;
       l.video.play().catch(() => {});
     } else {
       l.video.pause();
-      if (l.hoverPlay && !l.active && l.video.getAttribute("src")) {
+      if (!l.active && l.video.getAttribute("src")) { // back to the poster frame
         l.video.removeAttribute("src");
         l.video.load();
       }
     }
   };
-  const loopWatch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      const l = loops.find((x) => x.video === e.target);
-      l.visible = e.isIntersecting;
-      syncLoop(l);
-    });
-  }, { rootMargin: "120px 0px" });
   function stopHoverLoops(except) {
     loops.forEach((o) => {
-      if (o.hoverPlay && o !== except && o.active) {
+      if (o !== except && o.active) {
         o.active = false;
         syncLoop(o);
       }
@@ -514,13 +580,8 @@ footer :focus-visible { outline-color: var(--ink); }
     video.preload = "none";
     if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
-    const hoverPlay = !el.classList.contains("panel");
-    const l = { video, src: clip.loop || clip.full, visible: false, hoverPlay, active: false };
+    const l = { video, src: clip.loop || clip.full, active: false };
     loops.push(l);
-    if (!hoverPlay) {
-      loopWatch.observe(video);
-      return;
-    }
     const start = () => {
       if (!fineHover.matches || reduced.matches || viewerOpen) return;
       stopHoverLoops(l);
@@ -534,7 +595,7 @@ footer :focus-visible { outline-color: var(--ink); }
     };
     el.addEventListener("pointerenter", start);
     el.addEventListener("pointerleave", stop);
-    el.addEventListener("focus", start);
+    el.addEventListener("focus", () => { if (el.matches(":focus-visible")) start(); });
     el.addEventListener("blur", stop);
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));

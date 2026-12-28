@@ -164,7 +164,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
-.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 42%; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: #141414; filter: grayscale(1); }
+.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
 /* Work bands: outlined title, then a meta row */
@@ -178,7 +178,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 44px; }
 
 /* Vertical video cards */
-.spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 3.6vw, 52px) clamp(8px, 1.1vw, 16px); }
+.spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 4.4vw, 72px) clamp(12px, 2vw, 32px); }
 @media (max-width: 1100px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
@@ -409,66 +409,67 @@ footer :focus-visible { outline-color: var(--ink); }
   //   { title: "Quarry", length: "0:15", loop: "media/loop-fleet-quarry.mp4", full: "media/fleet-quarry.mp4", poster: "media/fleet-quarry.jpg" },
   const VIDEOS = [
     { title: "Chevy Express · Office Canopy", length: "0:15", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
-    { title: "GMC Van · Roadside", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
-    { title: "GMC Sierra · Quarry", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
+    { title: "GMC Savana · Roadside", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
+    { title: "GMC Sierra HD · Quarry", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
     { title: "Chevy Silverado · Quarry", length: "0:15", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
-    { title: "GMC Sierra · Quarry", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
-    { title: "Chevy Silverado · Job Site", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
-    { title: "Chevy Silverado Z71 · Quarry", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
-    { title: "Chevy Express · Framing Site", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
-    { title: "Chevy Silverado · Framing Site", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
-    { title: "Chevy Fleet · Quarry", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
+    { title: "GMC Sierra HD · Quarry", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
+    { title: "Chevy Silverado · Quarry", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
+    { title: "Chevy Silverado HD · Quarry", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
+    { title: "Chevy Silverado + Express · Framing Site", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    { title: "Chevy Silverado + Silverado HD · Framing Site", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
+    { title: "Chevy + GMC Fleet · Quarry", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   ];
 
   // ADD STILLS HERE. Export each one to media/photos/800, 1200, 1800 and 3200 under the same file name.
   // Frames are 2:3 unless size says otherwise. Rows re-balance on their own.
   // group sets the stills chapter. Keep photos of the same chapter together.
   const PHOTOS = [
-    // Quarry
-        { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls", group: "Quarry" },
-        { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry", group: "Quarry" },
-        { file: "fleet-2047.jpg", alt: "Pickup kicking up dust beside a quarry wall, with an orange lift behind", group: "Quarry" },
-        { file: "fleet-2073.jpg", alt: "White pickup driving through dust in a quarry, conveyor behind", group: "Quarry" },
-        { file: "fleet-2149.jpg", alt: "Conveyor belts over a quarry, with a pickup and an orange lift below", group: "Quarry" },
-        { file: "fleet-2260.jpg", alt: "Dark GMC Sierra parked in a quarry under conveyor belts", group: "Quarry" },
-        { file: "fleet-2397.jpg", alt: "Pickup in a quarry with conveyors and equipment behind", group: "Quarry" },
-        { file: "fleet-2958.jpg", alt: "Fleet of pickups lined up across a quarry floor", group: "Quarry" },
-        { file: "fleet-3237.jpg", alt: "Dark Chevrolet pickup parked on gravel in a quarry", group: "Quarry" },
-        { file: "fleet-3241.jpg", alt: "Close-up of a dark Chevrolet grille and headlights", group: "Quarry" },
-        { file: "fleet-3248.jpg", alt: "Close-up of a dark pickup wheel and fender", group: "Quarry" },
-        { file: "fleet-3281.jpg", alt: "White pickup parked in a quarry, worker standing beside it", group: "Quarry" },
-        { file: "fleet-3340.jpg", alt: "Worker in a hard hat and safety vest on a phone beside a white truck", group: "Quarry" },
-        { file: "fleet-3497.jpg", alt: "Worker in a hard hat using a laptop while sitting on a tailgate", group: "Quarry" },
-        { file: "fleet-3549.jpg", alt: "White Silverado parked on rocky ground at dusk", group: "Quarry" },
-    // Framing & job sites
-        { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Framing & job sites" },
-        { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight", group: "Framing & job sites" },
-        { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot", group: "Framing & job sites" },
-        { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke", group: "Framing & job sites" },
-        { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed", group: "Framing & job sites" },
-        { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler", group: "Framing & job sites" },
-        { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Framing & job sites" },
-        { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530], group: "Framing & job sites" },
-        { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind", group: "Framing & job sites" },
-        { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580], group: "Framing & job sites" },
-        { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing", group: "Framing & job sites" },
-        { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it", group: "Framing & job sites" },
-    // Cargo vans
-        { file: "fleet-1559.jpg", alt: "White cargo van with its rear doors open under a curved canopy, worker with a hand truck", group: "Cargo vans" },
-        { file: "fleet-1572.jpg", alt: "White cargo van parked outside a modern office building", size: [1200, 1604], group: "Cargo vans" },
-        { file: "fleet-1603.jpg", alt: "Man sitting in the open rear of a white cargo van, working on a laptop", group: "Cargo vans" },
-        { file: "fleet-1613.jpg", alt: "Man seated in the cargo area of a white van, looking down at a device", size: [1200, 1577], group: "Cargo vans" },
-        { file: "fleet-1635.jpg", alt: "White cargo van parked beside a modern building", group: "Cargo vans" },
-        { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides", group: "Cargo vans" },
-        { file: "fleet-1677.jpg", alt: "Rearview mirror reflecting the road and trees", group: "Cargo vans" },
-        { file: "fleet-1689.jpg", alt: "White cargo van driving on a road at dusk", group: "Cargo vans" },
-        { file: "fleet-4598.jpg", alt: "Man sitting in the open side door of a white van, houses behind", group: "Cargo vans" },
-    // Driveways & homes
-        { file: "fleet-4236.jpg", alt: "Dark pickup parked in a driveway in front of a house", size: [1200, 1604], group: "Driveways & homes" },
-        { file: "fleet-4270.jpg", alt: "Man standing beside a dark pickup in a residential driveway", size: [1200, 1564], group: "Driveways & homes" },
-        { file: "fleet-4326.jpg", alt: "Hands fastening a strap inside a truck bed", group: "Driveways & homes" },
-        { file: "fleet-4497.jpg", alt: "Woman working beside equipment under a covered structure, white pickup behind", size: [1200, 1569], group: "Driveways & homes" },
-        { file: "fleet-4044.jpg", alt: "Man in a cowboy hat on a phone call, leaning on a truck", group: "Driveways & homes" }
+    // Chevy Silverado · Quarry
+    { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-2958.jpg", alt: "Four Chevy and GMC pickups lined up across a quarry floor", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-3281.jpg", alt: "White Silverado parked in a quarry, worker standing beside it", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-3497.jpg", alt: "Worker in a hard hat and safety vest leaning on a white truck bed, seen from behind", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-3340.jpg", alt: "Driver in a safety vest using the dash touchscreen, hard hat on the console", group: "Chevy Silverado · Quarry" },
+    // Chevy Silverado HD · Quarry
+    { file: "fleet-3237.jpg", alt: "Dark blue Silverado HD parked on gravel in a quarry", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-3241.jpg", alt: "Close-up of a dark blue Silverado HD grille and hood scoop", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-3248.jpg", alt: "Close-up of a dark blue Silverado HD rear wheel and fender", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-3549.jpg", alt: "Worker in a hard hat using a laptop on a lowered tailgate", group: "Chevy Silverado HD · Quarry" },
+    // GMC Sierra HD · Quarry
+    { file: "fleet-2260.jpg", alt: "GMC Sierra HD parked below a conveyor and gravel pile", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-2397.jpg", alt: "GMC Sierra HD in a quarry with a loader and conveyors behind", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-2149.jpg", alt: "GMC Sierra HD towing an orange trailer under a quarry conveyor", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-2047.jpg", alt: "Silver GMC Sierra HD towing an orange trailer past a quarry wall", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-2073.jpg", alt: "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow", group: "GMC Sierra HD · Quarry" },
+    // Chevy Silverado · Job Sites
+    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-4236.jpg", alt: "Dark blue Silverado HD outside a house being framed, seen from above", size: [1200, 1604], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-4270.jpg", alt: "Builder carrying a tool bag past a dark blue Silverado HD at a framing site", size: [1200, 1564], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-4326.jpg", alt: "Hands plugging a power cord into a truck bed outlet", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-4497.jpg", alt: "Builder at a miter saw inside a framed garage, white Silverado behind", size: [1200, 1569], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke", group: "Chevy Silverado · Job Sites" },
+    // Chevy Express + GMC Savana · On Location
+    { file: "fleet-1572.jpg", alt: "White Chevy Express parked outside a modern office building", size: [1200, 1604], group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1559.jpg", alt: "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1635.jpg", alt: "White Chevy Express parked beside a modern building", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1603.jpg", alt: "Worker sitting in the open rear of a white cargo van, working on a laptop", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1613.jpg", alt: "Worker seated between the open rear doors of a white cargo van, looking down at a laptop", size: [1200, 1577], group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1677.jpg", alt: "Rearview mirror and windshield camera, trees out of focus behind", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-1689.jpg", alt: "White GMC Savana with roof ladders on a country road at dusk", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-4598.jpg", alt: "Woman with a tablet sitting in the open rear of a cargo van at a home build", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-4044.jpg", alt: "Man in a denim jacket and cap on a phone call beside a Chevy Express van", group: "Chevy Express + GMC Savana · On Location" },
   ];
   // The "being added" note disappears once everything below is in.
   const DELIVERABLES = { stills: 52, videos: 10 };
@@ -484,28 +485,20 @@ footer :focus-visible { outline-color: var(--ink); }
   let viewerOpen = false;
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
-    const want = l.hoverPlay ? l.active : l.visible;
-    if (want && !viewerOpen && !reduced.matches) {
-      if (!l.video.src) l.video.src = l.src;
+    if (l.active && !viewerOpen && !reduced.matches) {
+      if (!l.video.getAttribute("src")) l.video.src = l.src;
       l.video.play().catch(() => {});
     } else {
       l.video.pause();
-      if (l.hoverPlay && !l.active && l.video.getAttribute("src")) {
+      if (!l.active && l.video.getAttribute("src")) { // back to the poster frame
         l.video.removeAttribute("src");
         l.video.load();
       }
     }
   };
-  const loopWatch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      const l = loops.find((x) => x.video === e.target);
-      l.visible = e.isIntersecting;
-      syncLoop(l);
-    });
-  }, { rootMargin: "120px 0px" });
   function stopHoverLoops(except) {
     loops.forEach((o) => {
-      if (o.hoverPlay && o !== except && o.active) {
+      if (o !== except && o.active) {
         o.active = false;
         syncLoop(o);
       }
@@ -520,13 +513,8 @@ footer :focus-visible { outline-color: var(--ink); }
     video.preload = "none";
     if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
-    const hoverPlay = !el.classList.contains("panel");
-    const l = { video, src: clip.loop || clip.full, visible: false, hoverPlay, active: false };
+    const l = { video, src: clip.loop || clip.full, active: false };
     loops.push(l);
-    if (!hoverPlay) {
-      loopWatch.observe(video);
-      return;
-    }
     const start = () => {
       if (!fineHover.matches || reduced.matches || viewerOpen) return;
       stopHoverLoops(l);
@@ -540,7 +528,7 @@ footer :focus-visible { outline-color: var(--ink); }
     };
     el.addEventListener("pointerenter", start);
     el.addEventListener("pointerleave", stop);
-    el.addEventListener("focus", start);
+    el.addEventListener("focus", () => { if (el.matches(":focus-visible")) start(); });
     el.addEventListener("blur", stop);
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));
