@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Brady Huf">
 <meta property="og:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta property="og:description" content="62 pieces of content: 3,509 photos shot, 52 deliverable stills, 10 motion cuts. One shoot, as content expansion shooter.">
+<meta property="og:description" content="62 pieces of content: 3,509 photos shot, 52 retouched stills, 10 motion cuts. One shoot, as content expansion shooter.">
 <meta property="og:url" content="https://reel.huf.media/chevy-fleet.html">
 <meta property="og:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta name="twitter:description" content="62 pieces of content: 3,509 photos shot, 52 deliverable stills, 10 motion cuts. One shoot, as content expansion shooter.">
+<meta name="twitter:description" content="62 pieces of content: 3,509 photos shot, 52 retouched stills, 10 motion cuts. One shoot, as content expansion shooter.">
 <meta name="twitter:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
 <meta name="twitter:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
 <meta name="theme-color" content="#0a0a0a">
@@ -176,8 +176,9 @@ footer :focus-visible { outline-color: var(--ink); }
 .band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 44px; }
 
 /* Vertical video cards */
-.spots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 36px) 2px; }
-@media (max-width: 860px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 3.6vw, 52px) clamp(8px, 1.1vw, 16px); }
+@media (max-width: 1100px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
 .spot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
@@ -191,11 +192,16 @@ footer :focus-visible { outline-color: var(--ink); }
   .spot button:hover video { transform: scale(1.03); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
-.spot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-right: 14px; }
-.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 2.3vw, 2.1rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1; }
+.spot figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-right: 4px; }
+.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.28rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
 
 /* Stills: justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
 .stills { display: grid; gap: 2px; }
+.still-group { display: grid; gap: clamp(14px, 1.6vw, 22px); }
+.still-group + .still-group { margin-top: clamp(40px, 6vw, 88px); }
+.still-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.still-group-head h3 { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
 .stills-row { display: flex; gap: 2px; }
 .still { flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0; background: var(--ink-2); cursor: zoom-in; overflow: hidden; }
 .still img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
@@ -326,7 +332,7 @@ footer :focus-visible { outline-color: var(--ink); }
 
   <dl class="stats wrap" aria-label="Shoot numbers">
     <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
-    <div class="stat"><dt class="label">Deliverable stills</dt><dd>52</dd></div>
+    <div class="stat"><dt class="label">Retouched stills</dt><dd>52</dd></div>
     <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
   </dl>
   <p class="label wrap" id="piece-count" style="margin: -1.5rem 0 0; padding-bottom: clamp(28px, 4vw, 56px);">62 pieces of content</p>
@@ -400,62 +406,67 @@ footer :focus-visible { outline-color: var(--ink); }
   // ADD VIDEOS HERE. One line per clip; the Video band appears with the first one.
   //   { title: "Quarry", length: "0:15", loop: "media/loop-fleet-quarry.mp4", full: "media/fleet-quarry.mp4", poster: "media/fleet-quarry.jpg" },
   const VIDEOS = [
-    { title: "Cargo Van", length: "0:15", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
-    { title: "Utility Van", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
-    { title: "Quarry Sierra", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
-    { title: "Quarry Silverado", length: "0:15", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
-    { title: "Sierra Tailgate", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
-    { title: "Truck Bed", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
-    { title: "Duramax", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
-    { title: "Work Van", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
-    { title: "Framing", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
-    { title: "Fleet Lineup", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
+    { title: "Chevy Express · Office Canopy", length: "0:15", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
+    { title: "GMC Van · Roadside", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
+    { title: "GMC Sierra · Quarry", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
+    { title: "Chevy Silverado · Quarry", length: "0:15", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
+    { title: "GMC Sierra · Quarry", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
+    { title: "Chevy Silverado · Job Site", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
+    { title: "Chevy Silverado Z71 · Quarry", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
+    { title: "Chevy Express · Framing Site", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    { title: "Chevy Silverado · Framing Site", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
+    { title: "Chevy Fleet · Quarry", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   ];
 
   // ADD STILLS HERE. Export each one to media/photos/800, 1200, 1800 and 3200 under the same file name.
-  // Frames are 2:3 unless `size: [width, height]` says otherwise. Rows re-balance on their own.
+  // Frames are 2:3 unless size says otherwise. Rows re-balance on their own.
+  // group sets the stills chapter. Keep photos of the same chapter together.
   const PHOTOS = [
-    { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls" },
-    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind" },
-    { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight" },
-    { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot" },
-    { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke" },
-    { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed" },
-    { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler" },
-    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site" },
-    { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry" },
-    { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530] },
-    { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind" },
-    { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580] },
-    { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing" },
-    { file: "fleet-1559.jpg", alt: "White cargo van with its rear doors open under a curved canopy, worker with a hand truck" },
-    { file: "fleet-1572.jpg", alt: "White cargo van parked outside a modern office building", size: [1200, 1604] },
-    { file: "fleet-1603.jpg", alt: "Man sitting in the open rear of a white cargo van, working on a laptop" },
-    { file: "fleet-1613.jpg", alt: "Man seated in the cargo area of a white van, looking down at a device", size: [1200, 1577] },
-    { file: "fleet-1635.jpg", alt: "White cargo van parked beside a modern building" },
-    { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides" },
-    { file: "fleet-1677.jpg", alt: "Rearview mirror reflecting the road and trees" },
-    { file: "fleet-1689.jpg", alt: "White cargo van driving on a road at dusk" },
-    { file: "fleet-2047.jpg", alt: "Pickup kicking up dust beside a quarry wall, with an orange lift behind" },
-    { file: "fleet-2073.jpg", alt: "White pickup driving through dust in a quarry, conveyor behind" },
-    { file: "fleet-2149.jpg", alt: "Conveyor belts over a quarry, with a pickup and an orange lift below" },
-    { file: "fleet-2260.jpg", alt: "Dark GMC Sierra parked in a quarry under conveyor belts" },
-    { file: "fleet-2397.jpg", alt: "Pickup in a quarry with conveyors and equipment behind" },
-    { file: "fleet-2958.jpg", alt: "Fleet of pickups lined up across a quarry floor" },
-    { file: "fleet-3237.jpg", alt: "Dark Chevrolet pickup parked on gravel in a quarry" },
-    { file: "fleet-3241.jpg", alt: "Close-up of a dark Chevrolet grille and headlights" },
-    { file: "fleet-3248.jpg", alt: "Close-up of a dark pickup wheel and fender" },
-    { file: "fleet-3281.jpg", alt: "White pickup parked in a quarry, worker standing beside it" },
-    { file: "fleet-3340.jpg", alt: "Worker in a hard hat and safety vest on a phone beside a white truck" },
-    { file: "fleet-3497.jpg", alt: "Worker in a hard hat using a laptop while sitting on a tailgate" },
-    { file: "fleet-3549.jpg", alt: "White Silverado parked on rocky ground at dusk" },
-    { file: "fleet-4044.jpg", alt: "Man in a cowboy hat on a phone call, leaning on a truck" },
-    { file: "fleet-4236.jpg", alt: "Dark pickup parked in a driveway in front of a house", size: [1200, 1604] },
-    { file: "fleet-4270.jpg", alt: "Man standing beside a dark pickup in a residential driveway", size: [1200, 1564] },
-    { file: "fleet-4326.jpg", alt: "Hands fastening a strap inside a truck bed" },
-    { file: "fleet-4497.jpg", alt: "Woman working beside equipment under a covered structure, white pickup behind", size: [1200, 1569] },
-    { file: "fleet-4598.jpg", alt: "Man sitting in the open side door of a white van, houses behind" },
-    { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it" },
+    // Quarry
+        { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls", group: "Quarry" },
+        { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry", group: "Quarry" },
+        { file: "fleet-2047.jpg", alt: "Pickup kicking up dust beside a quarry wall, with an orange lift behind", group: "Quarry" },
+        { file: "fleet-2073.jpg", alt: "White pickup driving through dust in a quarry, conveyor behind", group: "Quarry" },
+        { file: "fleet-2149.jpg", alt: "Conveyor belts over a quarry, with a pickup and an orange lift below", group: "Quarry" },
+        { file: "fleet-2260.jpg", alt: "Dark GMC Sierra parked in a quarry under conveyor belts", group: "Quarry" },
+        { file: "fleet-2397.jpg", alt: "Pickup in a quarry with conveyors and equipment behind", group: "Quarry" },
+        { file: "fleet-2958.jpg", alt: "Fleet of pickups lined up across a quarry floor", group: "Quarry" },
+        { file: "fleet-3237.jpg", alt: "Dark Chevrolet pickup parked on gravel in a quarry", group: "Quarry" },
+        { file: "fleet-3241.jpg", alt: "Close-up of a dark Chevrolet grille and headlights", group: "Quarry" },
+        { file: "fleet-3248.jpg", alt: "Close-up of a dark pickup wheel and fender", group: "Quarry" },
+        { file: "fleet-3281.jpg", alt: "White pickup parked in a quarry, worker standing beside it", group: "Quarry" },
+        { file: "fleet-3340.jpg", alt: "Worker in a hard hat and safety vest on a phone beside a white truck", group: "Quarry" },
+        { file: "fleet-3497.jpg", alt: "Worker in a hard hat using a laptop while sitting on a tailgate", group: "Quarry" },
+        { file: "fleet-3549.jpg", alt: "White Silverado parked on rocky ground at dusk", group: "Quarry" },
+    // Framing & job sites
+        { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Framing & job sites" },
+        { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight", group: "Framing & job sites" },
+        { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot", group: "Framing & job sites" },
+        { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke", group: "Framing & job sites" },
+        { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed", group: "Framing & job sites" },
+        { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler", group: "Framing & job sites" },
+        { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Framing & job sites" },
+        { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530], group: "Framing & job sites" },
+        { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind", group: "Framing & job sites" },
+        { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580], group: "Framing & job sites" },
+        { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing", group: "Framing & job sites" },
+        { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it", group: "Framing & job sites" },
+    // Cargo vans
+        { file: "fleet-1559.jpg", alt: "White cargo van with its rear doors open under a curved canopy, worker with a hand truck", group: "Cargo vans" },
+        { file: "fleet-1572.jpg", alt: "White cargo van parked outside a modern office building", size: [1200, 1604], group: "Cargo vans" },
+        { file: "fleet-1603.jpg", alt: "Man sitting in the open rear of a white cargo van, working on a laptop", group: "Cargo vans" },
+        { file: "fleet-1613.jpg", alt: "Man seated in the cargo area of a white van, looking down at a device", size: [1200, 1577], group: "Cargo vans" },
+        { file: "fleet-1635.jpg", alt: "White cargo van parked beside a modern building", group: "Cargo vans" },
+        { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides", group: "Cargo vans" },
+        { file: "fleet-1677.jpg", alt: "Rearview mirror reflecting the road and trees", group: "Cargo vans" },
+        { file: "fleet-1689.jpg", alt: "White cargo van driving on a road at dusk", group: "Cargo vans" },
+        { file: "fleet-4598.jpg", alt: "Man sitting in the open side door of a white van, houses behind", group: "Cargo vans" },
+    // Driveways & homes
+        { file: "fleet-4236.jpg", alt: "Dark pickup parked in a driveway in front of a house", size: [1200, 1604], group: "Driveways & homes" },
+        { file: "fleet-4270.jpg", alt: "Man standing beside a dark pickup in a residential driveway", size: [1200, 1564], group: "Driveways & homes" },
+        { file: "fleet-4326.jpg", alt: "Hands fastening a strap inside a truck bed", group: "Driveways & homes" },
+        { file: "fleet-4497.jpg", alt: "Woman working beside equipment under a covered structure, white pickup behind", size: [1200, 1569], group: "Driveways & homes" },
+        { file: "fleet-4044.jpg", alt: "Man in a cowboy hat on a phone call, leaning on a truck", group: "Driveways & homes" }
   ];
   // The "being added" note disappears once everything below is in.
   const DELIVERABLES = { stills: 52, videos: 10 };
@@ -465,15 +476,23 @@ footer :focus-visible { outline-color: var(--ink); }
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Muted loops: loaded when first near the screen, played only while visible.
-  // With reduced motion on, the poster stays up and nothing plays.
+  // Spot cards stay on their poster. Only the card under the pointer or keyboard focus plays its silent loop.
+  // Touch devices keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
-    if (l.visible && !viewerOpen && !reduced.matches) {
+    const want = l.hoverPlay ? l.active : l.visible;
+    if (want && !viewerOpen && !reduced.matches) {
       if (!l.video.src) l.video.src = l.src;
       l.video.play().catch(() => {});
-    } else l.video.pause();
+    } else {
+      l.video.pause();
+      if (l.hoverPlay && !l.active && l.video.getAttribute("src")) {
+        l.video.removeAttribute("src");
+        l.video.load();
+      }
+    }
   };
   const loopWatch = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -482,6 +501,14 @@ footer :focus-visible { outline-color: var(--ink); }
       syncLoop(l);
     });
   }, { rootMargin: "120px 0px" });
+  function stopHoverLoops(except) {
+    loops.forEach((o) => {
+      if (o.hoverPlay && o !== except && o.active) {
+        o.active = false;
+        syncLoop(o);
+      }
+    });
+  }
   function addLoop(el, clip) {
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
@@ -491,8 +518,28 @@ footer :focus-visible { outline-color: var(--ink); }
     video.preload = "none";
     if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
-    loops.push({ video, src: clip.loop || clip.full, visible: false });
-    loopWatch.observe(video);
+    const hoverPlay = !el.classList.contains("panel");
+    const l = { video, src: clip.loop || clip.full, visible: false, hoverPlay, active: false };
+    loops.push(l);
+    if (!hoverPlay) {
+      loopWatch.observe(video);
+      return;
+    }
+    const start = () => {
+      if (!fineHover.matches || reduced.matches || viewerOpen) return;
+      stopHoverLoops(l);
+      l.active = true;
+      syncLoop(l);
+    };
+    const stop = () => {
+      if (!l.active) return;
+      l.active = false;
+      syncLoop(l);
+    };
+    el.addEventListener("pointerenter", start);
+    el.addEventListener("pointerleave", stop);
+    el.addEventListener("focus", start);
+    el.addEventListener("blur", stop);
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));
 
@@ -525,14 +572,37 @@ footer :focus-visible { outline-color: var(--ink); }
   });
   const narrow = matchMedia("(max-width: 700px)");
   function layoutStills() {
-    let i = 0;
-    stills.replaceChildren(...rowSizes(tiles.length, narrow.matches).map((n) => {
-      const row = document.createElement("div");
-      row.className = "stills-row";
-      const group = tiles.slice(i, (i += n));
-      group.forEach((t) => { t.firstChild.sizes = `${Math.ceil(100 / n)}vw`; });
-      row.append(...group);
-      return row;
+    const chapters = [];
+    PHOTOS.forEach((p, i) => {
+      const name = p.group || "Stills";
+      let chapter = chapters.find((c) => c.name === name);
+      if (!chapter) chapters.push(chapter = { name, items: [] });
+      chapter.items.push(tiles[i]);
+    });
+    stills.replaceChildren(...chapters.map((chapter) => {
+      const section = document.createElement("section");
+      section.className = "still-group";
+      const head = document.createElement("div");
+      head.className = "still-group-head";
+      const h = document.createElement("h3");
+      h.textContent = chapter.name;
+      const count = document.createElement("span");
+      count.className = "label";
+      count.textContent = chapter.items.length + (chapter.items.length === 1 ? " still" : " stills");
+      head.append(h, count);
+      const grid = document.createElement("div");
+      grid.className = "stills";
+      let i = 0;
+      rowSizes(chapter.items.length, narrow.matches).forEach((n) => {
+        const row = document.createElement("div");
+        row.className = "stills-row";
+        const slice = chapter.items.slice(i, (i += n));
+        slice.forEach((tile) => { tile.firstChild.sizes = Math.ceil(100 / n) + "vw"; });
+        row.append(...slice);
+        grid.append(row);
+      });
+      section.append(head, grid);
+      return section;
     }));
   }
   layoutStills();

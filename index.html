@@ -164,6 +164,8 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote { margin: 0; display: grid; gap: clamp(20px, 2vw, 28px); align-content: start; min-width: 0; }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
+.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 28%; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2, #141414); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
 /* Work bands: outlined title, then a meta row */
@@ -193,7 +195,7 @@ footer :focus-visible { outline-color: var(--ink); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
 .spot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-right: 14px; }
-.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 2.3vw, 2.1rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1; }
+.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.7rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.02; text-wrap: balance; }
 
 /* Stills: justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
 .stills { display: grid; gap: 2px; }
@@ -229,7 +231,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .case-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-weight: 500; text-decoration: none; }
 
 .me-row { display: grid; grid-template-columns: clamp(130px, 24vw, 340px) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
-.me { display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343; object-fit: cover; background: #d6d2c8; }
+.me { display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343; object-fit: cover; background: #fff; outline: 1px solid rgba(244, 241, 234, .28); outline-offset: -1px; }
 .me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -340,7 +342,7 @@ footer :focus-visible { outline-color: var(--ink); }
       <div class="quotes" id="quotes">
         <figure class="quote on" aria-roledescription="slide">
           <blockquote>Brady was fantastic to work with! Highly self-sufficient and captured far more photo and video content than we planned for which we will be utilizing.</blockquote>
-          <figcaption><b>Erik Zaar</b> · Digitas Agency</figcaption>
+          <figcaption class="with-face"><img class="quote-face" src="media/eric-zaar.jpg" width="320" height="320" alt="Eric Zaar, Digitas Agency" loading="lazy" decoding="async"><span><b>Eric Zaar</b> · Digitas Agency</span></figcaption>
         </figure>
         <figure class="quote" aria-roledescription="slide">
           <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
@@ -382,20 +384,20 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
     <div class="spots wrap" id="fleet-spots">
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet01" aria-label="Play Cargo Van with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Cargo Van</h3><span class="label">0:15</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet01" aria-label="Play Chevy Express · Office Canopy with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy Express · Office Canopy</h3><span class="label">0:15</span></figcaption>
       </figure>
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet04" aria-label="Play Quarry Silverado with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Quarry Silverado</h3><span class="label">0:15</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet04" aria-label="Play Chevy Silverado · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy Silverado · Quarry</h3><span class="label">0:15</span></figcaption>
       </figure>
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Work Van with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Work Van</h3><span class="label">0:29</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet08" aria-label="Play Chevy Express · Framing Site with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy Express · Framing Site</h3><span class="label">0:29</span></figcaption>
       </figure>
       <figure class="spot">
-        <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Fleet Lineup with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
-        <figcaption><h3>Fleet Lineup</h3><span class="label">0:29</span></figcaption>
+        <button type="button" class="tile-press" data-clip="fleet10" aria-label="Play Chevy Fleet · Quarry with sound"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button>
+        <figcaption><h3>Chevy Fleet · Quarry</h3><span class="label">0:29</span></figcaption>
       </figure>
     </div>
     <div class="stills wrap" id="stills"></div>
@@ -442,10 +444,10 @@ footer :focus-visible { outline-color: var(--ink); }
     fishing: { title: "Fishing",        client: "Mitsubishi", loop: "media/loop-fishing.mp4",        full: "media/fishing.mp4",        poster: "media/fishing.jpg" },
     picnic:  { title: "Picnic",         client: "Mitsubishi", loop: "media/loop-picnic.mp4",         full: "media/picnic.mp4",         poster: "media/picnic.jpg" },
     prom:    { title: "Prom",           client: "Mitsubishi", loop: "media/loop-prom.mp4",           full: "media/prom.mp4",           poster: "media/prom.jpg" },
-    fleet01: { title: "Cargo Van", client: "Chevy Fleet", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
-    fleet04: { title: "Quarry Silverado", client: "Chevy Fleet", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
-    fleet08: { title: "Work Van", client: "Chevy Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
-    fleet10: { title: "Fleet Lineup", client: "Chevy Fleet", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
+    fleet01: { title: "Chevy Express · Office Canopy", client: "Chevy Fleet", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
+    fleet04: { title: "Chevy Silverado · Quarry", client: "Chevy Fleet", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
+    fleet08: { title: "Chevy Express · Framing Site", client: "Chevy Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    fleet10: { title: "Chevy Fleet · Quarry", client: "Chevy Fleet", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   };
 
   // Chevy Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
@@ -469,15 +471,24 @@ footer :focus-visible { outline-color: var(--ink); }
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Muted loops: loaded when first near the screen, played only while visible.
-  // With reduced motion on, the poster stays up and nothing plays.
+  // Hero panels keep a muted loop while they are on screen.
+  // Spot cards stay on their poster. Only the card under the pointer or keyboard focus plays its silent loop.
+  // Touch devices keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
-    if (l.visible && !viewerOpen && !reduced.matches) {
+    const want = l.hoverPlay ? l.active : l.visible;
+    if (want && !viewerOpen && !reduced.matches) {
       if (!l.video.src) l.video.src = l.src;
       l.video.play().catch(() => {});
-    } else l.video.pause();
+    } else {
+      l.video.pause();
+      if (l.hoverPlay && !l.active && l.video.getAttribute("src")) {
+        l.video.removeAttribute("src");
+        l.video.load();
+      }
+    }
   };
   const loopWatch = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -486,6 +497,14 @@ footer :focus-visible { outline-color: var(--ink); }
       syncLoop(l);
     });
   }, { rootMargin: "120px 0px" });
+  function stopHoverLoops(except) {
+    loops.forEach((o) => {
+      if (o.hoverPlay && o !== except && o.active) {
+        o.active = false;
+        syncLoop(o);
+      }
+    });
+  }
   function addLoop(el, clip) {
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
@@ -495,8 +514,28 @@ footer :focus-visible { outline-color: var(--ink); }
     video.preload = "none";
     if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
-    loops.push({ video, src: clip.loop || clip.full, visible: false });
-    loopWatch.observe(video);
+    const hoverPlay = !el.classList.contains("panel");
+    const l = { video, src: clip.loop || clip.full, visible: false, hoverPlay, active: false };
+    loops.push(l);
+    if (!hoverPlay) {
+      loopWatch.observe(video);
+      return;
+    }
+    const start = () => {
+      if (!fineHover.matches || reduced.matches || viewerOpen) return;
+      stopHoverLoops(l);
+      l.active = true;
+      syncLoop(l);
+    };
+    const stop = () => {
+      if (!l.active) return;
+      l.active = false;
+      syncLoop(l);
+    };
+    el.addEventListener("pointerenter", start);
+    el.addEventListener("pointerleave", stop);
+    el.addEventListener("focus", start);
+    el.addEventListener("blur", stop);
   }
   reduced.addEventListener("change", () => loops.forEach(syncLoop));
 

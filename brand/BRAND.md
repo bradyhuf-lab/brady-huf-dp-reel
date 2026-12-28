@@ -124,7 +124,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Adding Chevy Fleet work
 - Everything goes in the `VIDEOS` and `PHOTOS` lists at the top of the script in `chevy-fleet.html`, one line per item. Add `size: [width, height]` only if a still isn't 2:3.
-- The Video section appears with the first clip. The "being added" note disappears at 52 stills and 10 videos. The case study states 62 pieces of content: 52 deliverable stills and 10 motion cuts.
+- The Video section appears with the first clip. The "being added" note disappears at 52 stills and 10 videos. The case study states 62 pieces of content: 52 retouched stills and 10 motion cuts.
 - `index.html` has its own `PHOTOS` list for the homepage.
 
 ### Share images
@@ -179,7 +179,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Keep everything on Ink with Bone type.
 - Use the three fonts only, each in its role.
 - Lead with footage; keep copy to labels and a short paragraph.
-- Use only real, verified numbers: 3,509 photos shot, 52 deliverable stills, 10 motion cuts, 62 pieces of content.
+- Use only real, verified numbers: 3,509 photos shot, 52 retouched stills, 10 motion cuts, 62 pieces of content.
 
 **Don't**
 - Add colors, accent tints or a light theme.
