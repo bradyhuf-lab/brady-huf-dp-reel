@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Brady Huf">
 <meta property="og:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta property="og:description" content="3,509 photos shot, 42 deliverable stills, 8 motion cuts. One shoot, as content expansion shooter.">
+<meta property="og:description" content="62 pieces of content: 3,509 photos shot, 52 deliverable stills, 10 motion cuts. One shoot, as content expansion shooter.">
 <meta property="og:url" content="https://reel.huf.media/chevy-fleet.html">
 <meta property="og:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta name="twitter:description" content="3,509 photos shot, 42 deliverable stills, 8 motion cuts. One shoot, as content expansion shooter.">
+<meta name="twitter:description" content="62 pieces of content: 3,509 photos shot, 52 deliverable stills, 10 motion cuts. One shoot, as content expansion shooter.">
 <meta name="twitter:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
 <meta name="twitter:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
 <meta name="theme-color" content="#0a0a0a">
@@ -326,9 +326,10 @@ footer :focus-visible { outline-color: var(--ink); }
 
   <dl class="stats wrap" aria-label="Shoot numbers">
     <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
-    <div class="stat"><dt class="label">Deliverable stills</dt><dd>42</dd></div>
-    <div class="stat"><dt class="label">Motion cuts</dt><dd>8</dd></div>
+    <div class="stat"><dt class="label">Deliverable stills</dt><dd>52</dd></div>
+    <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
   </dl>
+  <p class="label wrap" id="piece-count" style="margin: -1.5rem 0 0; padding-bottom: clamp(28px, 4vw, 56px);">62 pieces of content</p>
 
   <section class="row split" aria-label="About the shoot">
     <p class="label">The shoot</p>
@@ -399,6 +400,16 @@ footer :focus-visible { outline-color: var(--ink); }
   // ADD VIDEOS HERE. One line per clip; the Video band appears with the first one.
   //   { title: "Quarry", length: "0:15", loop: "media/loop-fleet-quarry.mp4", full: "media/fleet-quarry.mp4", poster: "media/fleet-quarry.jpg" },
   const VIDEOS = [
+    { title: "Cargo Van", length: "0:15", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
+    { title: "Utility Van", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
+    { title: "Quarry Sierra", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
+    { title: "Quarry Silverado", length: "0:15", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
+    { title: "Sierra Tailgate", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
+    { title: "Truck Bed", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
+    { title: "Duramax", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
+    { title: "Work Van", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    { title: "Framing", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
+    { title: "Fleet Lineup", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   ];
 
   // ADD STILLS HERE. Export each one to media/photos/800, 1200, 1800 and 3200 under the same file name.
@@ -417,9 +428,37 @@ footer :focus-visible { outline-color: var(--ink); }
     { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind" },
     { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580] },
     { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing" },
+    { file: "fleet-1559.jpg", alt: "White cargo van with its rear doors open under a curved canopy, worker with a hand truck" },
+    { file: "fleet-1572.jpg", alt: "White cargo van parked outside a modern office building", size: [1200, 1604] },
+    { file: "fleet-1603.jpg", alt: "Man sitting in the open rear of a white cargo van, working on a laptop" },
+    { file: "fleet-1613.jpg", alt: "Man seated in the cargo area of a white van, looking down at a device", size: [1200, 1577] },
+    { file: "fleet-1635.jpg", alt: "White cargo van parked beside a modern building" },
+    { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides" },
+    { file: "fleet-1677.jpg", alt: "Rearview mirror reflecting the road and trees" },
+    { file: "fleet-1689.jpg", alt: "White cargo van driving on a road at dusk" },
+    { file: "fleet-2047.jpg", alt: "Pickup kicking up dust beside a quarry wall, with an orange lift behind" },
+    { file: "fleet-2073.jpg", alt: "White pickup driving through dust in a quarry, conveyor behind" },
+    { file: "fleet-2149.jpg", alt: "Conveyor belts over a quarry, with a pickup and an orange lift below" },
+    { file: "fleet-2260.jpg", alt: "Dark GMC Sierra parked in a quarry under conveyor belts" },
+    { file: "fleet-2397.jpg", alt: "Pickup in a quarry with conveyors and equipment behind" },
+    { file: "fleet-2958.jpg", alt: "Fleet of pickups lined up across a quarry floor" },
+    { file: "fleet-3237.jpg", alt: "Dark Chevrolet pickup parked on gravel in a quarry" },
+    { file: "fleet-3241.jpg", alt: "Close-up of a dark Chevrolet grille and headlights" },
+    { file: "fleet-3248.jpg", alt: "Close-up of a dark pickup wheel and fender" },
+    { file: "fleet-3281.jpg", alt: "White pickup parked in a quarry, worker standing beside it" },
+    { file: "fleet-3340.jpg", alt: "Worker in a hard hat and safety vest on a phone beside a white truck" },
+    { file: "fleet-3497.jpg", alt: "Worker in a hard hat using a laptop while sitting on a tailgate" },
+    { file: "fleet-3549.jpg", alt: "White Silverado parked on rocky ground at dusk" },
+    { file: "fleet-4044.jpg", alt: "Man in a cowboy hat on a phone call, leaning on a truck" },
+    { file: "fleet-4236.jpg", alt: "Dark pickup parked in a driveway in front of a house", size: [1200, 1604] },
+    { file: "fleet-4270.jpg", alt: "Man standing beside a dark pickup in a residential driveway", size: [1200, 1564] },
+    { file: "fleet-4326.jpg", alt: "Hands fastening a strap inside a truck bed" },
+    { file: "fleet-4497.jpg", alt: "Woman working beside equipment under a covered structure, white pickup behind", size: [1200, 1569] },
+    { file: "fleet-4598.jpg", alt: "Man sitting in the open side door of a white van, houses behind" },
+    { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it" },
   ];
   // The "being added" note disappears once everything below is in.
-  const DELIVERABLES = { stills: 42, videos: 8 };
+  const DELIVERABLES = { stills: 52, videos: 10 };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = (n) => String(n).padStart(2, "0");
