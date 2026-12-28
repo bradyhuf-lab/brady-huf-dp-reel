@@ -184,6 +184,7 @@ footer :focus-visible { outline-color: var(--ink); }
   left: max(84px, env(safe-area-inset-left, 0px)); right: max(84px, env(safe-area-inset-right, 0px));
 }
 .vw-slide { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.vw-slide[aria-hidden="true"] { pointer-events: none; } /* the unseen neighbors must not block a click on the backdrop */
 .vw-frame { position: relative; width: min(100cqw, 100cqh * var(--r)); aspect-ratio: var(--r); background: var(--ink-2); overflow: hidden; }
 .vw-frame img, .vw-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
 .vw-frame .full { opacity: 0; transition: opacity .3s ease; }
@@ -454,12 +455,12 @@ footer :focus-visible { outline-color: var(--ink); }
       tile.addEventListener("pointerleave", () => stopPreview(tile));
       tile.addEventListener("focus", () => { if (!returningFocus && tile.matches(":focus-visible")) startPreview(tile, m); });
       tile.addEventListener("blur", () => stopPreview(tile));
-      tile.addEventListener("click", (e) => { if (e.detail < 2) viewer.clip(m, tile); }); // not the second half of a double-click
+      tile.addEventListener("click", () => viewer.clip(m, tile));
     } else {
       const i = PHOTOS.indexOf(m);
       tile.source = { src: `media/photos/800/${m.file}`, srcset: photoSet(m.file, [800, 1200, 1800]) };
       tile.setAttribute("aria-label", `View photo: ${m.alt}`);
-      tile.addEventListener("click", (e) => { if (e.detail < 2) viewer.photo(i, tile); });
+      tile.addEventListener("click", () => viewer.photo(i, tile));
     }
     return tile;
   }
@@ -512,7 +513,7 @@ footer :focus-visible { outline-color: var(--ink); }
     const spring = (response, rest) => ({ x: 0, v: 0, to: 0, damping: 1, response, rest, held: false });
     const page = spring(0.38, 0.0006), drop = spring(0.36, 0.3), show = spring(0.32, 0.002);
     const slides = new Map();
-    let index = 0, opener = null, closing = false, drag = null, swallowClick = false, raf = 0, then = 0, watcher = null;
+    let index = 0, opener = null, closing = false, drag = null, swallowClick = false, raf = 0, then = 0, watcher = null, closedAt = -1e4;
 
     const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
     const pitch = () => (innerWidth > 720 ? Math.min(innerWidth, 760) : innerWidth);
@@ -654,6 +655,7 @@ footer :focus-visible { outline-color: var(--ink); }
     function close() {
       if (closing || !isOpen()) return;
       closing = true;
+      closedAt = performance.now();
       show.to = 0;
       video.pause();
       lock(false);
@@ -675,6 +677,7 @@ footer :focus-visible { outline-color: var(--ink); }
     function finish() {
       raf = 0;
       drag = null;
+      stage.classList.remove("dragging");
       closing = false;
       for (const s of [page, drop, show]) { s.x = s.to = s.v = 0; s.held = false; }
       root.classList.remove("open");
@@ -758,11 +761,16 @@ footer :focus-visible { outline-color: var(--ink); }
       if (swallowClick) { e.preventDefault(); e.stopPropagation(); }
     }, true);
     stage.addEventListener("click", (e) => {
-      if (!closing || e.detail > 1) return; // on its way out: a click is meant for the tile underneath
+      if (!closing) return; // on its way out: a click is meant for the tile underneath
       const under = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(".tile"));
       if (under) { e.stopImmediatePropagation(); under.click(); }
     });
     stage.addEventListener("click", (e) => { if (show.x > 0.9 && !e.target.closest(".vw-frame")) close(); });
+
+    // When the first half of a double-click closes the viewer, the second half must not press whatever is behind it.
+    for (const type of ["mousedown", "click"]) document.addEventListener(type, (e) => {
+      if (e.detail > 1 && performance.now() - closedAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
 
     closeBtn.addEventListener("click", close);
     prevBtn.addEventListener("click", () => go(-1));
