@@ -163,6 +163,8 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote { margin: 0; display: grid; gap: clamp(20px, 2vw, 28px); align-content: start; min-width: 0; }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
+.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 42%; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: #141414; filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
 /* Work bands: outlined title, then a meta row */
@@ -354,7 +356,7 @@ footer :focus-visible { outline-color: var(--ink); }
     <p class="label">From set</p>
     <figure class="quote">
       <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
-      <figcaption><b>Autumn Spadaro</b> · Assistant Director</figcaption>
+      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
     </figure>
   </section>
 
