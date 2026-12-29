@@ -125,22 +125,22 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .panel { position: relative; overflow: hidden; background: var(--ink-2); }
 .panel video { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; object-fit: cover; }
 .hero::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 66%; pointer-events: none;
-  background: linear-gradient(to top, rgba(10,10,10,.94) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.18) 74%, rgba(10,10,10,0) 100%);
+  content: ""; position: absolute; inset: 0 0 auto; height: 66%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,10,10,.8) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.2) 74%, rgba(10,10,10,0) 100%);
 }
-.hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
-.hero-sub { margin: clamp(14px, 1.6vw, 26px) 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.75rem, 3.4vw, 4.5rem); line-height: .95; letter-spacing: 0; }
-.hero h1 {
-  margin: 0 0 0 -0.038em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: min(var(--h1, 20vw), 58svh); line-height: .78; letter-spacing: -0.012em; white-space: nowrap;
+/* One centered lockup: both lines scale from this font size. The subtitle size, tracking and offsets are fitted to the letterforms so its ink starts and ends exactly with BRADY HUF. */
+.hero-text {
+  position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + clamp(112px, 13svh, 136px)); z-index: 2; pointer-events: none;
+  width: max-content; transform: translateX(-50.36%); font-family: var(--display); text-transform: uppercase; white-space: nowrap;
+  font-size: min(var(--lockup, 12.3vw), 29svh);
 }
-.hero h1 span { display: inline-block; }
+.hero-sub { margin: .1em -.1em 0 .0209em; font-weight: 800; line-height: .95; }
+.hero-sub span { display: block; font-size: .3313em; letter-spacing: .05em; }
+.hero h1 { margin: 0; font-weight: 900; font-size: 1em; line-height: .78; letter-spacing: -0.012em; }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
   .wall { --panels: 2; } .panel:not(.phone) { display: none; }
-  .hero h1 { font-size: min(var(--h1-phone, 34vw), 24svh); line-height: .87; }
-  .hero-sub { font-size: 8.6vw; }
-  .hero h1 span { display: block; }
+  .hero { --lockup: 20vw; }
 }
 
 /* Quotes */
@@ -205,7 +205,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 @media (hover: hover) { .fleet-title-link:hover { opacity: .72; } }
 .fleet-title-link:active { opacity: .82; }
 
-.hero { --h1: 24.6vw; --h1-phone: 40vw; }
 
 .top .menu a.mail { display: none; } /* only in the phone sheet */
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
@@ -309,7 +308,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .fleet-bg { display: none; }
 @media (min-width: 701px) and (min-height: 500px) {
   /* Below the hero, text sits in one centered column on wide screens while the media keeps running edge to edge. */
-  main .wrap:not(.hero-text, .intro), main.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
+  main .wrap:not(.intro), main.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
   .quote { gap: clamp(28px, 3vw, 48px); }
   .quote blockquote { max-width: none; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.024em; }
 
@@ -478,9 +477,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       <div class="panel"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/picnic.jpg"><source src="media/loop-picnic.mp4" type="video/mp4" media="(min-width: 701px)"></video></div>
       <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fleet-03.jpg"><source src="media/loop-fleet-03.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
     </div>
-    <div class="hero-text wrap">
-      <h1 id="hero-title"><span>Brady</span> <span>Huf</span></h1>
-      <p class="hero-sub">Content Expansion Shooter</p>
+    <div class="hero-text">
+      <h1 id="hero-title">Brady Huf</h1>
+      <p class="hero-sub"><span>Content Expansion Shooter</span></p>
     </div>
   </section>
 
