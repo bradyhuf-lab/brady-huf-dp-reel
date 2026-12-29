@@ -1,4 +1,4 @@
-# Brady Huf · Photo + Video — Brand Guide
+# Brady Huf Brand Guide
 
 The look and voice of **reel.huf.media**, written down from the site's code (`index.html`, `chevy-fleet.html`) so any future page, case study or social asset matches it.
 
@@ -11,8 +11,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 | | |
 |---|---|
 | Name | **Brady Huf** |
-| Descriptor | **Photo + Video** |
-| Site title | **Content Expansion Shooter** |
+| Subtitle | **Content Expansion Shooter** |
 | Contact | **brady@huf.media** |
 | Domain | **reel.huf.media** |
 
@@ -20,7 +19,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - **What it is:** an extra shooter on a production who gets a lot more content out of the same shoot, for social media and other uses.
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
-- **About section (homepage, `#about`):** eyebrow "Content Expansion Shooter", heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
+- **About section (homepage, `#about`):** heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
 - **Proof on the site:** the Chevy Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
 - Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
@@ -43,10 +42,10 @@ One dark look. There is no light mode, and no accent color: the footage supplies
 | `--ink` | `#0A0A0A` | Page background, browser theme color |
 | `--ink-2` | `#151515` | Media tiles before they load |
 | `--fg` (Bone) | `#F4F1EA` | Text, outlined titles, focus rings |
-| `--muted` | `#98958D` | Labels, secondary text |
+| `--muted` | `#98958D` | Captions, secondary text |
 | `--line` | `rgba(244,241,234,.14)` | Hairline dividers on dark |
 | `--paper` | `#ECE8DF` | Footer background (inverted) |
-| `--paper-label` | `#625E57` | Labels on the Paper footer |
+| `--paper-label` | `#625E57` | Captions on Paper |
 | Paper line | `rgba(10,10,10,.2)` | Dividers on the Paper footer |
 | `--glass` | `rgba(24,24,23,.56)` + `blur(20px) saturate(170%)` | Floating controls over footage |
 | `--glass-edge` | `rgba(244,241,234,.16)` | 1px edge on glass controls |
@@ -55,25 +54,25 @@ One dark look. There is no light mode, and no accent color: the footage supplies
 
 ## 3. Typography
 
-All three fonts are free on Google Fonts:
+Both fonts are free on Google Fonts:
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500&display=swap">
 ```
 
 | Role | Font | Weights | Rules |
 |---|---|---|---|
 | Display | **Big Shoulders Display** | 700 / 800 / 900 | Always UPPERCASE. Tight line-height (`.78`–`1`). |
 | Body | **Schibsted Grotesk** | 400 / 500 | Sentence case. 16px, line-height 1.5. |
-| Labels | **DM Mono** | 400 / 500 | UPPERCASE, `0.72rem`, letter-spacing `0.12em`, tabular figures, Muted color. Header links and viewer controls use 500, normal case, `0.75rem`. |
 
-Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", Arial, sans-serif` (body) · `ui-monospace, Menlo, monospace` (mono).
+Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", Arial, sans-serif` (body).
 
 ### Type scale (from the site)
 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
-| Hero title ("Content Expansion Shooter", "Chevy Fleet") | Display 900 | Fitted to the full width. Homepage: `8.7vw`; `22.6vw` on three lines on phones (line-height `.87`). Case study: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
+| Hero title ("Brady Huf", "Chevy Fleet") | Display 900 | Fitted to the full width. Homepage: `24.6vw`; `40vw` on two lines on phones. Case study: `21.2vw`; `38vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
+| Hero subtitle ("Content Expansion Shooter") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
 | Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
@@ -83,22 +82,22 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | Quote | Body 400, max `38ch` | `clamp(1.35rem, 2.5vw, 2.4rem)` | `1.3` | `-0.018em` |
 | Case-study copy | Body 400, max `52ch` | `clamp(1.1rem, 1.6vw, 1.45rem)` | `1.5` | `-0.008em` |
 | Body | Body 400 | `1rem` | `1.5` | `0` |
-| Label | Mono 400 | `0.72rem` | `1.5` | `0.12em` |
+| Caption | Body 400 | `0.9375rem` | `1.4` | `0` |
 
-**Tracking follows size.** Big type tightens, small mono opens up. **Numbers are always tabular** (stats, durations, `01 / 13`), so counters never shift.
+**Tracking follows size.** Big type tightens, body stays near `0`.
 
 ---
 
 ## 4. Layout
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
-- **2px gaps** between photos and homepage video tiles; `clamp(20px, 2vw, 32px)` between chapters in the stills strip. The 10-clip case-study grid gets wider gutters: `clamp(12px, 2vw, 32px)`, rows `clamp(32px, 4.4vw, 72px)`.
+- **No gaps.** Photos and video cards in grids, strips and hero walls butt edge to edge and run the full screen width.
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
 - **Page order:** glass header → hero wall → quote or numbers → work bands → kit, case study and About with portrait (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
-- **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16 · Plays with sound`).
-- **Reading rows** are two columns: mono label in the left third, text in the right two thirds. One column under 860px.
+- **Section headers:** the title alone. No eyebrow above it and no label row below it.
+- **Reading rows** are one left-aligned column.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
 
 ---
@@ -117,8 +116,8 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 ### Stills
 - Exported from the full-res graded files at **800 / 1200 / 1800 / 3200px wide**, saved to `media/photos/<width>/<file>.jpg`.
 - Shown in **one horizontal strip, never cropped**: equal-height frames (`48svh`, 240–640px) that run off both screen edges, with a half-seen frame signaling more. Same strip on both pages, about one screen tall in total.
-- Browse by mouse drag, swipe, trackpad, arrow keys or the prev/next buttons. It never moves on its own and never captures vertical scrolling. A counter (`01–04 / 39`) and a 1px bar show position.
-- Hover lifts a frame 16px and shows its caption over a dark fade. A drag never opens a photo.
+- Browse by mouse drag, swipe, trackpad, arrow keys or the prev/next buttons. It never moves on its own and never captures vertical scrolling. A counter (`1–4 of 39`) and a 1px bar show position.
+- Hover shows a frame's caption over a dark fade. A drag never opens a photo.
 - The case study groups its stills by vehicle and location (`group` in `PHOTOS`). Each group is a chapter with a jump link above the strip and a wider gap in it. The viewer still swipes through all of them.
 - Every photo gets descriptive alt text (what's in the frame, e.g. "White Silverado parked below quarry walls"). It doubles as the caption in the viewer.
 
@@ -134,7 +133,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - `index.html` has its own `PHOTOS` list for the homepage.
 
 ### Share images
-- `og-reel.jpg` (homepage) and `og-chevy-fleet.jpg` (case study), 1200×630: five vertical frames side by side, wordmark top left, one mono line, giant Bone title along the bottom.
+- `og-reel.jpg` (homepage) and `og-chevy-fleet.jpg` (case study), 1200×630: five vertical frames side by side with no gaps, the giant Bone title along the bottom and the subtitle under it.
 
 ---
 
@@ -146,7 +145,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Never put glass on glass, and never use it for text blocks or footage.
 
 ### Touch
-- **Everything answers on press, not release:** controls scale to `.95` and tiles to `.975` in 80ms, then ease back over `.4–.5s`.
+- **Everything answers on press, not release:** controls scale to `.95` and tiles dim in place in 80ms, then ease back over `.4–.5s`.
 - Hover zoom on footage is `scale(1.025–1.03)` over `.9s`.
 
 ### Viewer physics
@@ -168,13 +167,12 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ## 7. Voice + copy
 
-- **Short.** Labels are a few words. Let the work talk.
-- **`+` instead of "and"** in labels: `Photo + Video`, `Booking + inquiries`, `Video + motion`.
-- **`·` as a separator:** `Video · 4 spots`, `Autumn Spadaro · Assistant Director`.
-- Labels and display headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
+- **Short and plain.** Let the work talk.
+- **`·` only in clip titles:** `GMC Savana · Roadside`.
+- Display headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
 - Case-study copy is **first person**, plain and factual.
-- Testimonials: the quote word for word, then a 56px round monochrome portrait and **Name** (bold) · role or company. Never edit a client's words.
-- Client names are the section titles (`Mitsubishi`, `Chevy Fleet`). It is always **Chevy Fleet**; use `GM / Chevy Fleet` only in a small label.
+- Testimonials: the quote word for word, then a 56px round monochrome portrait and **Name** (bold) with the role or company underneath. Never edit a client's words.
+- Client names are the section titles (`Mitsubishi`, `Chevy Fleet`). It is always **Chevy Fleet**.
 - When describing the service, lead with the outcome (**more content from the same shoot**) and the low-friction part (**without bothering motion or stills**). Shadow shooting is the how, not the headline.
 
 ---
@@ -183,12 +181,13 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 **Do**
 - Keep everything on Ink with Bone type.
-- Use the three fonts only, each in its role.
-- Lead with footage; keep copy to labels and a short paragraph.
+- Use the two fonts only, each in its role.
+- Lead with footage; let the heading carry the section and keep copy to a short paragraph.
 - Use only real, verified numbers: 3,509 photos shot, 52 retouched stills, 10 motion cuts, 62 pieces of content. "Up to 3× the finished assets" is the service promise, not a Chevy Fleet stat.
 
 **Don't**
 - Add colors, accent tints or a light theme.
+- Put small labels (eyebrows) above headings, or set anything in a monospace font.
 - Round, shadow or box the footage. Only floating controls are pills.
 - Publish placeholders. If work isn't ready, leave it out and say more is coming.
 - Set display type in lowercase or sentence case.

@@ -15,12 +15,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Brady Huf — Content Expansion Shooter">
 <meta name="twitter:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
 <meta name="twitter:image" content="https://huf.media/og-reel.jpg">
-<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -274,7 +274,7 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Shoot numbers */
 .stats-band { padding-block: clamp(56px, 7vw, 104px); }
 .stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); margin: 0; }
-.stat { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 26px); min-width: 0; }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: clamp(22px, 2.2vw, 34px); min-width: 0; }
 .stat-content { display: none; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: clamp(16px, 2.4vw, 36px); }
 .stat dd {
@@ -292,7 +292,7 @@ footer :focus-visible { outline-color: var(--ink); }
   .stat:first-child { grid-column: auto; padding-bottom: 0; padding-right: 12px; border-bottom: 0; }
   .stat + .stat { border-left: 1px solid var(--line); padding-left: 12px; }
   .stat-photos + .stat { border-left: 0; padding-left: 0; }
-  .stat dd { margin-top: auto; font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
+  .stat dd { font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
   .stat dt.label { font-size: 0.8125rem; line-height: 1.3; }
 }
 
