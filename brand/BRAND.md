@@ -71,7 +71,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
-| Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered at the top of the hero. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
+| Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
 | Case study hero title ("Chevy Fleet") | Display 900 | Fitted to the full width: `21.2vw`; `38vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
 | Case study hero subtitle ("GM case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
 | Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |

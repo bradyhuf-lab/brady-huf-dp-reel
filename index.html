@@ -125,13 +125,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .panel { position: relative; overflow: hidden; background: var(--ink-2); }
 .panel video { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; object-fit: cover; }
 .hero::after {
-  content: ""; position: absolute; inset: 0 0 auto; height: 66%; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(10,10,10,.8) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.2) 74%, rgba(10,10,10,0) 100%);
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,.58) 36%, rgba(10,10,10,.62) 52%, rgba(10,10,10,.56) 66%, rgba(10,10,10,.12) 100%);
 }
-/* One centered lockup: both lines scale from this font size. The subtitle size, tracking and offsets are fitted to the letterforms so its ink starts and ends exactly with BRADY HUF. */
+/* One lockup in the middle of the screen, set 16px low to balance the nav (the .029em corrects for the space under the last line). Both lines scale from this font size. The subtitle size, tracking and offsets are fitted to the letterforms so its ink starts and ends exactly with BRADY HUF. */
 .hero-text {
-  position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + clamp(112px, 13svh, 136px)); z-index: 2; pointer-events: none;
-  width: max-content; transform: translateX(-50.36%); font-family: var(--display); text-transform: uppercase; white-space: nowrap;
+  position: absolute; left: 50%; top: calc(50svh + 16px); z-index: 2; pointer-events: none;
+  width: max-content; transform: translate(-50.36%, calc(-50% + .029em)); font-family: var(--display); text-transform: uppercase; white-space: nowrap;
   font-size: min(var(--lockup, 12.3vw), 29svh);
 }
 .hero-sub { margin: .1em -.1em 0 .0209em; font-weight: 800; line-height: .95; }
@@ -409,7 +409,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 /* Phone rhythm: keep the section bands distinct while trimming the long scroll. */
 @media (max-width: 700px) {
-  .hero { height: 76svh; min-height: 500px; }
   .band { padding-block: 44px; }
   .band-head { gap: 8px; margin-bottom: 20px; }
   .band-head h2 { font-size: clamp(3rem, 14vw, 4.4rem); line-height: .86; }
