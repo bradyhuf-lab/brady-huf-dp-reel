@@ -126,9 +126,12 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); mask-composite: intersect;
 }
 @media (max-width: 700px) {
-  .me-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .me-frame { order: 0; width: min(100%, 420px); margin-inline: auto; }
-  .me-row > :last-child { position: relative; margin-top: -40px; }
+  footer { padding-block: 32px max(12px, env(safe-area-inset-bottom, 0px)); }
+  .big-mail { margin: 6px 0 20px; font-size: clamp(2rem, 13vw, 3.4rem); }
+  .me-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: end; margin-bottom: 20px; }
+  .me-frame { order: 0; width: 96px; margin: 0; }
+  .me-row > :last-child { position: relative; margin-top: 0; padding-bottom: 4px; }
+  .me-name { font-size: clamp(2rem, 8.8vw, 2.6rem); margin-bottom: 4px; }
 }
 .me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 
@@ -219,6 +222,18 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .more-band { padding-block: clamp(40px, 5vw, 72px); }
 .more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px; }
 .more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font-size: 0.8125rem; letter-spacing: 0.08em; font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .intro { gap: 4px; padding-top: calc(env(safe-area-inset-top, 0px) + 68px); padding-bottom: 14px; }
+  .intro h1 { font-size: clamp(2.75rem, 13vw, 3.5rem); line-height: .88; letter-spacing: -0.02em; }
+  .work { --gap: 5px; padding-block: 12px 18px; }
+  .mark { left: 6px; bottom: 6px; height: 22px; padding: 0 7px 0 6px; gap: 5px; border-radius: 11px; font-size: 0.65rem; letter-spacing: 0.02em; }
+  .mark svg { width: 7px; height: 8px; }
+  .more-band { padding-block: 10px; }
+  .more { flex-direction: column; align-items: stretch; gap: 0; }
+  .more a, .more button { width: 100%; min-height: 48px; }
+  .more > * + * { border-top: 1px solid var(--line); }
+}
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
 .viewer { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; overscroll-behavior: contain; }
@@ -320,7 +335,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 <footer class="wrap">
   <div class="me-row">
-    <div class="me-frame"><img class="me" src="media/brady-cutout-640.webp" srcset="media/brady-cutout-640.webp 640w, media/brady-cutout-1156.webp 1156w" sizes="(max-width: 700px) min(92vw, 420px), clamp(300px, 42vw, 640px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343"></div>
+    <div class="me-frame"><img class="me" src="media/brady-cutout-640.webp" srcset="media/brady-cutout-640.webp 640w, media/brady-cutout-1156.webp 1156w" sizes="(max-width: 700px) 108px, clamp(300px, 42vw, 640px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343"></div>
     <div>
       <p class="me-name">Brady Huf</p>
       <p class="label">Photo + Video · Content Expansion Shooter</p>
@@ -645,10 +660,10 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     return tile;
   }
 
-  // Rows. Phones 2, tablets 3, laptops 5 and 4 in turn, very wide screens 6. A short last row borrows from the one above.
+  // Rows. Phones and tablets 3, laptops 5 and 4 in turn, very wide screens 6. A short last row borrows from the one above.
   const work = document.getElementById("work");
   const tiles = WALL.map(makeTile);
-  const sizesOf = () => (innerWidth <= 700 ? [2] : innerWidth <= 1000 ? [3] : innerWidth <= 1900 ? [5, 4] : [6]);
+  const sizesOf = () => (innerWidth <= 1000 ? [3] : innerWidth <= 1900 ? [5, 4] : [6]);
   let layout = "";
   function layoutWall() {
     const cols = sizesOf();
