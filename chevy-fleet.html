@@ -603,7 +603,8 @@ footer :focus-visible { outline-color: var(--ink); }
 
   // Loads an image from its data-src, data-srcset and data-sizes, only once start() is called.
   // A failed request is retried twice with a pause. In between, and if it never works, the frame stays plain, not broken.
-  function createLoader(img, onFail = () => {}) {
+  // keepTrying: the viewer never gives up on a photo that is still open, one try every 4s.
+  function createLoader(img, onFail = () => {}, keepTrying = false) {
     const waits = [700, 2100];
     let on = img.hasAttribute("src"), tries = 0, timer = 0;
     const clear = () => { img.removeAttribute("srcset"); img.removeAttribute("src"); };
@@ -617,7 +618,7 @@ footer :focus-visible { outline-color: var(--ink); }
       if (!on) return;
       clear();
       clearTimeout(timer);
-      if (tries < waits.length) timer = setTimeout(load, waits[tries++]);
+      if (tries < waits.length || keepTrying) timer = setTimeout(load, waits[tries++] || 4000);
       else { on = false; tries = 0; onFail(); }
     };
     img.addEventListener("load", () => { tries = 0; });
@@ -996,8 +997,8 @@ footer :focus-visible { outline-color: var(--ink); }
       full.dataset.src = `media/photos/1800/${p.file}`;
       const show = () => full.classList.add("ready");
       full.addEventListener("load", () => full.decode().then(show, show));
-      el.small = createLoader(thumb);
-      el.large = createLoader(full);
+      el.small = createLoader(thumb, undefined, true);
+      el.large = createLoader(full, undefined, true);
       el.small.start();
       slides.set(i, el);
       area.append(el);

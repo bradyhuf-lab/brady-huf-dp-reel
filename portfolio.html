@@ -490,8 +490,8 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   const ratio = (m) => (m.full ? 9 / 16 : m.size ? m.size[0] / m.size[1] : 2 / 3);
   // Loads an image, retrying twice (0.8s, then 2.4s) past any cached failure. While it has nothing to show the
   // tile stays plain ink: the image is hidden, so no browser draws its broken-image icon.
-  function loadImage(img, { src, srcset = "", sizes = "" }, onReady, onFail) {
-    let tries = 0;
+  function loadImage(img, { src, srcset = "", sizes = "", keepTrying = false }, onReady, onFail) {
+    let tries = 0; // keepTrying: the viewer never gives up on a photo that is still open, one try every 4s
     const fresh = (list) => (tries ? list.replace(/\.jpg/g, `.jpg?retry=${tries}`) : list);
     const set = () => {
       if (sizes) img.sizes = sizes;
@@ -502,7 +502,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     img.onerror = () => {
       img.style.visibility = "hidden";
       unloadImage(img);
-      if (tries < 2) setTimeout(() => { if (img.isConnected) set(); }, 800 * 3 ** tries++);
+      if (tries < 2 || keepTrying) setTimeout(() => { if (img.isConnected) set(); }, Math.min(800 * 3 ** tries++, 4000));
       else if (onFail) onFail();
     };
     set();
@@ -777,8 +777,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       full.alt = p.alt;
       slides.set(i, el);
       area.append(el);
-      loadImage(thumb, { src: (tile && tile.naturalWidth && tile.currentSrc) || `media/photos/800/${p.file}` });
+      loadImage(thumb, { src: (tile && tile.naturalWidth && tile.currentSrc) || `media/photos/800/${p.file}`, keepTrying: true });
       loadImage(full, {
+        keepTrying: true,
         src: `media/photos/1800/${p.file}`,
         srcset: photoSet(p.file, [1200, 1800, 3200]),
         sizes: `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`,
@@ -999,7 +1000,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   }
   const viewer = createViewer({
     photos: PHOTOS,
-    tiles: tiles.filter((t, i) => WALL[i].file),
+    tiles: PHOTOS.map((p) => tiles[WALL.indexOf(p)]), // in PHOTOS order; photos past the wall have none
     onToggle(on) {
       viewerOpen = on;
       if (on) loops.forEach(syncLoop);
