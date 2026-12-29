@@ -75,20 +75,16 @@ a, button { touch-action: manipulation; }
   font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
 }
 
-/* Header: one translucent layer that fades out at its lower edge. It turns to paper over the footer. */
+/* Header: the only gradient at the top of the page, same as the homepage. It turns to paper over the footer. */
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
   color: var(--fg); pointer-events: none; transition: color .25s;
 }
-.top::before, .top::after {
-  content: ""; position: absolute; inset: 0 0 -32px; z-index: -1; transition: opacity .25s;
-  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
-}
-.top::before { background: linear-gradient(to bottom, rgba(10,10,10,.66), rgba(10,10,10,.4) 65%, rgba(10,10,10,0)); }
-.top::after { background: linear-gradient(to bottom, rgba(236,232,223,.94), rgba(236,232,223,.7) 65%, rgba(236,232,223,0)); opacity: 0; }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .25s; }
+.top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
 .top.on-paper::before { opacity: 0; }
 .top.on-paper::after { opacity: 1; }
@@ -195,7 +191,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .spot figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-right: 4px; }
 .spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.28rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
 
-/* Stills strip: one row of equal-height, uncropped frames that runs off both edges. Shared by index.html and chevy-fleet.html.
+/* Stills strip: one row of equal-height, uncropped frames that runs off both edges.
    It is a native sideways scroller, so touch, trackpad and vertical page scroll behave normally. */
 .strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .strip-nav { display: flex; align-items: center; gap: 4px; margin: 0 -14px -14px 0; }
@@ -246,6 +242,7 @@ footer :focus-visible { outline-color: var(--ink); }
 
 .hero { --h1: 21.2vw; --h1-phone: 38vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
+
 .top .menu a.mail { display: none; } /* only in the phone sheet */
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
@@ -267,8 +264,8 @@ footer :focus-visible { outline-color: var(--ink); }
   .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
 @media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
-.top.menu-open { color: var(--fg); } /* the sheet is ink even when the header is over the paper footer */
-.top.menu-open :focus-visible { outline-color: currentColor; }
+.top.menu-open { color: var(--fg); } /* the sheet is ink, even over the paper footer */
+.top.menu-open :focus-visible { outline-color: var(--fg); }
 
 /* Shoot numbers */
 .stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); padding-block: clamp(56px, 7vw, 112px) clamp(72px, 9vw, 144px); margin: 0; }
@@ -352,7 +349,7 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
-  .top::before, .top::after { bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; }
+  .top::before, .top::after { bottom: 0; }
   .top::before { background: var(--ink); }
   .top::after { background: var(--paper); }
   .vw-scrim { background: var(--ink); }
@@ -369,7 +366,7 @@ footer :focus-visible { outline-color: var(--ink); }
 <body>
 
 <header class="top wrap">
-  <a class="brand press" href="./">Brady Huf</a>
+  <a class="brand press" href="index.html" aria-label="Brady Huf, home">Brady Huf</a>
   <nav aria-label="Main">
     <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     <div class="menu" id="menu">
@@ -457,7 +454,7 @@ footer :focus-visible { outline-color: var(--ink); }
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
-    <a class="label link press" href="./">← Back to Reel</a>
+    <a class="label link press" href="index.html">← Home</a>
   </div>
 </footer>
 
@@ -646,7 +643,6 @@ footer :focus-visible { outline-color: var(--ink); }
 
   // ---------------------------------------------------------------------------
   // Stills strip: drag, swipe, arrow keys or the prev/next buttons.
-  // Keep this block identical in index.html and chevy-fleet.html.
   // Photos that share a `group` become one chapter with its own jump link.
   // ---------------------------------------------------------------------------
   function createStrip({ photos, onOpen }) {
@@ -1166,15 +1162,15 @@ footer :focus-visible { outline-color: var(--ink); }
     });
   }
 
-  // Header turns from ink glass to paper glass while the footer is under it.
-  const top_ = document.querySelector(".top");
+  // Header turns from ink to paper while the footer is under it.
+  const header = document.querySelector(".top");
   const footer = document.querySelector("footer");
-  const paintHeader = () => top_.classList.toggle("on-paper", footer.getBoundingClientRect().top < 30);
+  const paintHeader = () => header.classList.toggle("on-paper", footer.getBoundingClientRect().top < 30);
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);
   paintHeader();
   // Phone menu: the page behind is inert and locked while the sheet is open.
-  const header = top_, menuBtn = document.querySelector(".menu-btn");
+  const menuBtn = document.querySelector(".menu-btn");
   function setMenu(open) {
     if (open === header.classList.contains("menu-open")) return;
     header.classList.toggle("menu-open", open);
