@@ -256,22 +256,21 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 @media (max-width: 860px) { .split-spacer { display: none; } }
 
-/* Kit: four compact hairline columns on desktop, two by two on tablets, tight stacked list on mobile. */
+/* Kit: two by two so each spec line fits on one row, tight stacked list on mobile. */
 .kit { padding-block: 72px clamp(28px, 3vw, 40px); }
 .kit .band-head { gap: 6px; margin-bottom: clamp(16px, 1.8vw, 24px); }
 .kit .band-head h2 { font-size: clamp(3rem, 5.4vw, 5.2rem); line-height: .86; }
-.kit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 2.8vw, 44px); }
-.kit-item { display: grid; align-content: start; gap: 5px; min-width: 0; padding-block: clamp(12px, 1.4vw, 18px); border-block: 1px solid var(--line); }
+.kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 2.8vw, 44px); }
+.kit-item { display: grid; align-content: start; gap: 5px; min-width: 0; padding-block: 12px; border-block: 1px solid var(--line); }
 .kit-item .label { margin: 0; }
 .kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 2.3vw, 2.25rem); line-height: .96; letter-spacing: -0.012em; text-wrap: balance; }
 .kit-line { margin: 0; font-size: 0.9375rem; line-height: 1.42; letter-spacing: -0.004em; text-wrap: balance; }
-@media (min-width: 701px) and (max-width: 1100px) {
-  .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 701px) {
   .kit-item:nth-child(-n + 2) { border-bottom: 0; }
 }
 @media (max-width: 700px) {
   .kit-grid { grid-template-columns: minmax(0, 1fr); }
-  .kit-item { padding-block: 10px; gap: 4px; }
+  .kit-item { padding-block: 8px; gap: 3px; }
   .kit-item:not(:last-child) { border-bottom: 0; }
 }
 
@@ -493,21 +492,23 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     <div class="wrap kit-grid">
       <article class="kit-item">
         <p class="label">Camera</p>
-        <h3>Canon EOS C50</h3>
-        <p class="kit-line">7K full-frame Cinema RAW Light · 4K 120p · 32 MP stills</p>
+        <h3>Canon C50</h3>
+        <p class="kit-line">7K full-frame Open Gate · Cinema RAW Light · 4K 120p · 32 MP stills</p>
       </article>
       <article class="kit-item">
         <p class="label">Lens</p>
         <h3>Canon RF 24–105mm f/2.8 L IS USM Z</h3>
+        <p class="kit-line">Constant f/2.8 · 5.5-stop IS · iris ring</p>
       </article>
       <article class="kit-item">
         <p class="label">Audio</p>
         <h3>DJI Mic 3 + Shotgun Mic</h3>
-        <p class="kit-line">Wireless lav kit: 32-bit float · timecode<br>Shotgun boom kit</p>
+        <p class="kit-line">Wireless lav kit: 32-bit float · timecode · Shotgun boom kit</p>
       </article>
       <article class="kit-item">
         <p class="label">Gimbal</p>
         <h3>DJI RS 4 Pro</h3>
+        <p class="kit-line">4.5 kg payload · LiDAR focus · native vertical</p>
       </article>
     </div>
   </section>
