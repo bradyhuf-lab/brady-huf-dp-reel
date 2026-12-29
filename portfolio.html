@@ -119,13 +119,12 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; }
 .foot > * { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .me-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 42vw, 640px); gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
-/* A faint warm light behind the head separates dark hair from the ink. The jacket fades out at the sides and base. */
+/* A faint warm light behind the head separates dark hair, trousers and camera from the ink. The base fades out; the small mobile bust also fades at the sides. */
 .me-frame { order: 1; position: relative; isolation: isolate; }
 .me-frame::before { content: ""; position: absolute; inset: -6% -12% 0; z-index: -1; background: radial-gradient(closest-side, rgba(244, 241, 234, .2), rgba(244, 241, 234, .07) 55%, transparent); }
 .me {
-  display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343;
-  -webkit-mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in;
-  mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); mask-composite: intersect;
+  display: block; width: clamp(270px, 29vw, 420px); height: auto; margin-inline: auto; aspect-ratio: 1600 / 3048;
+  -webkit-mask: linear-gradient(to bottom, #000 90%, transparent); mask: linear-gradient(to bottom, #000 90%, transparent);
 }
 .me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 @media (max-width: 700px) {
@@ -133,6 +132,11 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .big-mail { margin: 6px 0 20px; font-size: clamp(2rem, 13vw, 3.4rem); }
   .me-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: end; margin-bottom: 20px; }
   .me-frame { order: 0; width: 96px; margin: 0; }
+  .me {
+    width: 100%; aspect-ratio: 320 / 372;
+    -webkit-mask: linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect;
+  }
   .me-row > :last-child { position: relative; margin-top: 0; padding-bottom: 4px; }
   .me-name { font-size: clamp(2rem, 8.8vw, 2.6rem); margin-bottom: 4px; }
 }
@@ -339,7 +343,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 <footer class="wrap">
   <div class="me-row">
-    <div class="me-frame"><img class="me" src="media/brady-cutout-640.webp" srcset="media/brady-cutout-640.webp 640w, media/brady-cutout-1156.webp 1156w" sizes="(max-width: 700px) 108px, clamp(300px, 42vw, 640px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343"></div>
+    <div class="me-frame"><picture><source media="(max-width: 700px)" srcset="media/brady-portrait-v2-bust-320.webp" width="320" height="372"><img class="me" src="media/brady-portrait-v2-600.webp" srcset="media/brady-portrait-v2-600.webp 600w, media/brady-portrait-v2-1000.webp 1000w, media/brady-portrait-v2-1600.webp 1600w" sizes="clamp(270px, 29vw, 420px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1600" height="3048"></picture></div>
     <div>
       <p class="me-name">Brady Huf</p>
       <p class="label">Photo + Video · Content Expansion Shooter</p>

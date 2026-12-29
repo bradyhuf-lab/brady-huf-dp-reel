@@ -297,7 +297,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 .case-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--fg); font-weight: 500; text-decoration: none; }
 
-/* About: the cutout stands on the ink footer, so the jacket meets its edge. Its cropped sides fade into the paper. */
+/* About: the cutout stands on the ink footer, so the black trousers run into its edge. */
 .about { padding-top: clamp(88px, 7.5vw, 112px); overflow-x: clip; }
 .me-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 41vw, 600px); gap: clamp(24px, 5vw, 80px); align-items: end; }
 .about-text { align-self: center; padding-bottom: var(--band); }
@@ -305,11 +305,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .about-text > p { margin: 0; max-width: 54ch; font-size: clamp(1rem, 1.25vw, 1.1875rem); line-height: 1.55; letter-spacing: -0.005em; text-wrap: pretty; }
 .about-text > p + p { margin-top: 1em; }
 .me-frame { order: 1; }
-.me {
-  display: block; width: 100%; height: auto; aspect-ratio: 1156 / 1343;
-  -webkit-mask: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 5%, rgba(0,0,0,0.2) 10%, rgba(0,0,0,0.5) 16%, rgba(0,0,0,0.8) 22%, rgba(0,0,0,0.95) 27%, rgba(0,0,0,1) 32%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.95) 73%, rgba(0,0,0,0.8) 78%, rgba(0,0,0,0.5) 84%, rgba(0,0,0,0.2) 90%, rgba(0,0,0,0.05) 95%, rgba(0,0,0,0) 100%);
-  mask: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 5%, rgba(0,0,0,0.2) 10%, rgba(0,0,0,0.5) 16%, rgba(0,0,0,0.8) 22%, rgba(0,0,0,0.95) 27%, rgba(0,0,0,1) 32%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.95) 73%, rgba(0,0,0,0.8) 78%, rgba(0,0,0,0.5) 84%, rgba(0,0,0,0.2) 90%, rgba(0,0,0,0.05) 95%, rgba(0,0,0,0) 100%);
-}
+.me { display: block; width: clamp(270px, 29vw, 420px); height: auto; margin-inline: auto; aspect-ratio: 1600 / 3048; }
 @media (max-width: 700px) {
   .me-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .me-frame { order: 0; border-bottom: 1px solid var(--line); }
@@ -535,7 +531,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   <section class="about wrap surface-paper" id="about" aria-labelledby="about-title">
     <div class="me-row">
-      <div class="me-frame"><img class="me" src="media/brady-cutout-640.webp" srcset="media/brady-cutout-640.webp 640w, media/brady-cutout-1156.webp 1156w" sizes="(max-width: 700px) min(68vw, 270px), clamp(300px, 41vw, 600px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1156" height="1343"></div>
+      <div class="me-frame"><img class="me" src="media/brady-portrait-v2-600.webp" srcset="media/brady-portrait-v2-600.webp 600w, media/brady-portrait-v2-1000.webp 1000w, media/brady-portrait-v2-1600.webp 1600w" sizes="(max-width: 700px) min(62vw, 270px), clamp(270px, 29vw, 420px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1600" height="3048"></div>
       <div class="about-text">
         <div class="band-head">
           <div class="meta"><span class="label">Content Expansion Shooter</span></div>
