@@ -97,7 +97,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
-- **Page order:** glass header → hero wall → quote or numbers → work bands → kit, case study and About with portrait (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
+- **Page order:** glass header → hero wall → work bands → quote. Homepage: portfolio, quote, kit, case study, About with portrait. Case study: numbers, Approach, video, stills, quote. The quote always comes after the work. Footer with the big email: Ink on the homepage, Paper on the case study.
 - **Section headers:** the title alone. No eyebrow above it and no label row below it.
 - **Desktop column:** below the hero, text sits in one centered column (max `1520px`) while photos and video still run edge to edge. Thin sections get larger type or a frame from the shoot, never empty space.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.

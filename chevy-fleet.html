@@ -302,6 +302,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .row { padding-block: var(--band); }
 .overview { display: grid; gap: 1.1em; font-size: clamp(1.0625rem, 1.5vw, 1.4rem); }
 .overview p { margin: 0; line-height: 1.55; letter-spacing: -0.006em; max-width: 54ch; text-wrap: pretty; }
+.overview.band-head { margin-bottom: 0; }
 
 .more { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: balance; }
 /* Phone rhythm. Keep this after the base rules above: same specificity, so the later rule wins. */
@@ -337,10 +338,12 @@ footer :focus-visible { outline-color: var(--ink); }
   .stat dd { font-size: clamp(5rem, 14.6vw, 15rem); }
 
   /* The shoot: words on one half, a frame from it on the other. */
-  .shoot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: 0; padding-right: 0 !important; }
-  .overview { font-size: clamp(1.125rem, 1.9vw, 2.125rem); padding: 48px clamp(32px, 5vw, 96px) 48px 0; }
+  .shoot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(320px, 33vw, 860px); padding-block: 0; }
+  main .shoot.wrap { padding-inline: var(--gutter) 0; } /* runs from the screen edge, so the title fills the space beside the photo at any width */
+  .overview { container-type: inline-size; align-content: space-between; gap: clamp(28px, 3vw, 64px); font-size: clamp(1.125rem, 1.9vw, 2.75rem); padding: clamp(40px, 4vw, 88px) clamp(32px, 4vw, 96px) clamp(40px, 4vw, 88px) 0; }
+  .overview.band-head h2 { font-size: 29cqw; line-height: .82; -webkit-text-stroke-width: max(1.5px, .007em); }
   .overview p { max-width: 34em; line-height: 1.42; }
-  .shoot-photo { display: block; width: 100%; height: 100%; min-height: clamp(320px, 33vw, 820px); object-fit: cover; }
+  .shoot-photo { display: block; position: absolute; right: 0; top: 0; width: calc((100% - var(--gutter)) / 2); height: 100%; object-fit: cover; } /* the text sets the height, the photo fills it */
 
   footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; padding-bottom: clamp(48px, 5vw, 80px); }
   .big-mail { margin: 0; }
@@ -459,22 +462,16 @@ footer :focus-visible { outline-color: var(--ink); }
     <p class="label wrap" id="piece-count">62 content pieces delivered</p>
   </section>
 
-  <section class="row wrap shoot surface-ink" aria-label="About the shoot">
-    <div class="overview">
+  <section class="row wrap shoot surface-ink" aria-labelledby="approach">
+    <div class="overview band-head">
+      <h2 id="approach">Approach</h2>
       <p>GM Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
     </div>
     <img class="shoot-photo" src="media/fleet-worker-wide-960.webp" srcset="media/fleet-worker-wide-960.webp 960w, media/fleet-worker-wide-1600.webp 1600w" sizes="50vw" width="1600" height="1120" alt="White Silverado parked in a quarry, worker standing beside it" loading="lazy" decoding="async">
   </section>
 
-  <section class="row words wrap surface-paper" aria-label="Kind words">
-    <figure class="quote">
-      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
-      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> Assistant Director</span></figcaption>
-    </figure>
-  </section>
-
   <!-- Appears on its own once VIDEOS (in the script below) has a clip in it. -->
-  <section class="band strip-band surface-ink" id="video-band" aria-labelledby="video" hidden>
+  <section class="band strip-band surface-ink-2" id="video-band" aria-labelledby="video" hidden>
     <div class="band-head wrap">
       <div class="strip-head">
         <h2 id="video">Video</h2>
@@ -491,7 +488,7 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
-  <section class="band strip-band surface-ink-2" aria-labelledby="photo">
+  <section class="band strip-band surface-ink" aria-labelledby="photo">
     <div class="band-head wrap">
       <div class="strip-head">
         <h2 id="photo">Stills</h2>
@@ -507,6 +504,13 @@ footer :focus-visible { outline-color: var(--ink); }
       <div class="strip-bar" aria-hidden="true"><i id="strip-bar"></i></div>
       <p class="more" id="more">More deliverables from this shoot are being added.</p>
     </div>
+  </section>
+
+  <section class="row words wrap surface-ink-2" aria-label="Kind words">
+    <figure class="quote">
+      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
+      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> Assistant Director</span></figcaption>
+    </figure>
   </section>
 </main>
 
