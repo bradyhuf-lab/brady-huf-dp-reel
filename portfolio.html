@@ -108,7 +108,7 @@ a, button { touch-action: manipulation; }
 /* Footer: stays on ink, so the portrait dissolves into the page */
 footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-block: clamp(56px, 7vw, 96px) max(16px, env(safe-area-inset-bottom, 0px)); }
 .big-mail {
-  display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
+  display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(2.4rem, 13.4vw, 17rem); line-height: .84; letter-spacing: -0.015em;
 }
