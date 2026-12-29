@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brady Huf · Portfolio</title>
+<meta name="description" content="Brady Huf, photo + video. Content expansion shooter. Mitsubishi video spots, a content expansion reel, and Chevy Fleet photo + video in one portfolio.">
+<link rel="canonical" href="https://huf.media/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brady Huf">
+<meta property="og:title" content="Brady Huf — Content Expansion Shooter">
+<meta property="og:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
+<meta property="og:url" content="https://huf.media/portfolio.html">
+<meta property="og:image" content="https://huf.media/og-reel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brady Huf — Content Expansion Shooter">
+<meta name="twitter:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
+<meta name="twitter:image" content="https://huf.media/og-reel.jpg">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<style>
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #141413;
+  --ink-3: #1c1c1a;
+  --line: rgba(244, 241, 234, .14);
+  --fg: #f4f1ea;
+  --muted: #9c988f;
+  --paper: #ece8df;
+  --paper-label: #5f5b54;
+  --paper-line: rgba(10, 10, 10, .14);
+  --glass: rgba(24, 24, 23, .56);
+  --glass-edge: rgba(244, 241, 234, .16);
+  --glass-blur: blur(20px) saturate(170%);
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --gutter: clamp(16px, 3vw, 40px);
+  --band: clamp(56px, 6.5vw, 92px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--ink); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+a, button { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.wrap {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.label {
+  font-family: var(--mono); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
+}
+
+/* Header: the only gradient at the top of the page, same as the homepage. It starts as solid page ink, so it meets the overscroll
+   area without an edge, and eases out over the work. No backdrop-filter or mask: that layer can slip during the overscroll bounce. */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
+  color: var(--fg); pointer-events: none; transition: color .14s;
+}
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
+.top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
+/* Phones: the intro sits right under the header, so the gradient only comes in as the page starts to scroll. */
+@media (max-width: 700px) { .top::before { opacity: var(--shade, 1); } }
+.top.on-paper { color: var(--ink); }
+.top.on-paper::before { opacity: 0; }
+.top.on-paper::after { opacity: 1; }
+.top.on-paper :focus-visible { outline-color: var(--ink); }
+.top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
+.brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
+.top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+.top nav a { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.04em; }
+
+/* Press feedback: lands on pointer-down in 80ms, eases back on release. */
+.press { transition: transform .4s var(--ease), opacity .25s, background-color .2s, color .2s, border-color .2s; }
+.press:active { transform: scale(.95); opacity: .72; transition-duration: .08s; }
+.tile-press { transition: transform .5s var(--ease), filter .3s; }
+.tile-press:active { transform: scale(.975); filter: brightness(.86); transition-duration: .08s; }
+@media (hover: hover) {
+  .top nav a:hover, .link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+}
+
+/* Footer: same as the homepage, with the name and tagline sharing the email's row. Phones stack them beside a small bust. */
+footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-block: clamp(56px, 7vw, 96px) max(16px, env(safe-area-inset-bottom, 0px)); }
+.big-mail {
+  display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(3.4rem, 6vw, 7.5rem); line-height: .84; letter-spacing: -0.015em;
+}
+.big-mail:active { transform: scale(.985); }
+@media (hover: hover) { .big-mail:hover { color: transparent; -webkit-text-stroke: 1.5px var(--fg); } }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; }
+.foot > * { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.me-frame { display: none; }
+.me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 3vw, 3.75rem); line-height: .84; letter-spacing: -0.015em; }
+@media (min-width: 701px) {
+  footer { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; }
+  .me-row { grid-area: 1 / 2 / 3 / 3; align-self: end; margin-bottom: clamp(40px, 6vw, 80px); text-align: right; text-wrap: balance; } /* same bottom margin as .big-mail */
+  .foot { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  footer { padding-block: 32px max(12px, env(safe-area-inset-bottom, 0px)); }
+  .big-mail { margin: 6px 0 20px; font-size: clamp(2rem, 13vw, 3.4rem); }
+  .me-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: end; margin-bottom: 20px; }
+  /* A faint warm light behind the head separates dark hair from the ink. The bust fades out at the base and sides. */
+  .me-frame { display: block; position: relative; isolation: isolate; width: 96px; }
+  .me-frame::before { content: ""; position: absolute; inset: -6% -12% 0; z-index: -1; background: radial-gradient(closest-side, rgba(244, 241, 234, .2), rgba(244, 241, 234, .07) 55%, transparent); }
+  .me {
+    display: block; width: 100%; height: auto; aspect-ratio: 320 / 372;
+    -webkit-mask: linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect;
+  }
+  .me-row > :last-child { position: relative; margin-top: 0; padding-bottom: 4px; }
+  .me-name { font-size: clamp(2rem, 8.8vw, 2.6rem); margin-bottom: 4px; }
+}
+
+.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.top .menu a.mail { display: none; } /* only in the phone sheet */
+/* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
+.menu { display: contents; }
+.menu-btn { display: none; }
+@media (min-width: 701px) { .menu a { position: relative; } .menu a::after { content: ""; position: absolute; inset: 0 -11px; } } /* short links still get a 44px target */
+@media (max-width: 700px) {
+  .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
+  .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+  .menu-btn i { width: 22px; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
+  .menu-open .menu-btn i:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .menu {
+    position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) var(--gutter) 32px; background: var(--ink); pointer-events: auto;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s;
+  }
+  .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+  .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+  .top .menu a.mail { display: inline-flex; }
+  .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
+}
+@media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
+.top.menu-open { color: var(--fg); }
+.top.menu-open::before { opacity: 1; }
+.top.menu-open::after { opacity: 0; }
+.top.menu-open :focus-visible { outline-color: var(--fg); }
+
+/* Surface rhythm */
+.surface-ink { background: var(--ink); color: var(--fg); }
+.surface-ink-2 { background: var(--ink-2); color: var(--fg); border-top: 1px solid var(--line); }
+.surface-paper {
+  --line: var(--paper-line);
+  --muted: var(--paper-label);
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-paper :focus-visible { outline-color: var(--ink); }
+
+/* Intro: consistent eyebrow above heading, then stepped surface into the work */
+.intro {
+  display: grid; gap: clamp(10px, 1.1vw, 16px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(96px, 7.5vw, 120px)); padding-bottom: clamp(32px, 4vw, 56px);
+}
+.intro h1 {
+  margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(4.2rem, 9vw, 11rem); line-height: .82; letter-spacing: -0.015em; font-optical-sizing: auto;
+}
+.intro .label { color: var(--muted); font-weight: 500; }
+
+/* The wall: photos and clips in justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
+.work { --gap: clamp(8px, 1.4vw, 20px); display: grid; gap: var(--gap); padding-block: clamp(36px, 4.5vw, 64px) clamp(48px, 6vw, 88px); }
+.work:empty { min-height: 200vh; } /* holds the footer down until the rows are in */
+.work-row { display: flex; gap: var(--gap); }
+.tile {
+  position: relative; flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0;
+  background: var(--ink-3); color: var(--fg); text-align: left; cursor: pointer; overflow: hidden;
+}
+.tile img, .tile video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .9s var(--ease); }
+.tile img { opacity: 0; }
+.tile img.ready { opacity: 1; }
+.tile video { opacity: 0; transition-duration: .25s, .9s; pointer-events: none; } /* presses belong to the card */
+.tile video.playing { opacity: 1; }
+
+/* Video indicator: the same small play mark and length on every clip. The title joins it on hover or focus. */
+.mark {
+  position: absolute; left: clamp(8px, .8vw, 12px); bottom: clamp(8px, .8vw, 12px); z-index: 1; display: inline-flex; align-items: center; gap: 7px;
+  height: 26px; padding: 0 10px 0 9px; border-radius: 13px; background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  font-family: var(--mono); font-weight: 500; font-size: 0.7rem; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+}
+.mark svg { width: 8px; height: 9px; fill: currentColor; }
+.name {
+  position: absolute; inset: auto 0 0; padding: 72px clamp(8px, .8vw, 12px) 46px; display: grid; gap: 5px; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(to top, rgba(10,10,10,.82), rgba(10,10,10,.5) 55%, rgba(10,10,10,0));
+}
+.name b { font-family: var(--display); font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.7rem); line-height: 1.02; letter-spacing: -0.004em; text-transform: uppercase; text-wrap: balance; }
+.name .label { color: var(--fg); }
+.tile:focus-visible .name { opacity: 1; }
+@media (hover: hover) {
+  .tile:hover :is(img, video) { transform: scale(1.025); }
+  .tile:hover .name { opacity: 1; }
+}
+
+/* After the wall: the rest of the stills and the case study on bone, separating the gallery from the ink footer */
+.more-band { padding-block: clamp(20px, 2vw, 32px); }
+.more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px; }
+.more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font-size: 0.8125rem; letter-spacing: 0.08em; font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .intro { gap: 4px; padding-top: calc(env(safe-area-inset-top, 0px) + 68px); padding-bottom: 14px; }
+  .intro h1 { font-size: clamp(2.75rem, 13vw, 3.5rem); line-height: .88; letter-spacing: -0.02em; }
+  .work { --gap: 5px; padding-block: 12px 18px; }
+  .mark { left: 6px; bottom: 6px; height: 22px; padding: 0 7px 0 6px; gap: 5px; border-radius: 11px; font-size: 0.65rem; letter-spacing: 0.02em; }
+  .mark svg { width: 7px; height: 8px; }
+  .more-band { padding-block: 10px; }
+  .more { flex-direction: column; align-items: stretch; gap: 0; }
+  .more a, .more button { width: 100%; min-height: 48px; }
+  .more > * + * { border-top: 1px solid var(--line); }
+}
+
+/* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
+.viewer { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; overscroll-behavior: contain; }
+.viewer.open { display: block; }
+.vw-scrim { position: absolute; inset: 0; background: rgba(8, 8, 8, .97); }
+.vw-stage { position: absolute; inset: 0; touch-action: pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+.vw-stage.dragging { cursor: grabbing; }
+.viewer[data-mode="video"] .vw-stage { cursor: default; }
+.vw-area {
+  position: absolute; container-type: size;
+  top: calc(env(safe-area-inset-top, 0px) + 72px); bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  left: max(84px, env(safe-area-inset-left, 0px)); right: max(84px, env(safe-area-inset-right, 0px));
+}
+.vw-slide { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.vw-slide[aria-hidden="true"] { pointer-events: none; } /* the unseen neighbors must not block a click on the backdrop */
+.vw-frame { position: relative; width: min(100cqw, 100cqh * var(--r)); aspect-ratio: var(--r); background: var(--ink-2); overflow: hidden; }
+.vw-frame img, .vw-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.vw-frame .full { opacity: 0; transition: opacity .3s ease; }
+.vw-frame .full.ready { opacity: 1; }
+.viewer[data-mode="photo"] .vw-clip, .viewer[data-mode="video"] .vw-photo { display: none; }
+.vw-chrome { position: absolute; inset: 0; pointer-events: none; }
+.vw-btn, .vw-count {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; margin: 0;
+  background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+}
+.vw-btn { pointer-events: auto; cursor: pointer; padding: 0; min-width: 44px; }
+.vw-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .vw-btn:not([aria-disabled="true"]):hover { background: var(--fg); color: var(--ink); } }
+.vw-btn[aria-disabled="true"] { color: rgba(244, 241, 234, .34); cursor: default; }
+.vw-close { top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding: 0 16px 0 18px; gap: 10px; }
+.vw-close svg { width: 12px; height: 12px; }
+.vw-count { top: calc(env(safe-area-inset-top, 0px) + 14px); left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding: 0 18px; }
+.vw-prev { left: max(var(--gutter), env(safe-area-inset-left, 0px)); top: calc(50% - 22px); }
+.vw-next { right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: calc(50% - 22px); }
+.vw-caption {
+  position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); left: 84px; right: 84px; min-height: 44px; margin: 0;
+  display: grid; place-items: center; text-align: center; text-wrap: balance; font-size: 0.9375rem; line-height: 1.35; letter-spacing: 0.002em;
+}
+.viewer[data-mode="video"] :is(.vw-prev, .vw-next, .vw-count) { display: none; }
+@media (max-width: 720px) {
+  .vw-area { left: 0; right: 0; }
+  .vw-prev, .vw-next { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
+  .vw-caption { left: 72px; right: 72px; font-size: 0.875rem; }
+}
+
+/* Preferences. Motion, transparency and contrast are separate settings, so each is handled on its own. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .press:active, .tile-press:active, .big-mail:active { transform: none; }
+  .tile img, .tile video { transition: opacity .2s; }
+  .tile:hover :is(img, video) { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
+  .top::before, .top::after { bottom: 0; }
+  .top::before { background: var(--ink); }
+  .top::after { background: var(--paper); }
+  .vw-scrim { background: var(--ink); }
+}
+@media (prefers-contrast: more) {
+  :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
+  .top::before { border-bottom: 1px solid var(--fg); }
+  .top::after { border-bottom: 1px solid var(--ink); }
+  .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="brand press" href="index.html" aria-label="Brady Huf, home">Brady Huf</a>
+  <nav aria-label="Main">
+    <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <a class="press" href="portfolio.html" aria-current="page">Portfolio</a>
+      <a class="press" href="chevy-fleet.html">Case Study</a>
+      <a class="press" href="index.html#kit">Kit</a>
+      <a class="press" href="index.html#about">About</a>
+      <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
+    </div>
+    <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro wrap surface-ink">
+    <p class="label">Photo + Video · <span style="white-space:nowrap">Content Expansion Shooter</span></p>
+    <h1>Portfolio</h1>
+  </section>
+  <section class="work wrap surface-ink-2" id="work" aria-label="Photo + video"></section>
+  <section class="more-band surface-paper" aria-label="Chevy Fleet archive">
+    <div class="more wrap">
+      <button type="button" class="label link press" id="all-stills">All stills →</button>
+      <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="me-row">
+    <div class="me-frame"><img class="me" src="media/brady-portrait-v2-bust-320.webp" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="320" height="372"></div>
+    <div>
+      <p class="me-name">Brady Huf</p>
+      <p class="label">Photo + Video · Content Expansion Shooter</p>
+    </div>
+  </div>
+  <p class="label">Bookings</p>
+  <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
+  <div class="foot">
+    <span class="label">© 2026 Brady Huf</span>
+    <a class="label link press" href="index.html">← Home</a>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Media viewer" data-mode="photo">
+  <div class="vw-scrim"></div>
+  <div class="vw-stage">
+    <div class="vw-area">
+      <div class="vw-slide vw-clip"><div class="vw-frame" style="--r:.5625"><video controls playsinline preload="none"></video></div></div>
+    </div>
+  </div>
+  <div class="vw-chrome">
+    <p class="vw-count"></p>
+    <button class="vw-btn vw-close press" type="button">Close <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
+    <button class="vw-btn vw-prev press" type="button" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button>
+    <button class="vw-btn vw-next press" type="button" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+    <p class="vw-caption" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  // Each clip has a poster, a short muted loop for the page and the full export for playback with sound.
+  const clip = (title, client, length, name) => ({ title, client, length, poster: `media/${name}.jpg`, loop: `media/loop-${name}.mp4`, full: `media/${name}.mp4` });
+  // Chevy Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
+  const still = (name, alt, size) => ({ file: `fleet-${name}.jpg`, alt, size });
+
+  // THE WALL, in order. Reorder, add or remove lines here and the rows re-balance on their own.
+  const WALL = [
+    still("3340", "Driver in a safety vest using the dash touchscreen, hard hat on the console"),
+    clip("Content Expansion Reel", "", "0:29", "reel"),
+    still("09", "Builder checking a phone at a sawhorse table, Silverado behind"),
+    clip("Picnic", "Mitsubishi", "0:17", "picnic"),
+    still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
+
+    still("05", "White Silverado parked below quarry walls"),
+    clip("Chevy Silverado + Express · Framing Site", "Chevy Fleet", "0:29", "fleet-08"),
+    still("welder", "Welder at night surrounded by sparks and smoke"),
+    still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"),
+
+    clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"),
+    still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
+    still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
+    clip("Chevy Express · Office Canopy", "Chevy Fleet", "0:15", "fleet-01"),
+    still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
+
+    still("07", "Man stepping out of a white pickup on a gravel job site"),
+    still("4326", "Hands plugging a power cord into a truck bed outlet"),
+    clip("Fishing", "Mitsubishi", "0:15", "fishing"),
+    still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
+
+    clip("Chevy + GMC Fleet · Quarry", "Chevy Fleet", "0:29", "fleet-10"),
+    still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
+    still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
+    clip("Chevy Silverado + Silverado HD · Framing Site", "Chevy Fleet", "0:15", "fleet-09"),
+
+    still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
+    clip("Prom", "Mitsubishi", "0:17", "prom"),
+    still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
+    still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
+
+    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:27", "fleet-05"),
+    still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
+    still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
+    still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"),
+    clip("Chevy Silverado HD · Quarry", "Chevy Fleet", "0:21", "fleet-07"),
+
+    still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
+    still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"),
+    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:23", "fleet-03"),
+
+    still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"),
+    still("03", "White Silverado with headlights on at dusk on a cleared lot"),
+  ];
+  // Alternate angles that would crowd the wall. Swiping past its last photo carries on into these.
+  const MORE_STILLS = [
+    still("08", "Blue Silverado HD and white Silverado in a quarry"),
+    still("2958", "Four Chevy and GMC pickups lined up across a quarry floor"),
+    still("3281", "White Silverado parked in a quarry, worker standing beside it"),
+    still("3497", "Worker in a hard hat and safety vest leaning on a white truck bed, seen from behind"),
+    still("3248", "Close-up of a dark blue Silverado HD rear wheel and fender"),
+    still("2397", "GMC Sierra HD in a quarry with a loader and conveyors behind"),
+    still("11", "Close-up of a Silverado grille and headlight"),
+    still("16", "White Silverado parked at a new home construction site", [1200, 1580]),
+    still("12", "Woman on a laptop on a tailgate next to lumber stacks and framing", [1200, 1530]),
+    still("4772", "Rear of a white Silverado with an orange telehandler raised behind it"),
+    still("4236", "Dark blue Silverado HD outside a house being framed, seen from above", [1200, 1604]),
+    still("4270", "Builder carrying a tool bag past a dark blue Silverado HD at a framing site", [1200, 1564]),
+    still("1572", "White Chevy Express parked outside a modern office building", [1200, 1604]),
+    still("1635", "White Chevy Express parked beside a modern building"),
+    still("1613", "Worker seated between the open rear doors of a white cargo van, looking down at a laptop", [1200, 1577]),
+  ];
+  const PHOTOS = [...WALL.filter((m) => m.file), ...MORE_STILLS];
+  const STILL_ORDER = [
+    "3340",
+    "09",
+    "2149",
+    "05",
+    "07",
+    "1613",
+    "3237",
+    "12",
+    "2260",
+    "2958",
+    "1572",
+    "4772",
+    "04",
+    "4236",
+    "3241",
+    "4270",
+    "2047",
+    "1677",
+    "14",
+    "3281",
+    "1559",
+    "4326",
+    "1689",
+    "3549",
+    "4497",
+    "2397",
+    "4598",
+    "06",
+    "1635",
+    "03",
+    "08",
+    "welder",
+    "3248",
+    "11",
+    "2073",
+    "17",
+    "3497",
+    "1603",
+    "16",
+  ];
+  const stillRank = new Map(STILL_ORDER.map((name, i) => [`fleet-${name}.jpg`, i]));
+  PHOTOS.sort((a, b) => stillRank.get(a.file) - stillRank.get(b.file));
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const pad = (n) => String(n).padStart(2, "0");
+  const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
+  const ratio = (m) => (m.full ? 9 / 16 : m.size ? m.size[0] / m.size[1] : 2 / 3);
+  // Loads an image, retrying twice (0.8s, then 2.4s) past any cached failure. While it has nothing to show the
+  // tile stays plain ink: the image is hidden, so no browser draws its broken-image icon.
+  function loadImage(img, { src, srcset = "", sizes = "", keepTrying = false }, onReady, onFail) {
+    let tries = 0; // keepTrying: the viewer never gives up on a photo that is still open, one try every 4s
+    const fresh = (list) => (tries ? list.replace(/\.jpg/g, `.jpg?retry=${tries}`) : list);
+    const set = () => {
+      if (sizes) img.sizes = sizes;
+      if (srcset) img.srcset = fresh(srcset);
+      img.src = fresh(src);
+    };
+    img.onload = () => { img.style.visibility = ""; if (onReady) img.decode().catch(() => {}).then(onReady); };
+    img.onerror = () => {
+      img.style.visibility = "hidden";
+      unloadImage(img);
+      if (tries < 2 || keepTrying) setTimeout(() => { if (img.isConnected) set(); }, Math.min(800 * 3 ** tries++, 4000));
+      else if (onFail) onFail();
+    };
+    set();
+  }
+  function unloadImage(img) {
+    img.removeAttribute("srcset");
+    img.removeAttribute("src");
+  }
+
+  // Gentle loading: a tile asks for its image near the screen, and at most four download at once, closest first.
+  const waiting = new Set();
+  let loading = 0;
+  function pump() {
+    const away = (t) => { const b = t.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2); };
+    while (loading < 4 && waiting.size) {
+      const tile = [...waiting].reduce((a, b) => (away(b) < away(a) ? b : a));
+      const img = tile.querySelector("img");
+      let slow = 0, held = true;
+      const next = () => { clearTimeout(slow); if (held) { held = false; loading--; pump(); } };
+      waiting.delete(tile);
+      near.unobserve(tile);
+      loading++;
+      slow = setTimeout(next, 12000); // a stalled download gives up its place in line, not its image
+      loadImage(img, tile.source, () => { img.classList.add("ready"); next(); }, next);
+    }
+  }
+  const near = new IntersectionObserver((seen) => {
+    seen.forEach(({ isIntersecting, target }) => waiting[isIntersecting ? "add" : "delete"](target));
+    pump();
+  }, { rootMargin: "500px 0px" });
+
+  // Clips rest on their poster until hovered/focused on desktop, or >=60% visible on touch (max 2 playing).
+  // Reduced motion keeps every poster still.
+  const loops = [];
+  let viewerOpen = false, returningFocus = false;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const syncLoop = (l) => {
+    if (l.active && !viewerOpen && !reduced.matches) {
+      if (!l.video.getAttribute("src")) {
+        l.video.src = l.src;
+        l.video.addEventListener("playing", () => l.video.classList.add("playing"), { once: true });
+      }
+      l.video.play().catch(() => {
+        l.active = false;
+        l.video.classList.remove("playing");
+        l.video.pause();
+        if (l.video.getAttribute("src")) {
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      });
+    } else {
+      l.video.pause();
+      if (!l.active) {
+        l.video.classList.remove("playing");
+        if (l.video.getAttribute("src")) { // drops the download and returns to poster
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      }
+    }
+  };
+  function stopHoverLoops(except) {
+    loops.forEach((o) => {
+      if (o !== except && o.active) {
+        o.active = false;
+        syncLoop(o);
+      }
+    });
+  }
+  function reconcileTouchLoops() {
+    if (fineHover.matches) return;
+    if (viewerOpen || reduced.matches) {
+      loops.forEach(syncLoop);
+      return;
+    }
+    let playing = 0;
+    loops.forEach((l) => {
+      if (l.active && !l.inView) {
+        l.active = false;
+        syncLoop(l);
+      } else if (l.active && l.inView) {
+        playing++;
+      }
+    });
+    loops.forEach((l) => {
+      if (playing < 2 && l.inView && !l.active) {
+        l.active = true;
+        playing++;
+        syncLoop(l);
+      } else if (l.active) {
+        syncLoop(l);
+      }
+    });
+  }
+  const touchLoops = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const l = loops.find((o) => o.el === entry.target);
+      if (l) l.inView = entry.isIntersecting;
+    });
+    reconcileTouchLoops();
+  }, { threshold: 0.6 });
+  reduced.addEventListener("change", () => (fineHover.matches ? loops.forEach(syncLoop) : reconcileTouchLoops()));
+  fineHover.addEventListener("change", () => {
+    stopHoverLoops();
+    if (!fineHover.matches) reconcileTouchLoops();
+  });
+
+  function makeTile(m) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "tile tile-press";
+    tile.style.setProperty("--r", ratio(m));
+    const img = new Image(...(m.full ? [720, 1280] : m.size || [1200, 1800]));
+    img.alt = ""; // the button carries the description
+    img.decoding = "async";
+    img.draggable = false;
+    tile.append(img);
+    if (m.full) {
+      tile.source = { src: m.poster };
+      tile.setAttribute("aria-label", `Play ${[m.title, m.client].filter(Boolean).join(", ")}, with sound`);
+      tile.insertAdjacentHTML("beforeend", `<span class="name"><b>${m.title}</b>${m.client ? `<span class="label">${m.client}</span>` : ""}</span><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>${m.length}</span>`);
+      const video = document.createElement("video");
+      video.muted = video.loop = video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("aria-hidden", "true");
+      video.tabIndex = -1;
+      video.preload = "none";
+      img.after(video);
+      const l = { el: tile, video, src: m.loop, active: false, inView: false };
+      loops.push(l);
+      touchLoops.observe(tile);
+      const start = () => {
+        if (!fineHover.matches || reduced.matches || viewerOpen) return;
+        stopHoverLoops(l);
+        l.active = true;
+        syncLoop(l);
+      };
+      const stop = () => {
+        if (!fineHover.matches || !l.active) return;
+        l.active = false;
+        syncLoop(l);
+      };
+      tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") start(); });
+      tile.addEventListener("pointerleave", stop);
+      tile.addEventListener("focus", () => { if (!returningFocus && tile.matches(":focus-visible")) start(); });
+      tile.addEventListener("blur", stop);
+      tile.addEventListener("click", () => viewer.clip(m, tile));
+    } else {
+      const i = PHOTOS.indexOf(m);
+      tile.source = { src: `media/photos/800/${m.file}`, srcset: photoSet(m.file, [800, 1200, 1800]) };
+      tile.setAttribute("aria-label", `View photo: ${m.alt}`);
+      tile.addEventListener("click", () => viewer.photo(i, tile));
+    }
+    return tile;
+  }
+
+  // Rows. Phones and tablets 3, laptops 5 and 4 in turn, very wide screens 6. A short last row borrows from the one above.
+  const work = document.getElementById("work");
+  const tiles = WALL.map(makeTile);
+  const sizesOf = () => (innerWidth <= 1000 ? [3] : innerWidth <= 1900 ? [5, 4] : [6]);
+  let layout = "";
+  function layoutWall() {
+    const cols = sizesOf();
+    if (layout === cols.join()) return;
+    layout = cols.join();
+    const rows = [];
+    for (let i = 0, r = 0; i < tiles.length; r++) rows.push(tiles.slice(i, (i += cols[r % cols.length])));
+    if (rows.length > 1) {
+      const last = rows[rows.length - 1], above = rows[rows.length - 2];
+      while (last.length < above.length - 1) last.unshift(above.pop());
+    }
+    const focused = document.activeElement;
+    work.replaceChildren(...rows.map((group) => {
+      const row = document.createElement("div");
+      row.className = "work-row";
+      const sum = group.reduce((n, t) => n + Number(t.style.getPropertyValue("--r")), 0);
+      group.forEach((t) => { if (t.source.srcset) t.firstChild.sizes = t.source.sizes = `${Math.ceil((t.style.getPropertyValue("--r") / sum) * 100)}vw`; });
+      row.append(...group);
+      return row;
+    }));
+    if (tiles.includes(focused)) focused.focus({ preventScroll: true });
+  }
+  layoutWall();
+  addEventListener("resize", layoutWall);
+  tiles.forEach((t) => near.observe(t));
+
+  // ---------------------------------------------------------------------------
+  // Viewer: stills you can swipe, throw and dismiss, or one video with sound.
+  // Same viewer as index.html and chevy-fleet.html, except that photos past the end of the wall have no tile.
+  // Every moving value is a spring, so any motion can be grabbed or redirected midway.
+  // ---------------------------------------------------------------------------
+  function createViewer({ photos, tiles, onToggle }) {
+    const root = document.getElementById("viewer");
+    const $ = (s) => root.querySelector(s);
+    const scrim = $(".vw-scrim"), stage = $(".vw-stage"), area = $(".vw-area"), chrome = $(".vw-chrome");
+    const video = $("video"), count = $(".vw-count"), caption = $(".vw-caption");
+    const closeBtn = $(".vw-close"), prevBtn = $(".vw-prev"), nextBtn = $(".vw-next");
+    const behind = document.querySelectorAll("body > :is(header, main, footer)");
+    const last = photos.length - 1;
+
+    // page: position in the strip (1 = one photo). drop: vertical px. show: 0 hidden, 1 open.
+    const spring = (response, rest) => ({ x: 0, v: 0, to: 0, damping: 1, response, rest, held: false });
+    const page = spring(0.38, 0.0006), drop = spring(0.36, 0.3), show = spring(0.32, 0.002);
+    const slides = new Map();
+    let index = 0, opener = null, closing = false, drag = null, swallowClick = false, raf = 0, then = 0, watcher = null, closedAt = -1e4;
+
+    const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+    const pitch = () => (innerWidth > 720 ? Math.min(innerWidth, 760) : innerWidth);
+    const project = (v) => (v / 1000) * 0.998 / (1 - 0.998);
+    const rubber = (over, size) => (over * size * 0.55) / (size + 0.55 * over);
+    const isOpen = () => root.classList.contains("open");
+
+    function step(s, dt) {
+      if (s.held) return true;
+      const w = (2 * Math.PI) / s.response;
+      for (let t = dt; t > 0; t -= 1 / 240) {
+        const h = Math.min(t, 1 / 240);
+        s.v += (-w * w * (s.x - s.to) - 2 * s.damping * w * s.v) * h;
+        s.x += s.v * h;
+      }
+      if (Math.abs(s.x - s.to) < s.rest && Math.abs(s.v) < s.rest * 20) { s.x = s.to; s.v = 0; return false; }
+      return true;
+    }
+    function tick(now) {
+      const dt = Math.min((now - then) / 1000, 0.064);
+      then = now;
+      const moving = [page, drop, show].map((s) => step(s, dt)).some(Boolean);
+      if (closing && show.x < 0.01) return finish();
+      root.style.pointerEvents = closing && show.x < 0.25 ? "none" : ""; // nearly gone: clicks belong to the page again
+      render();
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    }
+    function run() {
+      if (raf) return;
+      then = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+
+    function render() {
+      const calm = reduced.matches, open = clamp(show.x, 0, 1);
+      const pulled = clamp(drop.x / innerHeight, 0, 1);
+      const scale = calm ? 1 : (0.9 + 0.1 * open) * (1 - 0.22 * pulled);
+      stage.style.transform = `translate3d(0, ${drop.x}px, 0) scale(${scale})`;
+      stage.style.opacity = open;
+      stage.style.filter = calm || open > 0.995 ? "none" : `blur(${(1 - open) * 18}px)`;
+      scrim.style.opacity = open * (1 - 0.75 * pulled);
+      chrome.style.opacity = open * clamp(1 - pulled * 5, 0, 1);
+      if (root.dataset.mode !== "photo") return;
+
+      const here = Math.round(page.x), wide = innerWidth > 720;
+      const near = (i) => Math.abs(i - here) <= 1 || Math.abs(i - page.to) <= 1;
+      for (const [i, el] of slides) if (!near(i)) dropSlide(i, el);
+      for (const c of [here, page.to]) for (let i = c - 1; i <= c + 1; i++) if (photos[i] && !slides.has(i)) addSlide(i);
+      for (const [i, el] of slides) {
+        const off = i - page.x;
+        el.style.transform = `translate3d(${off * pitch()}px, 0, 0)`;
+        el.style.opacity = wide ? clamp(1 - Math.abs(off), 0, 1) : 1;
+        el.setAttribute("aria-hidden", String(i !== index));
+      }
+    }
+
+    // The thumbnail already on the page shows at once; the large file fades in over it when decoded.
+    function addSlide(i) {
+      const p = photos[i], r = ratio(p);
+      const el = document.createElement("figure");
+      el.className = "vw-slide vw-photo";
+      el.innerHTML = '<div class="vw-frame"><img alt="" aria-hidden="true" draggable="false"><img class="full" draggable="false"></div>';
+      el.firstChild.style.setProperty("--r", r);
+      const [thumb, full] = el.querySelectorAll("img");
+      const tile = tiles[i] && tiles[i].querySelector("img");
+      full.alt = p.alt;
+      slides.set(i, el);
+      area.append(el);
+      loadImage(thumb, { src: (tile && tile.naturalWidth && tile.currentSrc) || `media/photos/800/${p.file}`, keepTrying: true });
+      loadImage(full, {
+        keepTrying: true,
+        src: `media/photos/1800/${p.file}`,
+        srcset: photoSet(p.file, [1200, 1800, 3200]),
+        sizes: `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`,
+      }, () => full.classList.add("ready"));
+    }
+    function dropSlide(i, el) {
+      el.remove();
+      el.querySelectorAll("img").forEach(unloadImage); // cancels a download nobody is waiting for
+      slides.delete(i);
+    }
+
+    function describe(text) {
+      if (caption.textContent === text) return;
+      caption.textContent = text;
+      caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    }
+    function setIndex(i) {
+      index = page.to = i;
+      count.textContent = `${pad(i + 1)} / ${pad(photos.length)}`;
+      describe(photos[i].alt);
+      prevBtn.setAttribute("aria-disabled", String(i === 0));
+      nextBtn.setAttribute("aria-disabled", String(i === last));
+    }
+    function go(dir) {
+      if (closing || drag) return;
+      const i = index + dir;
+      page.damping = 1;
+      if (photos[i]) setIndex(i);
+      else if (!reduced.matches) page.v = dir * 1.6; // nothing further: nudge and settle back
+      if (reduced.matches && page.x !== page.to) crossfade();
+      run();
+    }
+    function crossfade() {
+      page.x = page.to; page.v = 0;
+      render();
+      slides.get(index).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    }
+
+    // Grow from, and shrink back to, the tile that was pressed.
+    function originFrom(el) {
+      const b = el && el.getBoundingClientRect();
+      stage.style.transformOrigin = b && b.width ? `${b.left + b.width / 2}px ${b.top + b.height / 2}px` : "50% 50%";
+    }
+    function lock(on) {
+      const bar = innerWidth - document.documentElement.clientWidth;
+      document.body.style.paddingRight = on && bar ? `${bar}px` : "";
+      document.body.style.overflow = on ? "hidden" : "";
+      behind.forEach((el) => { el.inert = on; });
+      // The player's own controls swallow Escape once they have focus. A close watcher still hears it, and Android's back gesture too.
+      if (watcher) watcher.destroy();
+      watcher = on && window.CloseWatcher ? new CloseWatcher() : null;
+      if (watcher) watcher.onclose = close;
+      onToggle(on);
+    }
+    function open(mode, from) {
+      opener = from;
+      closing = false;
+      root.dataset.mode = mode;
+      root.classList.add("open");
+      root.style.pointerEvents = "";
+      drop.x = drop.v = drop.to = 0;
+      show.to = 1;
+      originFrom(from);
+      lock(true);
+      closeBtn.focus({ preventScroll: true });
+      render();
+      run();
+    }
+    function close() {
+      if (closing || !isOpen()) return;
+      closing = true;
+      closedAt = performance.now();
+      show.to = 0;
+      video.pause();
+      lock(false);
+      if (root.dataset.mode === "photo" && tiles.includes(opener) && tiles[index] && opener !== tiles[index]) {
+        opener = tiles[index]; // hand back to the photo you ended on
+        opener.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      if (!drop.x) originFrom(opener);
+      if (opener) opener.focus({ preventScroll: true });
+      run();
+    }
+    function reopen() {
+      closing = false;
+      show.to = 1;
+      lock(true);
+      closeBtn.focus({ preventScroll: true });
+      if (root.dataset.mode === "video") video.play().catch(() => {});
+    }
+    function finish() {
+      raf = 0;
+      drag = null;
+      stage.classList.remove("dragging");
+      closing = false;
+      for (const s of [page, drop, show]) { s.x = s.to = s.v = 0; s.held = false; }
+      root.classList.remove("open");
+      slides.forEach((el, i) => dropSlide(i, el));
+      if (video.hasAttribute("src")) { video.removeAttribute("src"); video.load(); }
+    }
+
+    // Gestures: horizontal moves the strip 1:1, vertical pulls the viewer away.
+    stage.addEventListener("pointerdown", (e) => {
+      if (drag || e.button !== 0 || (window.visualViewport && visualViewport.scale > 1.02)) return;
+      if (e.target === video && e.clientY > video.getBoundingClientRect().bottom - 96) return; // leave the player controls alone
+      const moving = Math.abs(page.x - page.to) > 0.02 || Math.abs(drop.x) > 2;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, page: page.x, drop: drop.x, from: index, axis: null, moving, track: [] };
+      page.held = drop.held = true;
+      page.v = drop.v = 0;
+      sample(e);
+    });
+    function sample(e) {
+      drag.track.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+      while (drag.track.length > 2 && e.timeStamp - drag.track[0].t > 100) drag.track.shift();
+    }
+    addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      sample(e);
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.axis) {
+        if (Math.hypot(dx, dy) < 8) return;
+        drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (drag.axis === "x" && root.dataset.mode === "video") return release(e, true);
+        if (closing) reopen(); // a drag catches a closing viewer; a plain press lets it go
+        drag.x = e.clientX; drag.y = e.clientY; // start from here so nothing jumps
+        stage.setPointerCapture(e.pointerId);
+        stage.classList.add("dragging");
+        if (drag.axis === "y" && show.x > 0.99) stage.style.transformOrigin = `${e.clientX}px ${e.clientY - drop.x}px`;
+        return;
+      }
+      if (drag.axis === "x") {
+        const w = pitch();
+        let p = drag.page - dx / w;
+        if (p < 0) p = -rubber(-p * w, w) / w;
+        if (p > last) p = last + rubber((p - last) * w, w) / w;
+        page.x = p;
+      } else {
+        const y = drag.drop + dy;
+        drop.x = y < 0 ? -rubber(-y, innerHeight * 0.4) : y;
+      }
+      run();
+    });
+    function release(e, cancelled) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag, a = d.track[0], b = d.track[d.track.length - 1];
+      drag = null;
+      page.held = drop.held = false;
+      stage.classList.remove("dragging");
+      // Velocity over the last ~100ms; a pause before letting go means no throw.
+      const dt = b.t - a.t, live = !cancelled && dt > 0 && e.timeStamp - b.t < 90;
+      const vx = live ? ((b.x - a.x) / dt) * 1000 : 0, vy = live ? ((b.y - a.y) / dt) * 1000 : 0;
+      if (d.axis || d.moving) { swallowClick = true; setTimeout(() => { swallowClick = false; }, 40); }
+      page.damping = drop.damping = 1;
+      drop.to = 0;
+      if (d.axis === "x" && !cancelled) {
+        const w = pitch(), landing = page.x - project(vx) / w;
+        const target = clamp(Math.round(landing), Math.max(0, d.from - 1), Math.min(last, d.from + 1));
+        page.v = -vx / w;
+        if (target !== d.from && Math.abs(vx) > 200) page.damping = 0.86;
+        if (target !== index) setIndex(target);
+        if (reduced.matches) crossfade();
+      } else if (d.axis === "y" && !cancelled) {
+        drop.v = vy;
+        if (vy > -50 && drop.x > 0 && drop.x + project(vy) > innerHeight * 0.26) {
+          drop.to = reduced.matches ? drop.x : Math.max(drop.x + 80, innerHeight * 0.6);
+          if (reduced.matches) drop.v = 0;
+          close();
+        } else if (reduced.matches) drop.x = drop.v = 0;
+      }
+      run();
+    }
+    addEventListener("pointerup", (e) => release(e, false));
+    addEventListener("pointercancel", (e) => release(e, true));
+    root.addEventListener("click", (e) => {
+      if (swallowClick) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    stage.addEventListener("click", (e) => {
+      if (!closing) return; // on its way out: a click is meant for the tile underneath
+      const under = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(".tile"));
+      if (under) { e.stopImmediatePropagation(); under.click(); }
+    });
+    stage.addEventListener("click", (e) => { if (show.x > 0.9 && !e.target.closest(".vw-frame")) close(); });
+
+    // When the first half of a double-click closes the viewer, the second half must not press whatever is behind it.
+    for (const type of ["mousedown", "click"]) document.addEventListener(type, (e) => {
+      if (e.detail > 1 && performance.now() - closedAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+
+    closeBtn.addEventListener("click", close);
+    prevBtn.addEventListener("click", () => go(-1));
+    nextBtn.addEventListener("click", () => go(1));
+    addEventListener("resize", () => { if (isOpen()) render(); });
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen() || closing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (root.dataset.mode !== "photo") return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    });
+
+    return {
+      photo(i, from) {
+        if (isOpen()) finish();
+        page.x = i;
+        setIndex(i);
+        open("photo", from);
+      },
+      clip(clip, from) {
+        if (isOpen()) finish();
+        video.poster = clip.poster || "";
+        video.src = clip.full;
+        video.setAttribute("aria-label", clip.title);
+        describe(clip.client ? `${clip.title} · ${clip.client}` : clip.title);
+        open("video", from);
+        video.play().catch(() => {}); // if the browser blocks it, the controls are right there
+      },
+    };
+  }
+  const viewer = createViewer({
+    photos: PHOTOS,
+    tiles: PHOTOS.map((p) => tiles[WALL.indexOf(p)]), // in PHOTOS order; photos past the wall have none
+    onToggle(on) {
+      viewerOpen = on;
+      if (on) loops.forEach(syncLoop);
+      else {
+        returningFocus = true;
+        setTimeout(() => { returningFocus = false; }); // focus coming back is not a request to play
+        if (!fineHover.matches) reconcileTouchLoops();
+        else stopHoverLoops();
+      }
+    },
+  });
+  const allStills = document.getElementById("all-stills");
+  allStills.addEventListener("click", () => viewer.photo(0, allStills));
+
+  // Header turns from ink to paper while a bone section is behind it.
+  const header = document.querySelector(".top"), menuBtn = document.querySelector(".menu-btn");
+  const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const paintHeader = () => {
+    const onPaper = paperBands.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 4 && r.bottom >= 48;
+    });
+    header.classList.toggle("on-paper", onPaper);
+    header.style.setProperty("--shade", Math.min(1, Math.max(0, scrollY / 24)));
+  };
+  addEventListener("scroll", paintHeader, { passive: true });
+  addEventListener("resize", paintHeader);
+  paintHeader();
+
+  // Phone menu: the page behind is inert and locked while the sheet is open.
+  function setMenu(open) {
+    if (open === header.classList.contains("menu-open")) return;
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    document.querySelectorAll("body > :is(main, footer)").forEach((el) => { el.inert = open; });
+  }
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
+  // iOS Safari only applies :active on touch-down when a touchstart listener exists.
+  document.addEventListener("touchstart", () => {}, { passive: true });
+</script>
+</body>
+</html>

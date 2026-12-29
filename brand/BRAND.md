@@ -12,7 +12,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 |---|---|
 | Name | **Brady Huf** |
 | Descriptor | **Photo + Video** |
-| Site / reel title | **Social Reel** |
+| Site title | **Content Expansion Shooter** |
 | Contact | **brady@huf.media** |
 | Domain | **reel.huf.media** |
 
@@ -20,6 +20,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - **What it is:** an extra shooter on a production who gets a lot more content out of the same shoot, for social media and other uses.
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
+- **About section (homepage, `#about`):** eyebrow "Content Expansion Shooter", heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
 - **Proof on the site:** the Chevy Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
 - Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
@@ -72,7 +73,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
-| Hero title ("Social Reel", "Chevy Fleet") | Display 900 | Fitted to the full width: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
+| Hero title ("Content Expansion Shooter", "Chevy Fleet") | Display 900 | Fitted to the full width. Homepage: `8.7vw`; `22.6vw` on three lines on phones (line-height `.87`). Case study: `21–22vw`; `36–38vw` on two lines on phones | `.78` (`.8` phones) | `-0.012em` |
 | Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
@@ -91,11 +92,11 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 ## 4. Layout
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
-- **2px gaps** between photos and video tiles. They read as one wall of footage.
+- **2px gaps** between photos and homepage video tiles; `clamp(20px, 2vw, 32px)` between chapters in the stills strip. The 10-clip case-study grid gets wider gutters: `clamp(12px, 2vw, 32px)`, rows `clamp(32px, 4.4vw, 72px)`.
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
-- **Page order:** glass header → hero wall → quote or numbers → work bands → Paper footer with the big email.
+- **Page order:** glass header → hero wall → quote or numbers → work bands → kit, case study and About with portrait (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
 - **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16 · Plays with sound`).
 - **Reading rows** are two columns: mono label in the left third, text in the right two thirds. One column under 860px.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
@@ -106,14 +107,19 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Video
 - **Vertical 9:16** is the standard for social work.
-- Each clip has three files: a short **muted loop** (plays on the page), the **full export** (plays with sound in the viewer) and a **poster JPG**.
+- Each clip has three files: a short **muted loop** (plays on hover or focus), the **full export** (plays with sound in the viewer) and a **poster JPG**.
 - Naming: `media/loop-<name>.mp4`, `media/<name>.mp4`, `media/<name>.jpg`.
-- Loops load as they come near the screen and play only while visible. Everything pauses while the viewer is open, so only one video is ever heard.
+- The homepage hero is **decorative background**: its muted loops autoplay on load and are not clickable.
+- Every other clip rests on its **poster**. Only the one under the pointer or keyboard focus plays its loop, then resets. Touch screens stay on posters; a tap opens the full clip with sound.
+- Case-study clips are titled `<Vehicle Model> · <Location>`. Use only models confirmed by a badge or grille.
 - Cards carry a round 44px glass play button, bottom left.
 
 ### Stills
 - Exported from the full-res graded files at **800 / 1200 / 1800 / 3200px wide**, saved to `media/photos/<width>/<file>.jpg`.
-- Shown in **justified rows, never cropped**: rows of 3, with a row of 4 absorbing any remainder, so the wall always ends flush. Phones: rows of 2, opening on one full-width frame when the count is odd.
+- Shown in **one horizontal strip, never cropped**: equal-height frames (`48svh`, 240–640px) that run off both screen edges, with a half-seen frame signaling more. Same strip on both pages, about one screen tall in total.
+- Browse by mouse drag, swipe, trackpad, arrow keys or the prev/next buttons. It never moves on its own and never captures vertical scrolling. A counter (`01–04 / 39`) and a 1px bar show position.
+- Hover lifts a frame 16px and shows its caption over a dark fade. A drag never opens a photo.
+- The case study groups its stills by vehicle and location (`group` in `PHOTOS`). Each group is a chapter with a jump link above the strip and a wider gap in it. The viewer still swipes through all of them.
 - Every photo gets descriptive alt text (what's in the frame, e.g. "White Silverado parked below quarry walls"). It doubles as the caption in the viewer.
 
 ### Viewer
@@ -124,7 +130,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Adding Chevy Fleet work
 - Everything goes in the `VIDEOS` and `PHOTOS` lists at the top of the script in `chevy-fleet.html`, one line per item. Add `size: [width, height]` only if a still isn't 2:3.
-- The Video section appears with the first clip. The "being added" note disappears at 42 stills and 8 videos.
+- The Video section appears with the first clip. The "being added" note disappears at 52 stills and 10 videos. The case study states 62 pieces of content: 52 retouched stills and 10 motion cuts.
 - `index.html` has its own `PHOTOS` list for the homepage.
 
 ### Share images
@@ -136,7 +142,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 ### Glass
 - Glass is for things that **float over footage or scrolling content**: the header, viewer controls and play buttons. Controls are pills or circles, at least **44px** tall.
-- The header has no bar and no border. Its blur and tint fade out at the lower edge, and it turns to Paper glass over the footer.
+- The header has no bar and no border. Its blur and tint fade out at the lower edge, and it turns to Paper glass over a Paper footer.
 - Never put glass on glass, and never use it for text blocks or footage.
 
 ### Touch
@@ -167,7 +173,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **`·` as a separator:** `Video · 4 spots`, `Autumn Spadaro · Assistant Director`.
 - Labels and display headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
 - Case-study copy is **first person**, plain and factual.
-- Testimonials: the quote word for word, then **Name** (bold) · role or company. Never edit a client's words.
+- Testimonials: the quote word for word, then a 56px round monochrome portrait and **Name** (bold) · role or company. Never edit a client's words.
 - Client names are the section titles (`Mitsubishi`, `Chevy Fleet`). It is always **Chevy Fleet**; use `GM / Chevy Fleet` only in a small label.
 - When describing the service, lead with the outcome (**more content from the same shoot**) and the low-friction part (**without bothering motion or stills**). Shadow shooting is the how, not the headline.
 
@@ -179,7 +185,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Keep everything on Ink with Bone type.
 - Use the three fonts only, each in its role.
 - Lead with footage; keep copy to labels and a short paragraph.
-- Use only real, verified numbers: 3,509 photos shot, 42 deliverable stills, 8 motion cuts.
+- Use only real, verified numbers: 3,509 photos shot, 52 retouched stills, 10 motion cuts, 62 pieces of content. "Up to 3× the finished assets" is the service promise, not a Chevy Fleet stat.
 
 **Don't**
 - Add colors, accent tints or a light theme.
@@ -194,7 +200,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | File | What it is |
 |---|---|
-| `index.html` | Live homepage (Social Reel) |
+| `index.html` | Live homepage (Content Expansion Shooter) |
 | `chevy-fleet.html` | Live Chevy Fleet case study, linked from the homepage |
 | `brand/BRAND.md` | This guide |
 | `brand/index.html` | Visual version of this guide (`noindex`) |

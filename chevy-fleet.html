@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chevy Fleet Case Study · Brady Huf</title>
 <meta name="description" content="Chevy Fleet case study. Brady Huf as content expansion shooter: more photo and video for social and other uses, shot behind the photo and motion teams.">
-<link rel="canonical" href="https://reel.huf.media/chevy-fleet.html">
+<link rel="canonical" href="https://huf.media/chevy-fleet.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Brady Huf">
-<meta property="og:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta property="og:description" content="3,509 photos shot, 42 deliverable stills, 8 motion cuts. One shoot, as content expansion shooter.">
-<meta property="og:url" content="https://reel.huf.media/chevy-fleet.html">
-<meta property="og:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
+<meta property="og:title" content="Brady Huf — Content Expansion Shooter">
+<meta property="og:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
+<meta property="og:url" content="https://huf.media/chevy-fleet.html">
+<meta property="og:image" content="https://huf.media/og-reel.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chevy Fleet Case Study · Brady Huf">
-<meta name="twitter:description" content="3,509 photos shot, 42 deliverable stills, 8 motion cuts. One shoot, as content expansion shooter.">
-<meta name="twitter:image" content="https://reel.huf.media/og-chevy-fleet.jpg">
-<meta name="twitter:image:alt" content="Five Chevy Fleet stills by Brady Huf under the title Chevy Fleet">
+<meta name="twitter:title" content="Brady Huf — Content Expansion Shooter">
+<meta name="twitter:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
+<meta name="twitter:image" content="https://huf.media/og-reel.jpg">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -33,12 +33,14 @@
 /* Same system as index.html: footage wall, outlined band titles, mono labels, inverted paper footer. */
 :root {
   --ink: #0a0a0a;
-  --ink-2: #151515;
+  --ink-2: #141413;
+  --ink-3: #1c1c1a;
   --line: rgba(244, 241, 234, .14);
   --fg: #f4f1ea;
-  --muted: #98958d;
+  --muted: #9c988f;
   --paper: #ece8df;
-  --paper-label: #625e57;
+  --paper-label: #5f5b54;
+  --paper-line: rgba(10, 10, 10, .14);
   --glass: rgba(24, 24, 23, .56);
   --glass-edge: rgba(244, 241, 234, .16);
   --glass-blur: blur(20px) saturate(170%);
@@ -46,7 +48,7 @@
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
-  --band: clamp(80px, 11vw, 168px);
+  --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
@@ -75,20 +77,16 @@ a, button { touch-action: manipulation; }
   font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
 }
 
-/* Header: one translucent layer that fades out at its lower edge. It turns to paper over the footer. */
+/* Header: the only gradient at the top of the page, same as the homepage. It turns to paper over the footer. */
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
-  color: var(--fg); pointer-events: none; transition: color .25s;
+  color: var(--fg); pointer-events: none; transition: color .14s;
 }
-.top::before, .top::after {
-  content: ""; position: absolute; inset: 0 0 -32px; z-index: -1; transition: opacity .25s;
-  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
-}
-.top::before { background: linear-gradient(to bottom, rgba(10,10,10,.66), rgba(10,10,10,.4) 65%, rgba(10,10,10,0)); }
-.top::after { background: linear-gradient(to bottom, rgba(236,232,223,.94), rgba(236,232,223,.7) 65%, rgba(236,232,223,0)); opacity: 0; }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
+.top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
 .top.on-paper::before { opacity: 0; }
 .top.on-paper::after { opacity: 1; }
@@ -112,9 +110,9 @@ footer { background: var(--paper); color: var(--ink); padding-block: clamp(64px,
 footer .label { color: var(--paper-label); }
 footer :focus-visible { outline-color: var(--ink); }
 .big-mail {
-  display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
+  display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(2.4rem, 13.4vw, 17rem); line-height: .84; letter-spacing: -0.015em;
+  font-size: clamp(3.4rem, 6vw, 7.5rem); line-height: .84; letter-spacing: -0.015em;
 }
 .big-mail:active { transform: scale(.985); }
 @media (hover: hover) { .big-mail:hover { color: transparent; -webkit-text-stroke: 1.5px var(--ink); } }
@@ -124,8 +122,7 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Hero: a wall of vertical frames with the title sitting on the footage */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--ink); }
 .wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--panels, 5), minmax(0, 1fr)); gap: 2px; }
-.panel { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: var(--ink-2); cursor: pointer; }
-.panel:focus-visible { outline-offset: -6px; }
+.panel { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: var(--ink-2); }
 .panel video, .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .9s var(--ease); }
 .panel .tag {
   position: absolute; top: calc(env(safe-area-inset-top, 0px) + 84px); left: 14px; z-index: 1;
@@ -135,8 +132,6 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 .panel:focus-visible .tag { opacity: 1; }
 @media (hover: hover) {
-  .wall:hover .panel video, .wall:hover .panel img { opacity: .4; }
-  .wall .panel:hover video, .wall .panel:hover img { opacity: 1; transform: scale(1.025); }
   .panel:hover .tag { opacity: 1; }
 }
 .hero::after {
@@ -152,8 +147,10 @@ footer :focus-visible { outline-color: var(--ink); }
 .hero h1 span { display: inline-block; }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
-  .wall { --panels: 1; } .panel:not(.center) { display: none; }
-  .hero h1 { font-size: min(var(--h1-phone, 34vw), 30svh); line-height: .8; }
+  :root { --band: 32px; }
+  .hero { height: clamp(460px, 66svh, 580px); min-height: 460px; }
+  .wall { --panels: 1; } .panel:not(.phone) { display: none; }
+  .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .82; }
   .hero h1 span { display: block; }
 }
 
@@ -163,24 +160,40 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote { margin: 0; display: grid; gap: clamp(20px, 2vw, 28px); align-content: start; min-width: 0; }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
 .quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
+.quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
-/* Work bands: outlined title, then a meta row */
-.band { padding-bottom: var(--band); }
-.band-head { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-bottom: clamp(16px, 2vw, 28px); }
+/* Surface rhythm: alternating ink, stepped ink, and bone bands give every section a clear start and end. */
+.surface-ink { background: var(--ink); color: var(--fg); }
+.surface-ink-2 { background: var(--ink-2); color: var(--fg); border-top: 1px solid var(--line); }
+.surface-ink-2 .still-frame { background: var(--ink-3); }
+.surface-paper {
+  --line: var(--paper-line);
+  --muted: var(--paper-label);
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-paper :focus-visible { outline-color: var(--ink); }
+.surface-paper .band-head h2 { color: var(--ink); -webkit-text-stroke: 0; }
+.surface-paper .quote figcaption b { color: var(--ink); }
+.surface-paper .quote-face { outline-color: rgba(10, 10, 10, .2); background: rgba(10, 10, 10, .08); }
+
+/* Work bands: consistent eyebrow above display heading */
+.band { padding-block: var(--band); }
+.band-head { display: grid; gap: clamp(10px, 1.1vw, 16px); margin-bottom: clamp(28px, 3.2vw, 48px); }
 .band-head h2 {
   margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(4rem, 15vw, 17rem); line-height: .8; letter-spacing: 0;
+  font-size: clamp(3.4rem, 7.6vw, 7.8rem); line-height: .84; letter-spacing: -0.014em; font-optical-sizing: auto;
   color: transparent; -webkit-text-stroke: 1.5px var(--fg);
 }
-.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 44px; }
+.strip-band .band-head { margin-bottom: 14px; }
+.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 28px; }
 
 /* Vertical video cards */
-.spots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 36px) 2px; }
-@media (max-width: 860px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
-.spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
-.spot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.spot { flex: none; margin: 0; }
+.spot button { position: relative; display: block; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
+.spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .spot .play {
   position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
@@ -188,49 +201,144 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 .spot .play svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
 @media (hover: hover) {
-  .spot button:hover video { transform: scale(1.03); }
+  .spot button:hover :is(img, video) { transform: scale(1.03); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
-.spot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-right: 14px; }
-.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 2.3vw, 2.1rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1; }
+.spot figcaption { width: 0; min-width: 100%; margin-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.28rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
 
-/* Stills: justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
-.stills { display: grid; gap: 2px; }
-.stills-row { display: flex; gap: 2px; }
-.still { flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0; background: var(--ink-2); cursor: zoom-in; overflow: hidden; }
-.still img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-@media (hover: hover) { .still:hover img { transform: scale(1.025); } }
+/* Strip, shared by the videos and the stills: one row of equal-height, uncropped frames that runs off both edges.
+   It is a native sideways scroller, so touch, trackpad and vertical page scroll behave normally. */
+.strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.strip-nav { display: flex; align-items: center; gap: 4px; margin: 0 -14px -14px 0; }
+.strip-nav button { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; padding: 0; cursor: pointer; }
+.strip-nav button[aria-disabled="true"] { color: rgba(244, 241, 234, .34); cursor: default; }
+.strip-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.strip-nav .label { white-space: nowrap; text-align: right; }
+.strip {
+  --lift: 0px; position: relative; display: flex; gap: clamp(20px, 2vw, 32px); padding-block: calc(var(--lift) + 6px) 6px;
+  overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; -webkit-user-select: none;
+  scroll-padding-inline: var(--gutter);
+}
+.strip::-webkit-scrollbar, .strip-chapters::-webkit-scrollbar { display: none; }
+.strip-chapter { display: flex; gap: 2px; flex: none; }
+.still, .spot button { height: clamp(240px, 48vh, 640px); height: clamp(240px, 48svh, 640px); }
+.still {
+  position: relative; flex: none; aspect-ratio: var(--r);
+  display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.still:focus-visible { z-index: 1; }
+.still-frame { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--ink-2); transition: transform .5s var(--ease); }
+.still img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.still-cap {
+  position: absolute; inset: auto 0 0; padding: 64px 16px 14px; text-align: left; font-size: 0.875rem; line-height: 1.35; text-wrap: pretty;
+  background: linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,.56) 55%, rgba(10,10,10,0)); opacity: 0; transition: opacity .3s;
+}
+.still:focus-visible .still-cap { opacity: 1; }
+.strip.dragging, .strip.dragging button { cursor: grabbing; }
+.strip.dragging button { transform: none; filter: none; }
+@media (hover: hover) {
+  .strip { --lift: 16px; }
+  .still:hover .still-frame { transform: translateY(calc(var(--lift) * -1)); }
+  .still:hover .still-cap { opacity: 1; }
+  .strip-nav button:not([aria-disabled="true"]):hover { background: rgba(244, 241, 234, .1); }
+  .strip-chapters button:hover { color: var(--fg); }
+}
+.strip-chapters { display: flex; gap: clamp(20px, 2vw, 32px); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip-chapters button {
+  flex: none; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; white-space: nowrap; color: var(--muted);
+  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.strip-chapters button:focus-visible { outline-offset: -3px; }
+.strip-chapters button[aria-current="true"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.strip-chapters span { opacity: .7; margin-left: .7em; }
+.strip-foot { display: grid; gap: 14px; margin-top: 10px; }
+.strip-bar { height: 1px; background: var(--line); overflow: hidden; }
+.strip-bar i { display: block; flex: none; width: 100%; height: 1px; background: var(--fg); transform-origin: left; }
+.strip-foot > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
 
 .hero { --h1: 21.2vw; --h1-phone: 38vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
-@media (max-width: 380px) { .top .mail { display: none; } }
+
+.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.top .menu a.mail { display: none; } /* only in the phone sheet */
+/* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
+.menu { display: contents; }
+.menu-btn { display: none; }
+@media (min-width: 701px) { .menu a { position: relative; } .menu a::after { content: ""; position: absolute; inset: 0 -11px; } } /* short links still get a 44px target */
+@media (max-width: 700px) {
+  .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
+  .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+  .menu-btn i { width: 22px; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
+  .menu-open .menu-btn i:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .menu {
+    position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) var(--gutter) 32px; background: var(--ink); pointer-events: auto;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s;
+  }
+  .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+  .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+  .top .menu a.mail { display: inline-flex; }
+  .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
+}
+@media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
+.top.menu-open { color: var(--fg); } /* the sheet is ink, even over the paper sections */
+.top.menu-open::before { opacity: 1; }
+.top.menu-open::after { opacity: 0; }
+.top.menu-open :focus-visible { outline-color: var(--fg); }
 
 /* Shoot numbers */
-.stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); padding-block: clamp(56px, 7vw, 112px) clamp(72px, 9vw, 144px); margin: 0; }
+.stats-band { padding-block: clamp(56px, 7vw, 104px); }
+.stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); margin: 0; }
 .stat { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 26px); min-width: 0; }
+.stat-content { display: none; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: clamp(16px, 2.4vw, 36px); }
 .stat dd {
-  margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; font-size: clamp(6rem, 17vw, 17rem);
+  margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; font-size: clamp(5.5rem, 16vw, 16rem);
   line-height: .78; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums;
 }
+#piece-count { margin-top: clamp(24px, 3vw, 40px); padding-top: clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); }
 @media (max-width: 700px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-  .stat:first-child { grid-column: 1 / -1; padding-bottom: 14vw; border-bottom: 1px solid var(--line); }
-  .stat:first-child dd { font-size: 42vw; }
-  .stat:nth-child(2) { border-left: 0; padding-left: 0; }
+  .stats-band { padding-block: 28px 24px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; align-items: stretch; }
+  .stat-photos { display: none; }
+  .stat-content { display: flex; }
+  #piece-count { display: none; }
+  .stat { gap: 8px; }
+  .stat:first-child { grid-column: auto; padding-bottom: 0; padding-right: 12px; border-bottom: 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 12px; }
+  .stat-photos + .stat { border-left: 0; padding-left: 0; }
+  .stat dd { margin-top: auto; font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
+  .stat dt.label { font-size: clamp(0.625rem, 2.5vw, 0.6875rem); line-height: 1.3; letter-spacing: 0.045em; overflow-wrap: anywhere; }
 }
 
-/* Overview */
-.row { border-top: 1px solid var(--line); margin-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); padding-block: clamp(24px, 3vw, 40px) clamp(64px, 8vw, 120px); }
-.overview { display: grid; gap: 1.1em; font-size: clamp(1.1rem, 1.6vw, 1.45rem); }
-.overview p { margin: 0; line-height: 1.5; letter-spacing: -0.008em; max-width: 52ch; text-wrap: pretty; }
-.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 36px); margin: clamp(16px, 2vw, 28px) 0 0; }
-.roles div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
-.roles dd { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1; text-wrap: balance; }
-@media (max-width: 560px) { .roles { grid-template-columns: minmax(0, 1fr); } }
+/* Overview & editorial rows */
+.row { padding-block: var(--band); }
+.overview { display: grid; gap: 1.1em; font-size: clamp(1.0625rem, 1.5vw, 1.4rem); }
+.overview p { margin: 0; line-height: 1.55; letter-spacing: -0.006em; max-width: 54ch; text-wrap: pretty; }
 
-.row.words { padding-bottom: var(--band); }
-.more { margin: 0; padding-top: clamp(24px, 3vw, 40px); color: var(--muted); font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+.more { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: balance; }
+/* Phone rhythm. Keep this after the base rules above: same specificity, so the later rule wins. */
+@media (max-width: 700px) {
+  .band-head { gap: 8px; margin-bottom: 18px; }
+  .band-head h2 { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .86; letter-spacing: -0.015em; -webkit-text-stroke-width: 1.25px; }
+  .split { gap: 12px; }
+  .row { padding-block: 30px; }
+  .overview { gap: 0.75em; font-size: 0.96875rem; }
+  .overview p { line-height: 1.48; }
+  .quote { gap: 14px; }
+  .quote blockquote { font-size: 1.15rem; line-height: 1.38; letter-spacing: -0.012em; }
+  .quote-face { width: 44px; height: 44px; }
+  .strip-band .band-head { margin-bottom: 10px; }
+  .still, .spot button { height: clamp(236px, 37svh, 320px); }
+  .strip-foot { gap: 10px; margin-top: 8px; }
+  .strip-foot > div { gap: 4px 16px; }
+  .more { font-size: 0.8125rem; }
+  footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
+  .big-mail { margin: 8px 0 24px; font-size: clamp(2rem, 13vw, 3.4rem); }
+  .spot figcaption { margin-top: 10px; }
+}
 [hidden] { display: none !important; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -282,21 +390,22 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .press:active, .tile-press:active, .big-mail:active { transform: none; }
-  .panel video, .panel img, .spot video, .still img { transition: opacity .2s; }
-  .wall .panel:hover video, .wall .panel:hover img, .spot button:hover video, .still:hover img { transform: none; }
+  .panel video, .panel img, .spot :is(img, video), .still-frame { transition: opacity .2s; }
+  .spot button:hover :is(img, video), .still:hover .still-frame { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
-  .top::before, .top::after { bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; }
+  .top::before, .top::after { bottom: 0; }
   .top::before { background: var(--ink); }
   .top::after { background: var(--paper); }
   .vw-scrim { background: var(--ink); }
 }
 @media (prefers-contrast: more) {
-  :root { --ink: #000; --fg: #fff; --muted: #d4d0c7; --paper-label: #33302b; --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
+  :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
   .top::before { border-bottom: 1px solid var(--fg); }
   .top::after { border-bottom: 1px solid var(--ink); }
   .band-head h2, .part-head h2, .outlined { color: var(--fg); -webkit-text-stroke: 0; }
+  .surface-paper .band-head h2 { color: var(--ink); }
   .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
 }
 </style>
@@ -304,19 +413,26 @@ footer :focus-visible { outline-color: var(--ink); }
 <body>
 
 <header class="top wrap">
-  <a class="brand press" href="./">Brady Huf</a>
+  <a class="brand press" href="index.html" aria-label="Brady Huf, home">Brady Huf</a>
   <nav aria-label="Main">
-    <a class="press" href="./">← Social Reel</a>
-    <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
+    <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <a class="press" href="portfolio.html">Portfolio</a>
+      <a class="press" href="chevy-fleet.html" aria-current="page">Case Study</a>
+      <a class="press" href="index.html#kit">Kit</a>
+      <a class="press" href="index.html#about">About</a>
+      <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
+    </div>
+    <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" aria-label="Chevy Fleet case study">
     <div class="wall">
-      <button type="button" class="panel tile-press" data-photo="fleet-welder.jpg" aria-label="View photo: Welder at night surrounded by sparks and smoke"><img src="media/photos/1200/fleet-welder.jpg" srcset="media/photos/800/fleet-welder.jpg 800w, media/photos/1200/fleet-welder.jpg 1200w, media/photos/1800/fleet-welder.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></button>
-      <button type="button" class="panel center tile-press" data-photo="fleet-05.jpg" aria-label="View photo: White Silverado parked below quarry walls"><img src="media/photos/1200/fleet-05.jpg" srcset="media/photos/800/fleet-05.jpg 800w, media/photos/1200/fleet-05.jpg 1200w, media/photos/1800/fleet-05.jpg 1800w" sizes="max(34vw, 67svh)" alt="" fetchpriority="high"></button>
-      <button type="button" class="panel tile-press" data-photo="fleet-04.jpg" aria-label="View photo: Worker in a hard hat on a phone call, leaning on a truck bed"><img src="media/photos/1200/fleet-04.jpg" srcset="media/photos/800/fleet-04.jpg 800w, media/photos/1200/fleet-04.jpg 1200w, media/photos/1800/fleet-04.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></button>
+      <div class="panel phone"><img src="media/photos/1200/fleet-3340.jpg" srcset="media/photos/800/fleet-3340.jpg 800w, media/photos/1200/fleet-3340.jpg 1200w, media/photos/1800/fleet-3340.jpg 1800w" sizes="max(34vw, 67svh)" alt="" fetchpriority="high"></div>
+      <div class="panel"><img src="media/photos/1200/fleet-09.jpg" srcset="media/photos/800/fleet-09.jpg 800w, media/photos/1200/fleet-09.jpg 1200w, media/photos/1800/fleet-09.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
+      <div class="panel"><img src="media/photos/1200/fleet-2149.jpg" srcset="media/photos/800/fleet-2149.jpg 800w, media/photos/1200/fleet-2149.jpg 1200w, media/photos/1800/fleet-2149.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
     </div>
     <div class="hero-text wrap">
       <p class="label">Case study · GM / Chevy Fleet</p>
@@ -324,58 +440,75 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
-  <dl class="stats wrap" aria-label="Shoot numbers">
-    <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
-    <div class="stat"><dt class="label">Deliverable stills</dt><dd>42</dd></div>
-    <div class="stat"><dt class="label">Motion cuts</dt><dd>8</dd></div>
-  </dl>
+  <section class="stats-band surface-paper" aria-label="Shoot numbers">
+    <dl class="stats wrap">
+      <div class="stat stat-photos"><dt class="label">Photos shot</dt><dd>3,509</dd></div>
+      <div class="stat stat-content"><dt class="label">Content pieces delivered</dt><dd>62</dd></div>
+      <div class="stat"><dt class="label">Retouched stills</dt><dd>52</dd></div>
+      <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
+    </dl>
+    <p class="label wrap" id="piece-count">62 content pieces delivered</p>
+  </section>
 
-  <section class="row split" aria-label="About the shoot">
+  <section class="row wrap split surface-ink" aria-label="About the shoot">
     <p class="label">The shoot</p>
     <div class="overview">
-      <p>Chevy Fleet was a photo and stills shoot. I came on as the content expansion shooter, shadow shooting behind both the photo team and the video and motion team.</p>
-      <p>The job: get a lot more content out of the same shoot, for social media and other uses, without pulling motion or stills away from their work. Every setup the main teams built became more content for the brand.</p>
-      <dl class="roles">
-        <div><dt class="label">Role</dt><dd>Content expansion shooter</dd></div>
-        <div><dt class="label">Behind</dt><dd>Photo team</dd></div>
-        <div><dt class="label">Behind</dt><dd>Video + motion</dd></div>
-      </dl>
+      <p>Chevy Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
     </div>
   </section>
 
-  <section class="row words split" aria-label="Kind words">
+  <section class="row words wrap split surface-paper" aria-label="Kind words">
     <p class="label">From set</p>
     <figure class="quote">
-      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
-      <figcaption><b>Autumn Spadaro</b> · Assistant Director</figcaption>
+      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
+      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
     </figure>
   </section>
 
   <!-- Appears on its own once VIDEOS (in the script below) has a clip in it. -->
-  <section class="band" id="video-band" aria-labelledby="video" hidden>
+  <section class="band strip-band surface-ink" id="video-band" aria-labelledby="video" hidden>
     <div class="band-head wrap">
-      <h2 id="video">Video</h2>
-      <div class="meta"><span class="label" id="video-count"></span><span class="label">9:16 · Plays with sound</span></div>
+      <div class="strip-head">
+        <h2 id="video">Video</h2>
+        <div class="strip-nav">
+          <span class="label" id="spots-range"></span>
+          <button type="button" class="press" id="spots-prev" aria-label="Previous videos" aria-controls="spots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button>
+          <button type="button" class="press" id="spots-next" aria-label="More videos" aria-controls="spots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="spots wrap" id="spots"></div>
+    <div class="strip wrap" id="spots" role="group" aria-label="Chevy Fleet videos. Arrow keys browse, Enter plays with sound."></div>
+    <div class="strip-foot wrap">
+      <div class="strip-bar" aria-hidden="true"><i id="spots-bar"></i></div>
+      <p class="label">Drag or swipe · Select to play with sound</p>
+    </div>
   </section>
 
-  <section class="band" aria-labelledby="photo">
+  <section class="band strip-band surface-ink-2" aria-labelledby="photo">
     <div class="band-head wrap">
-      <h2 id="photo">Stills</h2>
-      <div class="meta"><span class="label" id="photo-count">Photo</span><span class="label">Select to enlarge</span></div>
+      <div class="strip-head">
+        <h2 id="photo">Stills</h2>
+        <div class="strip-nav">
+          <span class="label" id="strip-range"></span>
+          <button type="button" class="press" id="strip-prev" aria-label="Previous stills" aria-controls="stills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button>
+          <button type="button" class="press" id="strip-next" aria-label="More stills" aria-controls="stills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="stills wrap" id="stills"></div>
-    <p class="more wrap" id="more">Additional deliverables &amp; motion cuts from this shoot are being added.</p>
+    <div class="strip wrap" id="stills" role="group" aria-label="Chevy Fleet stills. Arrow keys browse, Enter enlarges."></div>
+    <div class="strip-foot wrap">
+      <div class="strip-bar" aria-hidden="true"><i id="strip-bar"></i></div>
+      <div><p class="label">Drag or swipe · Select to enlarge</p><p class="more" id="more">More deliverables from this shoot are being added.</p></div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p class="label">Booking + inquiries</p>
+<footer class="wrap surface-paper">
+  <p class="label">Bookings</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
-    <a class="label link press" href="./">← Back to Social Reel</a>
+    <a class="label link press" href="index.html">← Home</a>
   </div>
 </footer>
 
@@ -399,50 +532,169 @@ footer :focus-visible { outline-color: var(--ink); }
   // ADD VIDEOS HERE. One line per clip; the Video band appears with the first one.
   //   { title: "Quarry", length: "0:15", loop: "media/loop-fleet-quarry.mp4", full: "media/fleet-quarry.mp4", poster: "media/fleet-quarry.jpg" },
   const VIDEOS = [
+    { title: "Chevy Express · Office Canopy", length: "0:15", loop: "media/loop-fleet-01.mp4", full: "media/fleet-01.mp4", poster: "media/fleet-01.jpg" },
+    { title: "GMC Savana · Roadside", length: "0:21", loop: "media/loop-fleet-02.mp4", full: "media/fleet-02.mp4", poster: "media/fleet-02.jpg" },
+    { title: "GMC Sierra HD · Quarry", length: "0:23", loop: "media/loop-fleet-03.mp4", full: "media/fleet-03.mp4", poster: "media/fleet-03.jpg" },
+    { title: "Chevy Silverado · Quarry", length: "0:15", loop: "media/loop-fleet-04.mp4", full: "media/fleet-04.mp4", poster: "media/fleet-04.jpg" },
+    { title: "GMC Sierra HD · Quarry", length: "0:27", loop: "media/loop-fleet-05.mp4", full: "media/fleet-05.mp4", poster: "media/fleet-05.jpg" },
+    { title: "Chevy Silverado · Quarry", length: "0:23", loop: "media/loop-fleet-06.mp4", full: "media/fleet-06.mp4", poster: "media/fleet-06.jpg" },
+    { title: "Chevy Silverado HD · Quarry", length: "0:21", loop: "media/loop-fleet-07.mp4", full: "media/fleet-07.mp4", poster: "media/fleet-07.jpg" },
+    { title: "Chevy Silverado + Express · Framing Site", length: "0:29", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    { title: "Chevy Silverado + Silverado HD · Framing Site", length: "0:15", loop: "media/loop-fleet-09.mp4", full: "media/fleet-09.mp4", poster: "media/fleet-09.jpg" },
+    { title: "Chevy + GMC Fleet · Quarry", length: "0:29", loop: "media/loop-fleet-10.mp4", full: "media/fleet-10.mp4", poster: "media/fleet-10.jpg" },
   ];
 
   // ADD STILLS HERE. Export each one to media/photos/800, 1200, 1800 and 3200 under the same file name.
-  // Frames are 2:3 unless `size: [width, height]` says otherwise. Rows re-balance on their own.
+  // Frames are 2:3 unless size says otherwise.
+  // group sets the chapter. A line can go anywhere in the list; a new group name adds its own chapter and jump link.
   const PHOTOS = [
-    { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls" },
-    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind" },
-    { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight" },
-    { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot" },
-    { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke" },
-    { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed" },
-    { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler" },
-    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site" },
-    { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry" },
-    { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530] },
-    { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind" },
-    { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580] },
-    { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing" },
+    // Four featured stills first, then a mix that keeps neighbours from different groups.
+    { file: "fleet-3340.jpg", alt: "Driver in a safety vest using the dash touchscreen, hard hat on the console", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2149.jpg", alt: "GMC Sierra HD towing an orange trailer under a quarry conveyor", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-1613.jpg", alt: "Worker seated between the open rear doors of a white cargo van, looking down at a laptop", size: [1200, 1577], group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-3237.jpg", alt: "Dark blue Silverado HD parked on gravel in a quarry", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2260.jpg", alt: "GMC Sierra HD parked below a conveyor and gravel pile", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-2958.jpg", alt: "Four Chevy and GMC pickups lined up across a quarry floor", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-1572.jpg", alt: "White Chevy Express parked outside a modern office building", size: [1200, 1604], group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-4236.jpg", alt: "Dark blue Silverado HD outside a house being framed, seen from above", size: [1200, 1604], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-3241.jpg", alt: "Close-up of a dark blue Silverado HD grille and hood scoop", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-4270.jpg", alt: "Builder carrying a tool bag past a dark blue Silverado HD at a framing site", size: [1200, 1564], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2047.jpg", alt: "Silver GMC Sierra HD towing an orange trailer past a quarry wall", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-1677.jpg", alt: "Rearview mirror and windshield camera, trees out of focus behind", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-14.jpg", alt: "Builder reviewing plans at a plywood table, Silverado behind", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-3281.jpg", alt: "White Silverado parked in a quarry, worker standing beside it", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-1559.jpg", alt: "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-4326.jpg", alt: "Hands plugging a power cord into a truck bed outlet", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-1689.jpg", alt: "White GMC Savana with roof ladders on a country road at dusk", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-3549.jpg", alt: "Worker in a hard hat using a laptop on a lowered tailgate", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-4497.jpg", alt: "Builder at a miter saw inside a framed garage, white Silverado behind", size: [1200, 1569], group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2397.jpg", alt: "GMC Sierra HD in a quarry with a loader and conveyors behind", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-4598.jpg", alt: "Woman with a tablet sitting in the open rear of a cargo van at a home build", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-1635.jpg", alt: "White Chevy Express parked beside a modern building", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-3248.jpg", alt: "Close-up of a dark blue Silverado HD rear wheel and fender", group: "Chevy Silverado HD · Quarry" },
+    { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2073.jpg", alt: "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow", group: "GMC Sierra HD · Quarry" },
+    { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-3497.jpg", alt: "Worker in a hard hat and safety vest leaning on a white truck bed, seen from behind", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-1603.jpg", alt: "Worker sitting in the open rear of a white cargo van, working on a laptop", group: "Chevy Express + GMC Savana · On Location" },
+    { file: "fleet-16.jpg", alt: "White Silverado parked at a new home construction site", size: [1200, 1580], group: "Chevy Silverado · Job Sites" },
   ];
   // The "being added" note disappears once everything below is in.
-  const DELIVERABLES = { stills: 42, videos: 8 };
+  const DELIVERABLES = { stills: 52, videos: 10 };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = (n) => String(n).padStart(2, "0");
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Muted loops: loaded when first near the screen, played only while visible.
-  // With reduced motion on, the poster stays up and nothing plays.
+  // Loads an image from its data-src, data-srcset and data-sizes, only once start() is called.
+  // A failed request is retried twice with a pause. In between, and if it never works, the frame stays plain, not broken.
+  // keepTrying: the viewer never gives up on a photo that is still open, one try every 4s.
+  function createLoader(img, onFail = () => {}, keepTrying = false) {
+    const waits = [700, 2100];
+    let on = img.hasAttribute("src"), tries = 0, timer = 0;
+    const clear = () => { img.removeAttribute("srcset"); img.removeAttribute("src"); };
+    const load = () => {
+      const { src, srcset, sizes } = img.dataset;
+      const fresh = (urls) => (tries ? urls.replace(/(\.\w+)(?=[\s,]|$)/g, `$1?retry=${tries}`) : urls);
+      if (srcset) { img.sizes = sizes; img.srcset = fresh(srcset); }
+      img.src = fresh(src);
+    };
+    const failed = () => {
+      if (!on) return;
+      clear();
+      clearTimeout(timer);
+      if (tries < waits.length || keepTrying) timer = setTimeout(load, waits[tries++] || 4000);
+      else { on = false; tries = 0; onFail(); }
+    };
+    img.addEventListener("load", () => { tries = 0; });
+    img.addEventListener("error", failed);
+    if (on && img.complete && !img.naturalWidth) failed(); // it broke before this script ran
+    return {
+      start() { if (!on) { on = true; load(); } },
+      stop() { on = false; tries = 0; clearTimeout(timer); clear(); },
+    };
+  }
+
+  // Spot cards stay on their poster until hovered/focused on desktop, or >=60% visible on touch (max 2 playing).
+  // Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
-    if (l.visible && !viewerOpen && !reduced.matches) {
-      if (!l.video.src) l.video.src = l.src;
-      l.video.play().catch(() => {});
-    } else l.video.pause();
+    if (l.active && !viewerOpen && !reduced.matches) {
+      if (!l.video.getAttribute("src")) l.video.src = l.src;
+      l.video.play().catch(() => {
+        l.active = false;
+        l.video.pause();
+        if (l.video.getAttribute("src")) {
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      });
+    } else {
+      l.video.pause();
+      if (!l.active && l.video.getAttribute("src")) { // back to the poster frame
+        l.video.removeAttribute("src");
+        l.video.load();
+      }
+    }
   };
-  const loopWatch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      const l = loops.find((x) => x.video === e.target);
-      l.visible = e.isIntersecting;
-      syncLoop(l);
+  function stopHoverLoops(except) {
+    loops.forEach((o) => {
+      if (o !== except && o.active) {
+        o.active = false;
+        syncLoop(o);
+      }
     });
-  }, { rootMargin: "120px 0px" });
+  }
+  function reconcileTouchLoops() {
+    if (fineHover.matches) return;
+    if (viewerOpen || reduced.matches) {
+      loops.forEach(syncLoop);
+      return;
+    }
+    let playing = 0;
+    loops.forEach((l) => {
+      if (l.active && !l.inView) {
+        l.active = false;
+        syncLoop(l);
+      } else if (l.active && l.inView) {
+        playing++;
+      }
+    });
+    loops.forEach((l) => {
+      if (playing < 2 && l.inView && !l.active) {
+        l.active = true;
+        playing++;
+        syncLoop(l);
+      } else if (l.active) {
+        syncLoop(l);
+      }
+    });
+  }
+  const touchLoops = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const l = loops.find((o) => o.el === entry.target);
+      if (!l) return;
+      l.inView = entry.intersectionRatio >= 0.6;
+      if (!entry.isIntersecting && l.active) { // gone, sideways or up the page: a hovered or focused card stops too
+        l.active = false;
+        syncLoop(l);
+      }
+    });
+    reconcileTouchLoops();
+  }, { threshold: [0, 0.6] });
   function addLoop(el, clip) {
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
@@ -450,23 +702,189 @@ footer :focus-visible { outline-color: var(--ink); }
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
     video.preload = "none";
-    if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
-    loops.push({ video, src: clip.loop || clip.full, visible: false });
-    loopWatch.observe(video);
+    if (clip.poster) { // an image under the clear video, because a failed `poster` attribute is never retried
+      const img = new Image(720, 1280);
+      img.alt = ""; // the button carries the description
+      img.decoding = "async";
+      img.draggable = false;
+      img.dataset.src = clip.poster;
+      el.prepend(img);
+      createLoader(img).start();
+    }
+    const l = { el, video, src: clip.loop || clip.full, active: false, inView: false };
+    loops.push(l);
+    touchLoops.observe(el);
+    const start = () => {
+      if (!fineHover.matches || reduced.matches || viewerOpen) return;
+      stopHoverLoops(l);
+      l.active = true;
+      syncLoop(l);
+    };
+    const stop = () => {
+      if (!fineHover.matches || !l.active) return;
+      l.active = false;
+      syncLoop(l);
+    };
+    el.addEventListener("pointerenter", start);
+    el.addEventListener("pointerleave", stop);
+    el.addEventListener("focus", () => { if (el.matches(":focus-visible")) start(); });
+    el.addEventListener("blur", stop);
   }
-  reduced.addEventListener("change", () => loops.forEach(syncLoop));
+  reduced.addEventListener("change", () => (fineHover.matches ? loops.forEach(syncLoop) : reconcileTouchLoops()));
+  fineHover.addEventListener("change", () => {
+    stopHoverLoops();
+    if (!fineHover.matches) reconcileTouchLoops();
+  });
 
-  // Stills in justified rows. Wide: rows of 3, with rows of 4 absorbing any remainder.
-  // Phones: rows of 2, opening on a full-width frame when the count is odd.
-  function rowSizes(n, narrow) {
-    if (narrow) return [...(n % 2 ? [1] : []), ...Array(Math.floor(n / 2)).fill(2)];
-    if (n < 6) return n === 5 ? [3, 2] : [n];
-    const fours = n % 3;
-    const rows = Array((n - fours * 4) / 3).fill(3);
-    for (let i = 0; i < fours; i++) rows.splice(1 + i * 2, 0, 4);
-    return rows;
+  // ---------------------------------------------------------------------------
+  // Strip: drag, swipe, arrow keys or the prev/next buttons. The videos and the stills each get one.
+  // tiles: its buttons, in order. lazy: load each tile's image only as it comes near.
+  // Controls are found by name: `${name}-prev`, -next, -range and -bar.
+  // ---------------------------------------------------------------------------
+  function createStrip({ strip, name, tiles, lazy = false }) {
+    const [prev, next, range, bar] = ["prev", "next", "range", "bar"].map((part) => document.getElementById(`${name}-${part}`));
+    tiles.forEach((t, i) => { t.tabIndex = i ? -1 : 0; }); // one tab stop; arrow keys move along the strip
+
+    // goal: where a button or key press is taking the strip, so quick presses add up.
+    let goal = null, settle = 0, frame = 0, glide = 0, drag = null, swallow = false, active = null;
+    const gutter = () => parseFloat(getComputedStyle(strip).paddingLeft);
+    const end = () => strip.scrollWidth - strip.clientWidth;
+    const at = () => goal ?? strip.scrollLeft;
+    const startOf = (t) => t.offsetLeft - gutter();
+    function travel(x) {
+      cancelAnimationFrame(glide);
+      glide = 0;
+      x = Math.min(end(), Math.max(0, x));
+      goal = Math.abs(x - strip.scrollLeft) < 1 ? null : x;
+      fill();
+      strip.scrollTo({ left: x, behavior: reduced.matches ? "instant" : "smooth" });
+      paint();
+    }
+    function halt() {
+      cancelAnimationFrame(glide);
+      glide = 0;
+      if (goal !== null) strip.scrollTo({ left: strip.scrollLeft, behavior: "instant" });
+      goal = null;
+      fill();
+    }
+    // Next: the first frame that is cut off on the right moves to the left edge. Prev: the reverse.
+    function page(dir) {
+      const x = at(), g = gutter(), w = strip.clientWidth;
+      if (dir > 0) {
+        const t = tiles.find((t) => t.offsetLeft + t.offsetWidth > x + w + 1 && startOf(t) > x + 1);
+        travel(t ? startOf(t) : end());
+      } else {
+        const before = tiles.filter((t) => startOf(t) < x - 1);
+        const t = before.find((t) => t.offsetLeft >= x + 2 * g - w) || before[before.length - 1];
+        travel(t ? startOf(t) : 0);
+      }
+    }
+    function paint() {
+      frame = 0;
+      const x = at(), w = strip.clientWidth, middle = (t) => t.offsetLeft + t.offsetWidth / 2;
+      const seen = tiles.filter((t) => middle(t) > x && middle(t) < x + w);
+      const a = tiles.indexOf(seen[0]) + 1, b = a + seen.length - 1;
+      range.textContent = `${a === b ? pad(a) : `${pad(a)}–${pad(b)}`} / ${pad(tiles.length)}`;
+      prev.setAttribute("aria-disabled", String(x < 2));
+      next.setAttribute("aria-disabled", String(x > end() - 2));
+      bar.style.transform = `translateX(${(strip.scrollLeft / strip.scrollWidth) * 100}%) scaleX(${Math.min(1, w / strip.scrollWidth)})`;
+    }
+    const queue = () => { frame = frame || requestAnimationFrame(paint); };
+
+    prev.addEventListener("click", () => page(-1));
+    next.addEventListener("click", () => page(1));
+    strip.addEventListener("scroll", () => {
+      queue();
+      clearTimeout(settle);
+      settle = setTimeout(() => { goal = null; fill(); queue(); }, 140);
+    }, { passive: true });
+    strip.addEventListener("wheel", (e) => { if (e.deltaX || e.shiftKey) halt(); }, { passive: true });
+    addEventListener("resize", queue);
+
+    strip.addEventListener("focusin", (e) => {
+      const t = e.target;
+      if (tiles.includes(t)) tiles.forEach((o) => { o.tabIndex = o === t ? 0 : -1; });
+    });
+    strip.addEventListener("keydown", (e) => {
+      const i = tiles.indexOf(e.target), last = tiles.length - 1;
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: last }[e.key];
+      if (i < 0 || to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      const t = tiles[to];
+      if (!t) return;
+      t.focus({ preventScroll: true });
+      const x = at(), g = gutter(), right = t.offsetLeft + t.offsetWidth;
+      if (startOf(t) < x) travel(startOf(t));
+      else if (right > x + strip.clientWidth - g) travel(right + g - strip.clientWidth);
+    });
+
+    // Mouse drag tracks 1:1 and carries its speed on release. Touch and trackpads use the native scroll.
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return halt();
+      if (e.button !== 0) return;
+      const gliding = glide;
+      halt();
+      drag = { id: e.pointerId, x: e.clientX, from: strip.scrollLeft, on: false, caught: Boolean(gliding), track: [] };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag.track.push({ x: e.clientX, t: e.timeStamp });
+      while (drag.track.length > 2 && e.timeStamp - drag.track[0].t > 100) drag.track.shift();
+      if (!drag.on) {
+        if (Math.abs(e.clientX - drag.x) < 6) return;
+        drag.on = true;
+        drag.x = e.clientX;
+        strip.setPointerCapture(e.pointerId);
+        strip.classList.add("dragging");
+      }
+      strip.scrollLeft = drag.from - (e.clientX - drag.x);
+    });
+    function release(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag, a = d.track[0], b = d.track[d.track.length - 1];
+      drag = null;
+      strip.classList.remove("dragging");
+      if (d.on || d.caught) { swallow = true; setTimeout(() => { swallow = false; }, 40); } // a drag never opens a tile
+      if (!d.on || reduced.matches || e.type === "pointercancel" || e.timeStamp - b.t > 90 || b.t === a.t) return;
+      let v = -(b.x - a.x) / (b.t - a.t), x = strip.scrollLeft, then = performance.now();
+      const coast = (now) => {
+        const dt = Math.min(Math.max(now - then, 0), 64);
+        then = now;
+        x += v * dt;
+        v *= 0.997 ** dt;
+        strip.scrollLeft = x;
+        glide = Math.abs(v) > 0.02 && x > 0 && x < end() ? requestAnimationFrame(coast) : 0;
+      };
+      glide = requestAnimationFrame(coast);
+    }
+    addEventListener("pointerup", release);
+    addEventListener("pointercancel", release);
+    strip.addEventListener("click", (e) => { if (swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // Photos load only when their tile is in the strip, or just beside it, and the strip is near the screen.
+    // On a jump only the destination loads, not every photo it glides past.
+    // Tiles stay observed for good, so moving them or their chapters is safe.
+    const beside = 160, inView = new Set();
+    const loaders = new Map((lazy ? tiles : []).map((t) => [t, createLoader(t.querySelector("img"), () => inView.delete(t))]));
+    function fill() {
+      if (!lazy) return;
+      const there = (t) => t.offsetLeft + t.offsetWidth > goal - beside && t.offsetLeft < goal + strip.clientWidth + beside;
+      (goal === null ? [...inView] : tiles.filter(there)).forEach((t) => loaders.get(t).start());
+    }
+    const across = new IntersectionObserver((seen) => {
+      seen.forEach((s) => inView[s.isIntersecting ? "add" : "delete"](s.target));
+      fill();
+    }, { root: strip, rootMargin: `0px ${beside}px` });
+    const near = new IntersectionObserver((seen) => {
+      across.disconnect();
+      inView.clear();
+      if (seen[seen.length - 1].isIntersecting) tiles.forEach((t) => across.observe(t));
+    }, { rootMargin: "200px 0px" });
+    if (lazy) near.observe(strip);
+    paint();
   }
+
   const stills = document.getElementById("stills");
   const tiles = PHOTOS.map((p, i) => {
     const btn = document.createElement("button");
@@ -474,30 +892,18 @@ footer :focus-visible { outline-color: var(--ink); }
     btn.className = "still tile-press";
     btn.style.setProperty("--r", ratio(p));
     btn.setAttribute("aria-label", `View photo ${i + 1} of ${PHOTOS.length}: ${p.alt}`);
-    const img = new Image();
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.alt = "";
-    img.srcset = photoSet(p.file, [800, 1200, 1800]);
-    img.src = `media/photos/1200/${p.file}`;
-    btn.append(img);
+    btn.innerHTML = '<span class="still-frame"><img alt="" decoding="async" draggable="false"><span class="still-cap"></span></span>';
+    btn.querySelector(".still-cap").textContent = p.alt;
+    const img = btn.querySelector("img");
+    const r = ratio(p).toFixed(3);
+    img.dataset.sizes = `(max-width: 700px) calc(${r} * clamp(236px, 37vh, 320px)), calc(${r} * clamp(240px, 48vh, 640px))`;
+    img.dataset.srcset = photoSet(p.file, [800, 1200, 1800]);
+    img.dataset.src = `media/photos/800/${p.file}`;
     btn.addEventListener("click", () => viewer.photo(i, btn));
+    stills.append(btn);
     return btn;
   });
-  const narrow = matchMedia("(max-width: 700px)");
-  function layoutStills() {
-    let i = 0;
-    stills.replaceChildren(...rowSizes(tiles.length, narrow.matches).map((n) => {
-      const row = document.createElement("div");
-      row.className = "stills-row";
-      const group = tiles.slice(i, (i += n));
-      group.forEach((t) => { t.firstChild.sizes = `${Math.ceil(100 / n)}vw`; });
-      row.append(...group);
-      return row;
-    }));
-  }
-  layoutStills();
-  narrow.addEventListener("change", layoutStills);
+  createStrip({ strip: stills, name: "strip", tiles, lazy: true });
 
   // ---------------------------------------------------------------------------
   // Viewer: stills you can swipe, throw and dismiss, or one video with sound.
@@ -564,13 +970,14 @@ footer :focus-visible { outline-color: var(--ink); }
 
       const here = Math.round(page.x), wide = innerWidth > 720;
       const near = (i) => Math.abs(i - here) <= 1 || Math.abs(i - page.to) <= 1;
-      for (const [i, el] of slides) if (!near(i)) { el.remove(); slides.delete(i); }
+      for (const [i, el] of slides) if (!near(i)) removeSlide(i);
       for (const c of [here, page.to]) for (let i = c - 1; i <= c + 1; i++) if (photos[i] && !slides.has(i)) addSlide(i);
       for (const [i, el] of slides) {
         const off = i - page.x;
         el.style.transform = `translate3d(${off * pitch()}px, 0, 0)`;
         el.style.opacity = wide ? clamp(1 - Math.abs(off), 0, 1) : 1;
         el.setAttribute("aria-hidden", String(i !== index));
+        if (Math.abs(i - index) <= 1) el.large.start(); // only the open photo and its neighbors
       }
     }
 
@@ -582,14 +989,27 @@ footer :focus-visible { outline-color: var(--ink); }
       el.innerHTML = '<div class="vw-frame"><img alt="" aria-hidden="true" draggable="false"><img class="full" draggable="false"></div>';
       el.firstChild.style.setProperty("--r", r);
       const [thumb, full] = el.querySelectorAll("img");
-      thumb.src = tiles[i].querySelector("img").currentSrc || `media/photos/800/${p.file}`;
+      const tile = tiles[i].querySelector("img");
+      thumb.dataset.src = (tile.naturalWidth && tile.currentSrc) || `media/photos/800/${p.file}`;
       full.alt = p.alt;
-      full.sizes = `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`;
-      full.srcset = photoSet(p.file, [1200, 1800, 3200]);
-      full.src = `media/photos/1800/${p.file}`;
-      full.decode().then(() => full.classList.add("ready"), () => {});
+      full.dataset.sizes = `${Math.ceil(Math.min(area.clientWidth, area.clientHeight * r))}px`;
+      full.dataset.srcset = photoSet(p.file, [1200, 1800, 3200]);
+      full.dataset.src = `media/photos/1800/${p.file}`;
+      const show = () => full.classList.add("ready");
+      full.addEventListener("load", () => full.decode().then(show, show));
+      el.small = createLoader(thumb, undefined, true);
+      el.large = createLoader(full, undefined, true);
+      el.small.start();
       slides.set(i, el);
       area.append(el);
+    }
+
+    function removeSlide(i) {
+      const el = slides.get(i);
+      el.small.stop();
+      el.large.stop();
+      el.remove();
+      slides.delete(i);
     }
 
     function describe(text) {
@@ -671,8 +1091,7 @@ footer :focus-visible { outline-color: var(--ink); }
       closing = false;
       for (const s of [page, drop, show]) { s.x = s.to = s.v = 0; s.held = false; }
       root.classList.remove("open");
-      slides.forEach((el) => el.remove());
-      slides.clear();
+      [...slides.keys()].forEach(removeSlide);
       if (video.hasAttribute("src")) { video.removeAttribute("src"); video.load(); }
     }
 
@@ -785,21 +1204,25 @@ footer :focus-visible { outline-color: var(--ink); }
   }
   const viewer = createViewer({
     photos: PHOTOS, tiles,
-    onToggle(on) { viewerOpen = on; loops.forEach(syncLoop); },
+    onToggle(on) {
+      viewerOpen = on;
+      if (!on && !fineHover.matches) reconcileTouchLoops();
+      else loops.forEach(syncLoop);
+    },
   });
 
-  // Hero frames open the same photo in the viewer.
-  document.querySelectorAll("[data-photo]").forEach((el) => {
-    el.addEventListener("click", () => viewer.photo(PHOTOS.findIndex((p) => p.file === el.dataset.photo), el));
+  // Hero frames are a static background. They load right away; this only adds the retry.
+  document.querySelectorAll(".wall img").forEach((img) => {
+    for (const name of ["src", "srcset", "sizes"]) img.dataset[name] = img.getAttribute(name) || "";
+    createLoader(img);
   });
 
-  document.getElementById("photo-count").textContent = `Photo · ${PHOTOS.length} stills`;
   document.getElementById("more").hidden = PHOTOS.length >= DELIVERABLES.stills && VIDEOS.length >= DELIVERABLES.videos;
 
   if (VIDEOS.length) {
     document.getElementById("video-band").hidden = false;
-    document.getElementById("video-count").textContent = `Video · ${VIDEOS.length} ${VIDEOS.length === 1 ? "cut" : "cuts"}`;
-    VIDEOS.forEach((clip) => {
+    const spots = document.getElementById("spots");
+    const cards = VIDEOS.map((clip) => {
       const fig = document.createElement("figure");
       fig.className = "spot";
       fig.innerHTML = `<button type="button" class="tile-press"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button><figcaption><h3></h3><span class="label"></span></figcaption>`;
@@ -808,18 +1231,41 @@ footer :focus-visible { outline-color: var(--ink); }
       fig.querySelector("h3").textContent = clip.title;
       fig.querySelector(".label").textContent = clip.length || "";
       btn.addEventListener("click", () => viewer.clip({ client: "Chevy Fleet", ...clip }, btn));
-      document.getElementById("spots").append(fig);
+      spots.append(fig);
       addLoop(btn, clip);
+      return btn;
     });
+    createStrip({ strip: spots, name: "spots", tiles: cards });
   }
 
-  // Header turns from ink glass to paper glass while the footer is under it.
-  const top_ = document.querySelector(".top");
-  const footer = document.querySelector("footer");
-  const paintHeader = () => top_.classList.toggle("on-paper", footer.getBoundingClientRect().top < 30);
+  // Header turns from ink to paper while a bone section is behind it.
+  const header = document.querySelector(".top");
+  const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const paintHeader = () => {
+    const onPaper = paperBands.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 4 && r.bottom >= 48;
+    });
+    header.classList.toggle("on-paper", onPaper);
+  };
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);
   paintHeader();
+  // Phone menu: the page behind is inert and locked while the sheet is open.
+  const menuBtn = document.querySelector(".menu-btn");
+  function setMenu(open) {
+    if (open === header.classList.contains("menu-open")) return;
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    document.querySelectorAll("body > :is(main, footer)").forEach((el) => { el.inert = open; });
+  }
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
   // iOS Safari only applies :active on touch-down when a touchstart listener exists.
   document.addEventListener("touchstart", () => {}, { passive: true });
 </script>
