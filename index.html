@@ -34,12 +34,14 @@
    work follows in full-width bands, and the page ends on an ink footer with a cutout portrait. Single dark look by design. */
 :root {
   --ink: #0a0a0a;
-  --ink-2: #151515;
+  --ink-2: #141413;
+  --ink-3: #1c1c1a;
   --line: rgba(244, 241, 234, .14);
   --fg: #f4f1ea;
-  --muted: #98958d;
+  --muted: #9c988f;
   --paper: #ece8df;
-  --paper-label: #625e57;
+  --paper-label: #5f5b54;
+  --paper-line: rgba(10, 10, 10, .14);
   --glass: rgba(24, 24, 23, .56);
   --glass-edge: rgba(244, 241, 234, .16);
   --glass-blur: blur(20px) saturate(170%);
@@ -47,7 +49,7 @@
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
-  --band: clamp(80px, 11vw, 168px);
+  --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
@@ -83,9 +85,9 @@ a, button { touch-action: manipulation; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
-  color: var(--fg); pointer-events: none; transition: color .25s;
+  color: var(--fg); pointer-events: none; transition: color .14s;
 }
-.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .25s; }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
 .top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
 .top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
@@ -107,7 +109,7 @@ a, button { touch-action: manipulation; }
 }
 
 /* Footer: stays on ink, so the portrait dissolves into the page */
-footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom, 0px)); }
+footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-block: clamp(56px, 7vw, 96px) max(16px, env(safe-area-inset-bottom, 0px)); }
 .big-mail {
   display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
@@ -151,15 +153,31 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 .quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
-/* Work bands: outlined title, then a meta row */
-.band { padding-bottom: var(--band); }
-.band-head { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-bottom: clamp(16px, 2vw, 28px); }
+/* Surface rhythm: alternating ink and bone bands give every section a crisp start and end. */
+.surface-ink { background: var(--ink); color: var(--fg); }
+.surface-ink-2 { background: var(--ink-2); color: var(--fg); border-top: 1px solid var(--line); }
+.surface-paper {
+  --line: var(--paper-line);
+  --muted: var(--paper-label);
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-paper :focus-visible { outline-color: var(--ink); }
+.surface-paper .band-head h2, .surface-paper .on-set-title { color: var(--ink); -webkit-text-stroke: 0; }
+.surface-paper .quote figcaption b, .surface-paper .case-link { color: var(--ink); }
+.surface-paper .quote-face { outline-color: rgba(10, 10, 10, .2); background: rgba(10, 10, 10, .08); }
+.surface-paper .q-progress i { background: var(--ink); }
+@media (hover: hover) { .surface-paper .q-nav button:hover { background: rgba(10, 10, 10, .08); } }
+
+/* Work bands: consistent eyebrow above display heading */
+.band { padding-block: var(--band); }
+.band-head { display: grid; gap: clamp(10px, 1.1vw, 16px); margin-bottom: clamp(28px, 3.2vw, 48px); }
 .band-head h2 {
   margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(4rem, 15vw, 17rem); line-height: .8; letter-spacing: 0;
+  font-size: clamp(3.4rem, 7.6vw, 7.8rem); line-height: .84; letter-spacing: -0.014em; font-optical-sizing: auto;
   color: transparent; -webkit-text-stroke: 1.5px var(--fg);
 }
-.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 44px; }
+.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 28px; }
 
 /* Portfolio highlights: one justified row, three rows of two on phones. */
 .hl-row { display: flex; gap: clamp(8px, 1.4vw, 20px); }
@@ -183,12 +201,9 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   .cta { width: 100%; }
 }
 
-/* Case study: one short text section after the kit, with the same outlined title as the other bands */
-.fleet-note h2 {
-  margin: clamp(12px, 1.4vw, 20px) 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(3.4rem, 7vw, 7.5rem); line-height: .86; color: transparent; -webkit-text-stroke: 1.5px var(--fg);
-}
-.fleet-title-link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+/* Case study: GM / Chevy Fleet band */
+.fleet-note .band-head h2 { font-size: clamp(3.4rem, 7.6vw, 7.8rem); line-height: .84; letter-spacing: -0.014em; }
+.fleet-title-link { display: grid; gap: clamp(10px, 1.1vw, 16px); width: fit-content; max-width: 100%; color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
 .fleet-title-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 8px; }
 @media (hover: hover) { .fleet-title-link:hover { opacity: .72; } }
 .fleet-title-link:active { opacity: .82; }
@@ -216,34 +231,49 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
 @media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
+.top.menu-open { color: var(--fg); }
+.top.menu-open::before { opacity: 1; }
+.top.menu-open::after { opacity: 0; }
+.top.menu-open :focus-visible { outline-color: var(--fg); }
 
-/* On small screens this title has a label above it, so it stops lower to keep the label clear of the header. */
-@media (max-width: 860px) { #about { scroll-margin-top: 32px; } }
-#fleet { scroll-margin-top: 32px; }
+/* Keep anchored headings and their eyebrows clear of the fixed header and its gradient tail, with the bone section filling behind the top bar. */
+#kit { scroll-margin-top: 28px; }
+#about { scroll-margin-top: 28px; }
+#fleet { scroll-margin-top: 16px; }
 
-.proof { display: flex; flex-wrap: wrap; gap: 16px clamp(16px, 2vw, 32px); margin: 0 0 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-.proof > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
-.proof .label { letter-spacing: 0.04em; }
-.proof dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 3vw, 2.8rem); line-height: .85; }
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: clamp(20px, 2.4vw, 32px); }
+.proof > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; min-width: 0; }
+.proof > div + div { border-left: 1px solid var(--line); padding-left: clamp(14px, 2vw, 28px); }
+.proof .label { letter-spacing: 0.08em; }
+.proof dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .84; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 560px) {
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .proof > div:nth-child(2) { border-left: 0; padding-left: 0; }
+}
 
 /* On set: what I do, in one read */
-.on-set { padding-bottom: var(--band); }
-.on-set h2 { margin: 0; font-family: var(--body); font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
-.on-set h2 + p { margin: clamp(20px, 2vw, 28px) 0 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.008em; color: var(--muted); max-width: 52ch; text-wrap: pretty; }
+.on-set { padding-block: clamp(112px, 10vw, 144px) var(--band); }
+.on-set .band-head h2 { font-size: clamp(2.5rem, 5.2vw, 5.2rem); line-height: .9; letter-spacing: -0.014em; max-width: 18ch; }
+.on-set-body { border-top: 1px solid var(--line); padding-top: clamp(24px, 3vw, 40px); }
+.on-set-body p { margin: 0; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.58; letter-spacing: -0.005em; max-width: 54ch; text-wrap: pretty; }
+@media (max-width: 860px) { .split-spacer { display: none; } }
 
 /* Kit: a spec sheet. Hairlines and type only. */
-.kit-item { padding-block: clamp(28px, 3.4vw, 52px); border-top: 1px solid var(--line); }
+.kit { padding-block: clamp(112px, 10vw, 144px) var(--band); }
+.kit-item { padding-block: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--line); }
+.kit-item:last-child { border-bottom: 1px solid var(--line); }
 .kit-item > * { min-width: 0; }
 .kit-item .label { margin: 0; }
-.kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -0.004em; text-wrap: balance; }
-.kit-lead { margin: clamp(12px, 1.2vw, 18px) 0 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.008em; max-width: 52ch; text-wrap: pretty; }
+.kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.85rem, 3.2vw, 3.1rem); line-height: 1; letter-spacing: -0.008em; text-wrap: balance; }
+.kit-lead { margin: clamp(12px, 1.2vw, 18px) 0 0; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.48; letter-spacing: -0.006em; max-width: 52ch; text-wrap: pretty; }
 .kit-specs { margin: clamp(20px, 2vw, 28px) 0 0; }
-.kit-specs > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--line); }
-.kit-specs dd { margin: 0; }
+.kit-specs > div { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; padding-block: 11px; border-top: 1px solid var(--line); }
+.kit-specs dd { margin: 0; line-height: 1.5; }
 @media (max-width: 560px) { .kit-specs > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* Kind words: one quote at a time. The progress bar is the timer. */
-.words { padding-block: clamp(72px, 9vw, 136px) var(--band); }
+.words { padding-block: var(--band); }
 .words-side { display: grid; gap: 14px; align-content: start; }
 @media (max-width: 860px) { .words-side { grid-template-columns: 1fr auto; align-items: center; } }
 .q-nav { display: flex; align-items: center; gap: 4px; margin-left: -14px; }
@@ -263,7 +293,7 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 .quotes .quote.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease .12s, transform .6s var(--ease) .12s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .quotes .quote { transform: none; } .q-progress i { animation: none; transform: none; } }
 
-.case-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-weight: 500; text-decoration: none; }
+.case-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--fg); font-weight: 500; text-decoration: none; }
 
 .me-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 42vw, 640px); gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
 /* A faint warm light behind the head separates dark hair from the ink. The jacket fades out at the sides and base. */
@@ -339,10 +369,11 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   .vw-scrim { background: var(--ink); }
 }
 @media (prefers-contrast: more) {
-  :root { --ink: #000; --fg: #fff; --muted: #d4d0c7; --paper-label: #33302b; --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
+  :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
   .top::before { border-bottom: 1px solid var(--fg); }
   .top::after { border-bottom: 1px solid var(--ink); }
   .band-head h2, .fleet-note h2 { color: var(--fg); -webkit-text-stroke: 0; }
+  .surface-paper .band-head h2, .surface-paper .on-set-title { color: var(--ink); }
   .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
 }
 </style>
@@ -379,7 +410,7 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
     </div>
   </section>
 
-  <section class="words wrap" aria-roledescription="carousel" aria-label="Kind words">
+  <section class="words wrap surface-paper" aria-roledescription="carousel" aria-label="Kind words">
     <div class="q-progress"><i id="q-bar"></i></div>
     <div class="split">
       <div class="words-side">
@@ -403,10 +434,10 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
     </div>
   </section>
 
-  <section class="band" aria-labelledby="portfolio">
+  <section class="band surface-ink" aria-labelledby="portfolio">
     <div class="band-head wrap">
-      <h2 id="portfolio">Portfolio</h2>
       <div class="meta"><span class="label">Photo + Video · Highlights</span></div>
+      <h2 id="portfolio">Portfolio</h2>
     </div>
     <div class="hl-row wrap">
       <button type="button" class="hl tile-press" style="--r:.6667" data-photo="0" aria-label="View photo: Welder at night surrounded by sparks and smoke"><img src="media/photos/800/fleet-welder.jpg" srcset="media/photos/800/fleet-welder.jpg 800w, media/photos/1200/fleet-welder.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
@@ -419,10 +450,10 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
     <div class="cta-row wrap"><a class="cta press" href="portfolio.html">View the full portfolio →</a></div>
   </section>
 
-  <section class="band kit" aria-labelledby="kit">
+  <section class="band kit surface-paper" aria-labelledby="kit">
     <div class="band-head wrap">
-      <h2 id="kit">Kit</h2>
       <div class="meta"><span class="label">Camera · Lens · Audio</span><span class="label">One-person unit</span></div>
+      <h2 id="kit">Kit</h2>
     </div>
     <div class="wrap">
       <article class="kit-item split">
@@ -466,27 +497,33 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
     </div>
   </section>
 
-  <section class="band wrap split fleet-note" aria-labelledby="fleet">
-    <div>
+  <section class="band fleet-note surface-ink" aria-labelledby="fleet">
+    <div class="band-head wrap">
       <a class="fleet-title-link" href="chevy-fleet.html" aria-label="GM / Chevy Fleet case study">
-        <p class="label">GM / Chevy Fleet</p>
+        <div class="meta"><span class="label">GM / Chevy Fleet</span></div>
         <h2 id="fleet">Case Study</h2>
       </a>
     </div>
-    <div>
-      <dl class="proof">
-        <div><dt class="label">Pieces</dt><dd>62</dd></div>
-        <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
-        <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
-      </dl>
-      <a class="label case-link link press" href="chevy-fleet.html">View the case study →</a>
+    <div class="wrap split">
+      <div class="split-spacer" aria-hidden="true"></div>
+      <div>
+        <dl class="proof">
+          <div><dt class="label">Pieces</dt><dd>62</dd></div>
+          <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
+          <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
+        </dl>
+        <a class="label case-link link press" href="chevy-fleet.html">View the case study →</a>
+      </div>
     </div>
   </section>
 
-  <section class="on-set wrap split" aria-labelledby="about">
-    <p class="label">On set</p>
-    <div>
-      <h2 id="about">What is a Content Expansion Shooter?</h2>
+  <section class="on-set surface-paper" aria-labelledby="about">
+    <div class="band-head wrap">
+      <div class="meta"><span class="label">On set</span></div>
+      <h2 id="about" class="on-set-title">What is a Content Expansion Shooter?</h2>
+    </div>
+    <div class="wrap split on-set-body">
+      <div class="split-spacer" aria-hidden="true"></div>
       <p>As a content expansion shooter, I am a self-contained, one-person unit alongside motion and stills without ever slowing down the schedule. While the primary crew focuses on the hero spot, I capture the extra video and photography they don't have time to grab: vertical social cuts, platform-ready stills, and client requests that usually wouldn't fit into the schedule. Same shoot day, zero friction on set, up to 3× the finished assets for the client.</p>
     </div>
   </section>
@@ -1010,8 +1047,21 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   document.getElementById("q-next").addEventListener("click", () => pickQuote(qi + 1));
   new IntersectionObserver(([e]) => words.classList.toggle("live", e.isIntersecting), { threshold: 0.4 }).observe(words);
 
-  // Phone menu: the page behind is inert and locked while the sheet is open.
+  // Header turns from ink to paper while a bone section is behind it.
   const header = document.querySelector(".top"), menuBtn = document.querySelector(".menu-btn");
+  const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const paintHeader = () => {
+    const onPaper = paperBands.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 4 && r.bottom >= 48;
+    });
+    header.classList.toggle("on-paper", onPaper);
+  };
+  addEventListener("scroll", paintHeader, { passive: true });
+  addEventListener("resize", paintHeader);
+  paintHeader();
+
+  // Phone menu: the page behind is inert and locked while the sheet is open.
   function setMenu(open) {
     if (open === header.classList.contains("menu-open")) return;
     header.classList.toggle("menu-open", open);

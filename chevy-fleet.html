@@ -33,12 +33,14 @@
 /* Same system as index.html: footage wall, outlined band titles, mono labels, inverted paper footer. */
 :root {
   --ink: #0a0a0a;
-  --ink-2: #151515;
+  --ink-2: #141413;
+  --ink-3: #1c1c1a;
   --line: rgba(244, 241, 234, .14);
   --fg: #f4f1ea;
-  --muted: #98958d;
+  --muted: #9c988f;
   --paper: #ece8df;
-  --paper-label: #625e57;
+  --paper-label: #5f5b54;
+  --paper-line: rgba(10, 10, 10, .14);
   --glass: rgba(24, 24, 23, .56);
   --glass-edge: rgba(244, 241, 234, .16);
   --glass-blur: blur(20px) saturate(170%);
@@ -46,7 +48,7 @@
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
-  --band: clamp(80px, 11vw, 168px);
+  --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
@@ -80,9 +82,9 @@ a, button { touch-action: manipulation; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
-  color: var(--fg); pointer-events: none; transition: color .25s;
+  color: var(--fg); pointer-events: none; transition: color .14s;
 }
-.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .25s; }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
 .top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
 .top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
@@ -160,16 +162,31 @@ footer :focus-visible { outline-color: var(--ink); }
 .quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
 .quote figcaption b { color: var(--fg); font-weight: 500; }
 
-/* Work bands: outlined title, then a meta row */
-.band { padding-bottom: var(--band); }
-.band-head { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-bottom: clamp(16px, 2vw, 28px); }
+/* Surface rhythm: alternating ink, stepped ink, and bone bands give every section a clear start and end. */
+.surface-ink { background: var(--ink); color: var(--fg); }
+.surface-ink-2 { background: var(--ink-2); color: var(--fg); border-top: 1px solid var(--line); }
+.surface-ink-2 .still-frame { background: var(--ink-3); }
+.surface-paper {
+  --line: var(--paper-line);
+  --muted: var(--paper-label);
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-paper :focus-visible { outline-color: var(--ink); }
+.surface-paper .band-head h2 { color: var(--ink); -webkit-text-stroke: 0; }
+.surface-paper .quote figcaption b { color: var(--ink); }
+.surface-paper .quote-face { outline-color: rgba(10, 10, 10, .2); background: rgba(10, 10, 10, .08); }
+
+/* Work bands: consistent eyebrow above display heading */
+.band { padding-block: var(--band); }
+.band-head { display: grid; gap: clamp(10px, 1.1vw, 16px); margin-bottom: clamp(28px, 3.2vw, 48px); }
 .band-head h2 {
   margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(4rem, 15vw, 17rem); line-height: .8; letter-spacing: 0;
+  font-size: clamp(3.4rem, 7.6vw, 7.8rem); line-height: .84; letter-spacing: -0.014em; font-optical-sizing: auto;
   color: transparent; -webkit-text-stroke: 1.5px var(--fg);
 }
-.strip-band .band-head { margin-bottom: 8px; }
-.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 44px; }
+.strip-band .band-head { margin-bottom: 14px; }
+.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 28px; }
 
 /* Vertical video cards */
 .spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 4.4vw, 72px) clamp(12px, 2vw, 32px); }
@@ -264,17 +281,21 @@ footer :focus-visible { outline-color: var(--ink); }
   .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
 @media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
-.top.menu-open { color: var(--fg); } /* the sheet is ink, even over the paper footer */
+.top.menu-open { color: var(--fg); } /* the sheet is ink, even over the paper sections */
+.top.menu-open::before { opacity: 1; }
+.top.menu-open::after { opacity: 0; }
 .top.menu-open :focus-visible { outline-color: var(--fg); }
 
 /* Shoot numbers */
-.stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); padding-block: clamp(56px, 7vw, 112px) clamp(72px, 9vw, 144px); margin: 0; }
+.stats-band { padding-block: clamp(56px, 7vw, 104px); }
+.stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); margin: 0; }
 .stat { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 26px); min-width: 0; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: clamp(16px, 2.4vw, 36px); }
 .stat dd {
-  margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; font-size: clamp(6rem, 17vw, 17rem);
+  margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; font-size: clamp(5.5rem, 16vw, 16rem);
   line-height: .78; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums;
 }
+#piece-count { margin-top: clamp(24px, 3vw, 40px); padding-top: clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); }
 @media (max-width: 700px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
   .stat:first-child { grid-column: 1 / -1; padding-bottom: 14vw; border-bottom: 1px solid var(--line); }
@@ -282,16 +303,15 @@ footer :focus-visible { outline-color: var(--ink); }
   .stat:nth-child(2) { border-left: 0; padding-left: 0; }
 }
 
-/* Overview */
-.row { border-top: 1px solid var(--line); margin-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); padding-block: clamp(24px, 3vw, 40px) clamp(64px, 8vw, 120px); }
-.overview { display: grid; gap: 1.1em; font-size: clamp(1.1rem, 1.6vw, 1.45rem); }
-.overview p { margin: 0; line-height: 1.5; letter-spacing: -0.008em; max-width: 52ch; text-wrap: pretty; }
+/* Overview & editorial rows */
+.row { padding-block: var(--band); }
+.overview { display: grid; gap: 1.1em; font-size: clamp(1.0625rem, 1.5vw, 1.4rem); }
+.overview p { margin: 0; line-height: 1.55; letter-spacing: -0.006em; max-width: 54ch; text-wrap: pretty; }
 .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 36px); margin: clamp(16px, 2vw, 28px) 0 0; }
 .roles div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
 .roles dd { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1; text-wrap: balance; }
 @media (max-width: 560px) { .roles { grid-template-columns: minmax(0, 1fr); } }
 
-.row.words { padding-bottom: var(--band); }
 .more { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: balance; }
 [hidden] { display: none !important; }
 
@@ -355,10 +375,11 @@ footer :focus-visible { outline-color: var(--ink); }
   .vw-scrim { background: var(--ink); }
 }
 @media (prefers-contrast: more) {
-  :root { --ink: #000; --fg: #fff; --muted: #d4d0c7; --paper-label: #33302b; --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
+  :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
   .top::before { border-bottom: 1px solid var(--fg); }
   .top::after { border-bottom: 1px solid var(--ink); }
   .band-head h2, .part-head h2, .outlined { color: var(--fg); -webkit-text-stroke: 0; }
+  .surface-paper .band-head h2 { color: var(--ink); }
   .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
 }
 </style>
@@ -392,14 +413,16 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
-  <dl class="stats wrap" aria-label="Shoot numbers">
-    <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
-    <div class="stat"><dt class="label">Retouched stills</dt><dd>52</dd></div>
-    <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
-  </dl>
-  <p class="label wrap" id="piece-count" style="margin: -1.5rem 0 0; padding-bottom: clamp(28px, 4vw, 56px);">62 pieces of content</p>
+  <section class="stats-band surface-paper" aria-label="Shoot numbers">
+    <dl class="stats wrap">
+      <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
+      <div class="stat"><dt class="label">Retouched stills</dt><dd>52</dd></div>
+      <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
+    </dl>
+    <p class="label wrap" id="piece-count">62 pieces of content</p>
+  </section>
 
-  <section class="row split" aria-label="About the shoot">
+  <section class="row wrap split surface-ink" aria-label="About the shoot">
     <p class="label">The shoot</p>
     <div class="overview">
       <p>Chevy Fleet was a motion and stills shoot. I came on as the content expansion shooter, shadow shooting behind both the photo team and the video and motion team.</p>
@@ -412,7 +435,7 @@ footer :focus-visible { outline-color: var(--ink); }
     </div>
   </section>
 
-  <section class="row words split" aria-label="Kind words">
+  <section class="row words wrap split surface-paper" aria-label="Kind words">
     <p class="label">From set</p>
     <figure class="quote">
       <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
@@ -421,15 +444,15 @@ footer :focus-visible { outline-color: var(--ink); }
   </section>
 
   <!-- Appears on its own once VIDEOS (in the script below) has a clip in it. -->
-  <section class="band" id="video-band" aria-labelledby="video" hidden>
+  <section class="band surface-ink" id="video-band" aria-labelledby="video" hidden>
     <div class="band-head wrap">
-      <h2 id="video">Video</h2>
       <div class="meta"><span class="label" id="video-count"></span><span class="label">9:16 · Plays with sound</span></div>
+      <h2 id="video">Video</h2>
     </div>
     <div class="spots wrap" id="spots"></div>
   </section>
 
-  <section class="band strip-band" aria-labelledby="photo">
+  <section class="band strip-band surface-ink-2" aria-labelledby="photo">
     <div class="band-head wrap">
       <div class="strip-head">
         <h2 id="photo">Stills</h2>
@@ -449,7 +472,7 @@ footer :focus-visible { outline-color: var(--ink); }
   </section>
 </main>
 
-<footer class="wrap">
+<footer class="wrap surface-paper">
   <p class="label">Bookings</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
@@ -1162,10 +1185,16 @@ footer :focus-visible { outline-color: var(--ink); }
     });
   }
 
-  // Header turns from ink to paper while the footer is under it.
+  // Header turns from ink to paper while a bone section is behind it.
   const header = document.querySelector(".top");
-  const footer = document.querySelector("footer");
-  const paintHeader = () => header.classList.toggle("on-paper", footer.getBoundingClientRect().top < 30);
+  const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const paintHeader = () => {
+    const onPaper = paperBands.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 4 && r.bottom >= 48;
+    });
+    header.classList.toggle("on-paper", onPaper);
+  };
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);
   paintHeader();

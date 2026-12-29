@@ -32,10 +32,14 @@
 <style>
 :root {
   --ink: #0a0a0a;
-  --ink-2: #151515;
+  --ink-2: #141413;
+  --ink-3: #1c1c1a;
   --line: rgba(244, 241, 234, .14);
   --fg: #f4f1ea;
-  --muted: #98958d;
+  --muted: #9c988f;
+  --paper: #ece8df;
+  --paper-label: #5f5b54;
+  --paper-line: rgba(10, 10, 10, .14);
   --glass: rgba(24, 24, 23, .56);
   --glass-edge: rgba(244, 241, 234, .16);
   --glass-blur: blur(20px) saturate(170%);
@@ -43,7 +47,7 @@
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
-  --band: clamp(80px, 11vw, 168px);
+  --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
@@ -78,9 +82,15 @@ a, button { touch-action: manipulation; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
-  color: var(--fg); pointer-events: none;
+  color: var(--fg); pointer-events: none; transition: color .14s;
 }
-.top::before { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
+.top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
+.top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
+.top.on-paper { color: var(--ink); }
+.top.on-paper::before { opacity: 0; }
+.top.on-paper::after { opacity: 1; }
+.top.on-paper :focus-visible { outline-color: var(--ink); }
 .top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
@@ -96,7 +106,7 @@ a, button { touch-action: manipulation; }
 }
 
 /* Footer: stays on ink, so the portrait dissolves into the page */
-footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom, 0px)); }
+footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-block: clamp(56px, 7vw, 96px) max(16px, env(safe-area-inset-bottom, 0px)); }
 .big-mail {
   display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
@@ -144,25 +154,40 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
 @media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
+.top.menu-open { color: var(--fg); }
+.top.menu-open::before { opacity: 1; }
+.top.menu-open::after { opacity: 0; }
+.top.menu-open :focus-visible { outline-color: var(--fg); }
 
-/* Intro: one line of type, then straight to the work */
+/* Surface rhythm */
+.surface-ink { background: var(--ink); color: var(--fg); }
+.surface-ink-2 { background: var(--ink-2); color: var(--fg); border-top: 1px solid var(--line); }
+.surface-paper {
+  --line: var(--paper-line);
+  --muted: var(--paper-label);
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-paper :focus-visible { outline-color: var(--ink); }
+
+/* Intro: consistent eyebrow above heading, then stepped surface into the work */
 .intro {
-  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px 32px;
-  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(112px, 7.8vw, 128px)); padding-bottom: clamp(18px, 1.8vw, 28px);
+  display: grid; gap: clamp(10px, 1.1vw, 16px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(96px, 7.5vw, 120px)); padding-bottom: clamp(32px, 4vw, 56px);
 }
 .intro h1 {
   margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(4.2rem, 9vw, 11rem); line-height: .8; letter-spacing: -0.012em;
+  font-size: clamp(4.2rem, 9vw, 11rem); line-height: .82; letter-spacing: -0.015em; font-optical-sizing: auto;
 }
-.intro .label { color: var(--fg); font-weight: 500; }
+.intro .label { color: var(--muted); font-weight: 500; }
 
 /* The wall: photos and clips in justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
-.work { --gap: clamp(8px, 1.4vw, 20px); display: grid; gap: var(--gap); }
+.work { --gap: clamp(8px, 1.4vw, 20px); display: grid; gap: var(--gap); padding-block: clamp(36px, 4.5vw, 64px) clamp(48px, 6vw, 88px); }
 .work:empty { min-height: 200vh; } /* holds the footer down until the rows are in */
 .work-row { display: flex; gap: var(--gap); }
 .tile {
   position: relative; flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0;
-  background: var(--ink-2); color: var(--fg); text-align: left; cursor: pointer; overflow: hidden;
+  background: var(--ink-3); color: var(--fg); text-align: left; cursor: pointer; overflow: hidden;
 }
 .tile img, .tile video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .9s var(--ease); }
 .tile img { opacity: 0; }
@@ -190,9 +215,10 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   .tile:hover .name { opacity: 1; }
 }
 
-/* After the wall: the rest of the stills and the case study */
-.more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 32px; padding-block: clamp(20px, 2.4vw, 36px) var(--band); }
-.more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--fg); font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
+/* After the wall: the rest of the stills and the case study on bone, separating the gallery from the ink footer */
+.more-band { padding-block: clamp(40px, 5vw, 72px); }
+.more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px; }
+.more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font-size: 0.8125rem; letter-spacing: 0.08em; font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
 .viewer { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; overscroll-behavior: contain; }
@@ -249,12 +275,15 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
-  .top::before { bottom: 0; background: var(--ink); }
+  .top::before, .top::after { bottom: 0; }
+  .top::before { background: var(--ink); }
+  .top::after { background: var(--paper); }
   .vw-scrim { background: var(--ink); }
 }
 @media (prefers-contrast: more) {
-  :root { --ink: #000; --fg: #fff; --muted: #d4d0c7; --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
+  :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
   .top::before { border-bottom: 1px solid var(--fg); }
+  .top::after { border-bottom: 1px solid var(--ink); }
   .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
 }
 </style>
@@ -276,15 +305,17 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 </header>
 
 <main>
-  <div class="intro wrap">
-    <h1>Portfolio</h1>
+  <section class="intro wrap surface-ink">
     <p class="label">Photo + Video · <span style="white-space:nowrap">Content Expansion Shooter</span></p>
-  </div>
-  <section class="work wrap" id="work" aria-label="Photo + video"></section>
-  <div class="more wrap">
-    <button type="button" class="label link press" id="all-stills"></button>
-    <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
-  </div>
+    <h1>Portfolio</h1>
+  </section>
+  <section class="work wrap surface-ink-2" id="work" aria-label="Photo + video"></section>
+  <section class="more-band surface-paper" aria-label="Chevy Fleet archive">
+    <div class="more wrap">
+      <button type="button" class="label link press" id="all-stills"></button>
+      <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
@@ -847,8 +878,21 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   allStills.textContent = `All ${PHOTOS.length} Chevy Fleet stills →`;
   allStills.addEventListener("click", () => viewer.photo(0, allStills));
 
-  // Phone menu: the page behind is inert and locked while the sheet is open.
+  // Header turns from ink to paper while a bone section is behind it.
   const header = document.querySelector(".top"), menuBtn = document.querySelector(".menu-btn");
+  const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const paintHeader = () => {
+    const onPaper = paperBands.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= 4 && r.bottom >= 48;
+    });
+    header.classList.toggle("on-paper", onPaper);
+  };
+  addEventListener("scroll", paintHeader, { passive: true });
+  addEventListener("resize", paintHeader);
+  paintHeader();
+
+  // Phone menu: the page behind is inert and locked while the sheet is open.
   function setMenu(open) {
     if (open === header.classList.contains("menu-open")) return;
     header.classList.toggle("menu-open", open);
