@@ -72,11 +72,11 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
 | Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
-| Case study hero title ("GM Fleet") | Display 900 | Fitted to the full width: `27.8vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
-| Case study hero subtitle ("Case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
+| Case study hero title ("GM Fleet") | Display 900 | "GM Fleet" uses the custom straight-diagonal M ("Huf M"), here and on the homepage. Size type with `font-size` only, never stretch it. Fitted to the full width: `27.5vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
+| Case study hero subtitle ("Case study") and closing email | Display 800 / 900 | `clamp(2.5rem, 5vw, 7.5rem)`; `12vw` on phones | `.95` / `.84` | `0` / `-0.015em` |
+| Case study section titles and numbers ("Approach", "Video", "Stills", "3,509") | Display 900, **filled** | One size for all: `clamp(4.5rem, 10.4vw, 16rem)`; `16vw` on phones | `.8` | `-0.014em` (numbers `-0.02em`) |
 | Section title ("Mitsubishi", "GM Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
-| Homepage case study block | Display 900 | "Case Study" over "GM Fleet", both the same width: `16.6cqw` / `20.75cqw` across 70% of the column, stats `9cqw` and the link stacked beside them. Phones: full width, `23.7cqw` / `29.6cqw`, stats `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
-| Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
+| Homepage case study block | Display 900 | "Case Study" over "GM Fleet", both the same width: `16.6cqw` / `20.45cqw` across 70% of the column, stats `9cqw` and the link stacked beside them. Phones: full width, `23.7cqw` / `29.2cqw`, stats `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
 | Footer name | Display 900 | `clamp(2.4rem, 7vw, 6.6rem)` | `.84` | `-0.015em` |
 | Card title ("Farmers Market") | Display 800 | `clamp(1.15rem, 2.3vw, 2.1rem)` | `1` | `-0.004em` |
@@ -93,11 +93,13 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 ## 4. Layout
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
+- **Portfolio wall:** hand-composed spreads that mix large, wide, tall and small tiles, never a uniform grid. Each photo has a focus point so crops keep faces and vehicles in view. The four favorite stills lead.
 - **No gaps.** Photos and video cards in grids, strips and hero walls butt edge to edge and run the full screen width.
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
-- **Page order:** glass header → hero wall → quote or numbers → work bands → kit, case study and About with portrait (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
+- **Page order:** glass header → hero wall → work bands → quote. Homepage: portfolio, quote, kit, case study, About with portrait. Case study: numbers, Approach, video, stills, quote. The quote always comes after the work. Footer with the big email: Ink on the homepage, Paper on the case study.
+- **Case study grid:** one gap between sections (`--band`), one between a title and its content (`--step`), and one shared vertical line (`--split`) where the numbers, the Approach photo, the quote and the closing links all start. Ink for the work, Paper for the numbers and footer, no in-between blacks.
 - **Section headers:** the title alone. No eyebrow above it and no label row below it.
 - **Desktop column:** below the hero, text sits in one centered column (max `1520px`) while photos and video still run edge to edge. Thin sections get larger type or a frame from the shoot, never empty space.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
