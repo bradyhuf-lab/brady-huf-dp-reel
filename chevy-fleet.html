@@ -181,7 +181,7 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 700px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
-.spot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .spot .play {
   position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
@@ -189,7 +189,7 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 .spot .play svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
 @media (hover: hover) {
-  .spot button:hover video { transform: scale(1.03); }
+  .spot button:hover :is(img, video) { transform: scale(1.03); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
 .spot figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-right: 4px; }
@@ -325,8 +325,8 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .press:active, .tile-press:active, .big-mail:active { transform: none; }
-  .panel video, .panel img, .spot video, .still-frame { transition: opacity .2s; }
-  .spot button:hover video, .still:hover .still-frame { transform: none; }
+  .panel video, .panel img, .spot :is(img, video), .still-frame { transition: opacity .2s; }
+  .spot button:hover :is(img, video), .still:hover .still-frame { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
@@ -586,8 +586,16 @@ footer :focus-visible { outline-color: var(--ink); }
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
     video.preload = "none";
-    if (clip.poster) video.poster = clip.poster;
     el.prepend(video);
+    if (clip.poster) { // an image under the clear video, because a failed `poster` attribute is never retried
+      const img = new Image(720, 1280);
+      img.alt = ""; // the button carries the description
+      img.decoding = "async";
+      img.draggable = false;
+      img.dataset.src = clip.poster;
+      el.prepend(img);
+      createLoader(img).start();
+    }
     const l = { video, src: clip.loop || clip.full, active: false };
     loops.push(l);
     const start = () => {
