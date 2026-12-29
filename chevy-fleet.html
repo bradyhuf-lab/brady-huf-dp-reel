@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chevy Fleet Case Study · Brady Huf</title>
-<meta name="description" content="Chevy Fleet case study. Brady Huf as content expansion shooter: more photo and video for social and other uses, shot behind the photo and motion teams.">
+<title>GM Fleet Case Study · Brady Huf</title>
+<meta name="description" content="GM Fleet case study. Brady Huf as content expansion shooter: more photo and video for social and other uses, shot behind the photo and motion teams.">
 <link rel="canonical" href="https://huf.media/chevy-fleet.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Brady Huf">
@@ -15,12 +15,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Brady Huf — Content Expansion Shooter">
 <meta name="twitter:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
 <meta name="twitter:image" content="https://huf.media/og-reel.jpg">
-<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -28,9 +28,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500&display=swap">
 <style>
-/* Same system as index.html: footage wall, outlined band titles, mono labels, inverted paper footer. */
+/* Same system as index.html: footage wall, outlined band titles, plain labels, inverted paper footer. */
 :root {
   --ink: #0a0a0a;
   --ink-2: #141413;
@@ -46,7 +46,6 @@
   --glass-blur: blur(20px) saturate(170%);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
   --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -72,10 +71,7 @@ a, button { touch-action: manipulation; }
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
-.label {
-  font-family: var(--mono); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase;
-  font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
-}
+.label { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
 
 /* Header: the only gradient at the top of the page, same as the homepage. It turns to paper over the footer. */
 .top {
@@ -94,13 +90,16 @@ a, button { touch-action: manipulation; }
 .top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
-.top nav a { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.04em; }
+.top nav a { font-weight: 500; font-size: 0.9375rem; }
 
 /* Press feedback: lands on pointer-down in 80ms, eases back on release. */
 .press { transition: transform .4s var(--ease), opacity .25s, background-color .2s, color .2s, border-color .2s; }
 .press:active { transform: scale(.95); opacity: .72; transition-duration: .08s; }
-.tile-press { transition: transform .5s var(--ease), filter .3s; }
-.tile-press:active { transform: scale(.975); filter: brightness(.86); transition-duration: .08s; }
+/* Tiles sit edge to edge, so a press dims them in place: shrinking would open a gap. The focus ring is drawn inside, above the image, for the same reason. */
+.tile-press { transition: filter .3s; } /* media runs 1px wide, clipped by its tile, so fractional widths never show a seam */
+.tile-press:active { filter: brightness(.8); transition-duration: .08s; }
+.tile-press:focus-visible { outline: none; }
+.tile-press:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 2; outline: 3px solid var(--fg); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--ink); pointer-events: none; }
 @media (hover: hover) {
   .top nav a:hover, .link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 }
@@ -121,12 +120,12 @@ footer :focus-visible { outline-color: var(--ink); }
 
 /* Hero: a wall of vertical frames with the title sitting on the footage */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--ink); }
-.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--panels, 5), minmax(0, 1fr)); gap: 2px; }
+.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--panels, 5), minmax(0, 1fr)); }
 .panel { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: var(--ink-2); }
-.panel video, .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .9s var(--ease); }
+.panel video, .panel img { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; object-fit: cover; transition: opacity .4s, transform .9s var(--ease); }
 .panel .tag {
   position: absolute; top: calc(env(safe-area-inset-top, 0px) + 84px); left: 14px; z-index: 1;
-  font-family: var(--mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+  font-weight: 500; font-size: 0.875rem; color: #fff;
   text-shadow: 0 0 12px rgba(10,10,10,.6);
   opacity: 0; transition: opacity .3s;
 }
@@ -139,9 +138,9 @@ footer :focus-visible { outline-color: var(--ink); }
   background: linear-gradient(to top, rgba(10,10,10,.94) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.18) 74%, rgba(10,10,10,0) 100%);
 }
 .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
-.hero-text .label { color: var(--fg); font-weight: 500; }
+.hero-sub { margin: clamp(14px, 1.6vw, 26px) 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.75rem, 3.4vw, 4.5rem); line-height: .95; letter-spacing: 0; }
 .hero h1 {
-  margin: clamp(12px, 1.4vw, 20px) 0 0 -0.02em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  margin: 0 0 0 -0.031em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: min(var(--h1, 20vw), 58svh); line-height: .78; letter-spacing: -0.012em; white-space: nowrap;
 }
 .hero h1 span { display: inline-block; }
@@ -150,19 +149,18 @@ footer :focus-visible { outline-color: var(--ink); }
   :root { --band: 32px; }
   .hero { height: clamp(460px, 66svh, 580px); min-height: 460px; }
   .wall { --panels: 1; } .panel:not(.phone) { display: none; }
-  .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .82; }
+  .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .87; }
+  .hero-sub { font-size: 8.6vw; }
   .hero h1 span { display: block; }
 }
 
-/* Two-column rows: label on the left, reading text on the right */
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+/* Quotes */
 .quote { margin: 0; display: grid; gap: clamp(20px, 2vw, 28px); align-content: start; min-width: 0; }
 .quote blockquote { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.3; font-weight: 400; letter-spacing: -0.018em; text-wrap: pretty; max-width: 38ch; }
-.quote figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.quote figcaption { font-size: 0.9375rem; line-height: 1.35; color: var(--muted); }
 .quote figcaption.with-face { display: flex; align-items: center; gap: 12px; }
 .quote-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; outline: 1px solid rgba(244, 241, 234, .32); outline-offset: -1px; background: var(--ink-2); filter: grayscale(1); }
-.quote figcaption b { color: var(--fg); font-weight: 500; }
+.quote figcaption b { display: block; color: var(--fg); font-weight: 500; }
 
 /* Surface rhythm: alternating ink, stepped ink, and bone bands give every section a clear start and end. */
 .surface-ink { background: var(--ink); color: var(--fg); }
@@ -179,7 +177,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .surface-paper .quote figcaption b { color: var(--ink); }
 .surface-paper .quote-face { outline-color: rgba(10, 10, 10, .2); background: rgba(10, 10, 10, .08); }
 
-/* Work bands: consistent eyebrow above display heading */
+/* Work bands: a display heading, then the work */
 .band { padding-block: var(--band); }
 .band-head { display: grid; gap: clamp(10px, 1.1vw, 16px); margin-bottom: clamp(28px, 3.2vw, 48px); }
 .band-head h2 {
@@ -188,12 +186,11 @@ footer :focus-visible { outline-color: var(--ink); }
   color: transparent; -webkit-text-stroke: 1.5px var(--fg);
 }
 .strip-band .band-head { margin-bottom: 14px; }
-.band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 28px; }
 
 /* Vertical video cards */
 .spot { flex: none; margin: 0; }
 .spot button { position: relative; display: block; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
-.spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.spot :is(img, video) { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .spot .play {
   position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
@@ -204,10 +201,10 @@ footer :focus-visible { outline-color: var(--ink); }
   .spot button:hover :is(img, video) { transform: scale(1.03); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
-.spot figcaption { width: 0; min-width: 100%; margin-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.spot figcaption { width: 0; min-width: 100%; margin-top: 12px; padding-inline: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.28rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
 
-/* Strip, shared by the videos and the stills: one row of equal-height, uncropped frames that runs off both edges.
+/* Strip, shared by the videos and the stills: one row of equal-height, uncropped frames, edge to edge with no gaps.
    It is a native sideways scroller, so touch, trackpad and vertical page scroll behave normally. */
 .strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .strip-nav { display: flex; align-items: center; gap: 4px; margin: 0 -14px -14px 0; }
@@ -216,48 +213,34 @@ footer :focus-visible { outline-color: var(--ink); }
 .strip-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .strip-nav .label { white-space: nowrap; text-align: right; }
 .strip {
-  --lift: 0px; position: relative; display: flex; gap: clamp(20px, 2vw, 32px); padding-block: calc(var(--lift) + 6px) 6px;
+  position: relative; display: flex;
   overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; -webkit-user-select: none;
-  scroll-padding-inline: var(--gutter);
 }
-.strip::-webkit-scrollbar, .strip-chapters::-webkit-scrollbar { display: none; }
-.strip-chapter { display: flex; gap: 2px; flex: none; }
+.strip::-webkit-scrollbar { display: none; }
 .still, .spot button { height: clamp(240px, 48vh, 640px); height: clamp(240px, 48svh, 640px); }
 .still {
   position: relative; flex: none; aspect-ratio: var(--r);
   display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
 }
 .still:focus-visible { z-index: 1; }
-.still-frame { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--ink-2); transition: transform .5s var(--ease); }
-.still img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.still-frame { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--ink-2); }
+.still img { display: block; width: calc(100% + 1px); height: 100%; object-fit: cover; -webkit-user-drag: none; }
 .still-cap {
   position: absolute; inset: auto 0 0; padding: 64px 16px 14px; text-align: left; font-size: 0.875rem; line-height: 1.35; text-wrap: pretty;
   background: linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,.56) 55%, rgba(10,10,10,0)); opacity: 0; transition: opacity .3s;
 }
 .still:focus-visible .still-cap { opacity: 1; }
 .strip.dragging, .strip.dragging button { cursor: grabbing; }
-.strip.dragging button { transform: none; filter: none; }
+.strip.dragging button { filter: none; }
 @media (hover: hover) {
-  .strip { --lift: 16px; }
-  .still:hover .still-frame { transform: translateY(calc(var(--lift) * -1)); }
   .still:hover .still-cap { opacity: 1; }
   .strip-nav button:not([aria-disabled="true"]):hover { background: rgba(244, 241, 234, .1); }
-  .strip-chapters button:hover { color: var(--fg); }
 }
-.strip-chapters { display: flex; gap: clamp(20px, 2vw, 32px); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
-.strip-chapters button {
-  flex: none; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; white-space: nowrap; color: var(--muted);
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0; font-variant-numeric: tabular-nums;
-}
-.strip-chapters button:focus-visible { outline-offset: -3px; }
-.strip-chapters button[aria-current="true"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-.strip-chapters span { opacity: .7; margin-left: .7em; }
 .strip-foot { display: grid; gap: 14px; margin-top: 10px; }
 .strip-bar { height: 1px; background: var(--line); overflow: hidden; }
 .strip-bar i { display: block; flex: none; width: 100%; height: 1px; background: var(--fg); transform-origin: left; }
-.strip-foot > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
 
-.hero { --h1: 21.2vw; --h1-phone: 38vw; }
+.hero { --h1: 27.8vw; --h1-phone: 46vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
 
 .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
@@ -291,7 +274,7 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Shoot numbers */
 .stats-band { padding-block: clamp(56px, 7vw, 104px); }
 .stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); margin: 0; }
-.stat { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 26px); min-width: 0; }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: clamp(22px, 2.2vw, 34px); min-width: 0; }
 .stat-content { display: none; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: clamp(16px, 2.4vw, 36px); }
 .stat dd {
@@ -309,8 +292,8 @@ footer :focus-visible { outline-color: var(--ink); }
   .stat:first-child { grid-column: auto; padding-bottom: 0; padding-right: 12px; border-bottom: 0; }
   .stat + .stat { border-left: 1px solid var(--line); padding-left: 12px; }
   .stat-photos + .stat { border-left: 0; padding-left: 0; }
-  .stat dd { margin-top: auto; font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
-  .stat dt.label { font-size: clamp(0.625rem, 2.5vw, 0.6875rem); line-height: 1.3; letter-spacing: 0.045em; overflow-wrap: anywhere; }
+  .stat dd { font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
+  .stat dt.label { font-size: 0.8125rem; line-height: 1.3; }
 }
 
 /* Overview & editorial rows */
@@ -323,7 +306,6 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 700px) {
   .band-head { gap: 8px; margin-bottom: 18px; }
   .band-head h2 { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .86; letter-spacing: -0.015em; -webkit-text-stroke-width: 1.25px; }
-  .split { gap: 12px; }
   .row { padding-block: 30px; }
   .overview { gap: 0.75em; font-size: 0.96875rem; }
   .overview p { line-height: 1.48; }
@@ -333,11 +315,36 @@ footer :focus-visible { outline-color: var(--ink); }
   .strip-band .band-head { margin-bottom: 10px; }
   .still, .spot button { height: clamp(236px, 37svh, 320px); }
   .strip-foot { gap: 10px; margin-top: 8px; }
-  .strip-foot > div { gap: 4px 16px; }
   .more { font-size: 0.8125rem; }
   footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
   .big-mail { margin: 8px 0 24px; font-size: clamp(2rem, 13vw, 3.4rem); }
   .spot figcaption { margin-top: 10px; }
+}
+/* Desktop composition. Phones keep the stacked layout above, sideways too: hence the height check. */
+.shoot-photo { display: none; }
+@media (min-width: 701px) and (min-height: 500px) {
+  /* Below the hero, text sits in one centered column on wide screens while the media keeps running edge to edge. */
+  main .wrap:not(.hero-text, .intro), main.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
+  .quote { gap: clamp(28px, 3vw, 48px); }
+  .quote blockquote { max-width: none; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.024em; }
+
+  .stats-band { padding-block: clamp(48px, 5.5vw, 88px); }
+  .stats { grid-template-columns: 2.35fr 1.15fr 1.15fr .8fr; }
+  .stat-content { display: flex; }
+  #piece-count { display: none; } /* it is one of the big numbers here */
+  .stat dd { font-size: clamp(5rem, 14.6vw, 15rem); }
+
+  /* The shoot: words on one half, a frame from it on the other. */
+  .shoot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: 0; padding-right: 0 !important; }
+  .overview { font-size: clamp(1.125rem, 1.9vw, 2.125rem); padding: 48px clamp(32px, 5vw, 96px) 48px 0; }
+  .overview p { max-width: 34em; line-height: 1.42; }
+  .shoot-photo { display: block; width: 100%; height: 100%; min-height: clamp(320px, 33vw, 820px); object-fit: cover; }
+
+  footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; padding-bottom: clamp(48px, 5vw, 80px); }
+  .big-mail { margin: 0; }
+  .foot { flex-direction: column; align-items: flex-end; gap: 0; padding: 0; border: 0; }
+  .foot > span { order: 1; }
+  .foot > * { min-height: 32px; }
 }
 [hidden] { display: none !important; }
 
@@ -364,7 +371,7 @@ footer :focus-visible { outline-color: var(--ink); }
   position: absolute; display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; margin: 0;
   background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+  font-weight: 500; font-size: 0.875rem;
 }
 .vw-btn { pointer-events: auto; cursor: pointer; padding: 0; min-width: 44px; }
 .vw-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -389,9 +396,9 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Preferences. Motion, transparency and contrast are separate settings, so each is handled on its own. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .press:active, .tile-press:active, .big-mail:active { transform: none; }
-  .panel video, .panel img, .spot :is(img, video), .still-frame { transition: opacity .2s; }
-  .spot button:hover :is(img, video), .still:hover .still-frame { transform: none; }
+  .press:active, .big-mail:active { transform: none; }
+  .panel video, .panel img, .spot :is(img, video) { transition: opacity .2s; }
+  .spot button:hover :is(img, video) { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass: #1d1d1c; --glass-edge: rgba(244, 241, 234, .3); --glass-blur: none; }
@@ -428,15 +435,15 @@ footer :focus-visible { outline-color: var(--ink); }
 </header>
 
 <main>
-  <section class="hero" aria-label="Chevy Fleet case study">
+  <section class="hero" aria-label="GM Fleet case study">
     <div class="wall">
       <div class="panel phone"><img src="media/photos/1200/fleet-3340.jpg" srcset="media/photos/800/fleet-3340.jpg 800w, media/photos/1200/fleet-3340.jpg 1200w, media/photos/1800/fleet-3340.jpg 1800w" sizes="max(34vw, 67svh)" alt="" fetchpriority="high"></div>
       <div class="panel"><img src="media/photos/1200/fleet-09.jpg" srcset="media/photos/800/fleet-09.jpg 800w, media/photos/1200/fleet-09.jpg 1200w, media/photos/1800/fleet-09.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
       <div class="panel"><img src="media/photos/1200/fleet-2149.jpg" srcset="media/photos/800/fleet-2149.jpg 800w, media/photos/1200/fleet-2149.jpg 1200w, media/photos/1800/fleet-2149.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
     </div>
     <div class="hero-text wrap">
-      <p class="label">Case study · GM / Chevy Fleet</p>
-      <h1><span>Chevy</span> <span>Fleet</span></h1>
+      <h1><span>GM</span> <span>Fleet</span></h1>
+      <p class="hero-sub">Case study</p>
     </div>
   </section>
 
@@ -450,18 +457,17 @@ footer :focus-visible { outline-color: var(--ink); }
     <p class="label wrap" id="piece-count">62 content pieces delivered</p>
   </section>
 
-  <section class="row wrap split surface-ink" aria-label="About the shoot">
-    <p class="label">The shoot</p>
+  <section class="row wrap shoot surface-ink" aria-label="About the shoot">
     <div class="overview">
-      <p>Chevy Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
+      <p>GM Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
     </div>
+    <img class="shoot-photo" src="media/fleet-worker-wide-960.webp" srcset="media/fleet-worker-wide-960.webp 960w, media/fleet-worker-wide-1600.webp 1600w" sizes="50vw" width="1600" height="1120" alt="White Silverado parked in a quarry, worker standing beside it" loading="lazy" decoding="async">
   </section>
 
-  <section class="row words wrap split surface-paper" aria-label="Kind words">
-    <p class="label">From set</p>
+  <section class="row words wrap surface-paper" aria-label="Kind words">
     <figure class="quote">
       <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
-      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
+      <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> Assistant Director</span></figcaption>
     </figure>
   </section>
 
@@ -477,10 +483,9 @@ footer :focus-visible { outline-color: var(--ink); }
         </div>
       </div>
     </div>
-    <div class="strip wrap" id="spots" role="group" aria-label="Chevy Fleet videos. Arrow keys browse, Enter plays with sound."></div>
+    <div class="strip" id="spots" role="group" aria-label="GM Fleet videos. Arrow keys browse, Enter plays with sound."></div>
     <div class="strip-foot wrap">
       <div class="strip-bar" aria-hidden="true"><i id="spots-bar"></i></div>
-      <p class="label">Drag or swipe · Select to play with sound</p>
     </div>
   </section>
 
@@ -495,16 +500,15 @@ footer :focus-visible { outline-color: var(--ink); }
         </div>
       </div>
     </div>
-    <div class="strip wrap" id="stills" role="group" aria-label="Chevy Fleet stills. Arrow keys browse, Enter enlarges."></div>
+    <div class="strip" id="stills" role="group" aria-label="GM Fleet stills. Arrow keys browse, Enter enlarges."></div>
     <div class="strip-foot wrap">
       <div class="strip-bar" aria-hidden="true"><i id="strip-bar"></i></div>
-      <div><p class="label">Drag or swipe · Select to enlarge</p><p class="more" id="more">More deliverables from this shoot are being added.</p></div>
+      <p class="more" id="more">More deliverables from this shoot are being added.</p>
     </div>
   </section>
 </main>
 
 <footer class="wrap surface-paper">
-  <p class="label">Bookings</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
@@ -593,7 +597,6 @@ footer :focus-visible { outline-color: var(--ink); }
   const DELIVERABLES = { stills: 52, videos: 10 };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const pad = (n) => String(n).padStart(2, "0");
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
@@ -785,7 +788,7 @@ footer :focus-visible { outline-color: var(--ink); }
       const x = at(), w = strip.clientWidth, middle = (t) => t.offsetLeft + t.offsetWidth / 2;
       const seen = tiles.filter((t) => middle(t) > x && middle(t) < x + w);
       const a = tiles.indexOf(seen[0]) + 1, b = a + seen.length - 1;
-      range.textContent = `${a === b ? pad(a) : `${pad(a)}–${pad(b)}`} / ${pad(tiles.length)}`;
+      range.textContent = `${a === b ? a : `${a}–${b}`} of ${tiles.length}`;
       prev.setAttribute("aria-disabled", String(x < 2));
       next.setAttribute("aria-disabled", String(x > end() - 2));
       bar.style.transform = `translateX(${(strip.scrollLeft / strip.scrollWidth) * 100}%) scaleX(${Math.min(1, w / strip.scrollWidth)})`;
@@ -1019,7 +1022,7 @@ footer :focus-visible { outline-color: var(--ink); }
     }
     function setIndex(i) {
       index = page.to = i;
-      count.textContent = `${pad(i + 1)} / ${pad(photos.length)}`;
+      count.textContent = `${i + 1} of ${photos.length}`;
       describe(photos[i].alt);
       prevBtn.setAttribute("aria-disabled", String(i === 0));
       nextBtn.setAttribute("aria-disabled", String(i === last));
@@ -1228,9 +1231,9 @@ footer :focus-visible { outline-color: var(--ink); }
       fig.innerHTML = `<button type="button" class="tile-press"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button><figcaption><h3></h3><span class="label"></span></figcaption>`;
       const btn = fig.querySelector("button");
       btn.setAttribute("aria-label", `Play ${clip.title} with sound`);
-      fig.querySelector("h3").textContent = clip.title;
+      fig.querySelector("h3").textContent = clip.title.replaceAll(" ·", "\u00a0·"); // a wrapped title never starts a line with the dot
       fig.querySelector(".label").textContent = clip.length || "";
-      btn.addEventListener("click", () => viewer.clip({ client: "Chevy Fleet", ...clip }, btn));
+      btn.addEventListener("click", () => viewer.clip({ client: "GM Fleet", ...clip }, btn));
       spots.append(fig);
       addLoop(btn, clip);
       return btn;

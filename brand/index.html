@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500&display=swap">
 <style>
 /* Brand guide for reel.huf.media. Built with the site's own tokens. Full written guide: BRAND.md */
 :root {
@@ -25,7 +25,6 @@
   --glass-blur: blur(20px) saturate(170%);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
   --band: clamp(80px, 11vw, 168px);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -51,10 +50,7 @@ a, button { touch-action: manipulation; }
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
-.label {
-  font-family: var(--mono); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase;
-  font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
-}
+.label { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
 
 /* Header: one translucent layer that fades out at its lower edge. It turns to paper over the footer. */
 .top {
@@ -77,13 +73,13 @@ a, button { touch-action: manipulation; }
 .top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
-.top nav a { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.04em; }
+.top nav a { font-weight: 500; font-size: 0.9375rem; }
 
 /* Press feedback: lands on pointer-down in 80ms, eases back on release. */
 .press { transition: transform .4s var(--ease), opacity .25s, background-color .2s, color .2s, border-color .2s; }
 .press:active { transform: scale(.95); opacity: .72; transition-duration: .08s; }
-.tile-press { transition: transform .5s var(--ease), filter .3s; }
-.tile-press:active { transform: scale(.975); filter: brightness(.86); transition-duration: .08s; }
+.tile-press { transition: filter .3s; }
+.tile-press:active { filter: brightness(.8); transition-duration: .08s; }
 @media (hover: hover) {
   .top nav a:hover, .link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 }
@@ -103,13 +99,12 @@ footer :focus-visible { outline-color: var(--ink); }
 .foot > * { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 
 p { margin: 0; }
-code { font-family: var(--mono); font-size: .85em; }
+code { font: inherit; }
 
 .intro { padding-block: clamp(110px, 12vw, 200px) clamp(48px, 7vw, 100px); display: grid; gap: 14px; }
 .intro h1 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 20.2vw; line-height: .78; letter-spacing: -0.012em; margin-left: -0.02em; }
 .intro h1 span { display: inline-block; }
-@media (max-width: 700px) { .intro h1 { font-size: 35vw; line-height: .8; } .intro h1 span { display: block; } }
-.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 700px) { .intro h1 { font-size: 35vw; line-height: .87; } .intro h1 span { display: block; } }
 
 section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 48px) clamp(64px, 9vw, 120px); display: grid; gap: clamp(20px, 3vw, 36px); }
 .part-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 4vw, 64px); align-items: start; }
@@ -145,7 +140,6 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
 .spec .sample { overflow-wrap: anywhere; }
 .s-display { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(3rem, 9vw, 8rem); line-height: .8; letter-spacing: -0.012em; }
 .s-body { font-size: clamp(1.1rem, 2.2vw, 2rem); line-height: 1.3; letter-spacing: -0.018em; max-width: 30ch; }
-.s-mono { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); letter-spacing: .12em; text-transform: uppercase; }
 
 /* Components */
 .demo { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -154,9 +148,9 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
 .outlined { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 8vw, 7rem); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
 .q { margin: 0; display: grid; gap: 14px; }
 .q blockquote { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.5rem); line-height: 1.3; letter-spacing: -0.018em; max-width: 38ch; }
-.q figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.q figcaption b { color: var(--fg); font-weight: 500; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+.q figcaption { font-size: 0.9375rem; line-height: 1.35; color: var(--muted); }
+.q figcaption b { display: block; color: var(--fg); font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
 .spec b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; }
 .card { margin: 0; display: grid; gap: 10px; min-width: 0; }
 .card .media { position: relative; aspect-ratio: 9 / 16; background: var(--ink); overflow: hidden; }
@@ -164,27 +158,28 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
 .card .media { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; }
 .play { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 .play svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
-.stills-row { display: flex; gap: 2px; }
+.stills-row { display: flex; }
 .stills-row img { display: block; min-width: 0; flex: 2 1 0; width: 0; }
 
 /* Feel: live controls over a real still */
 .glass { position: relative; min-height: clamp(300px, 34vw, 460px); display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 10px; padding: 24px; background: url("../media/photos/1200/fleet-08.jpg") center 58% / cover; }
-.pill { display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer; background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-family: var(--mono); font-weight: 500; font-size: .75rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 0 18px; border-radius: 22px; cursor: pointer; background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-weight: 500; font-size: .875rem; }
 @media (hover: hover) { button.pill:hover { background: var(--fg); color: var(--ink); } }
-.card figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card figcaption { padding-inline: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .card h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1; }
 
 /* Rules */
 .rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px; }
 @media (max-width: 700px) { .rules { grid-template-columns: 1fr; } }
 .rules > div { background: var(--ink-2); padding: clamp(16px, 2.4vw, 32px); display: grid; gap: 14px; align-content: start; }
+.rules h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; }
 .rules ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
 
 
 /* Preferences. Motion, transparency and contrast are separate settings, so each is handled on its own. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .press:active, .tile-press:active, .big-mail:active { transform: none; }
+  .press:active, .big-mail:active { transform: none; }
   .panel video, .panel img, .spot video, .still img { transition: opacity .2s; }
   .wall .panel:hover video, .wall .panel:hover img, .spot button:hover video, .still:hover img { transform: none; }
 }
@@ -216,7 +211,6 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
 
 <main>
   <section class="intro wrap">
-    <div class="meta"><span class="label">Photo + Video</span><span class="label">Written guide: BRAND.md</span></div>
     <h1><span>Brand</span> <span>Guide</span></h1>
   </section>
 
@@ -226,10 +220,10 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
       <p class="lede">Content Expansion Shooter. An extra shooter on the production who gets a lot more content out of the same shoot, for social media and other uses, without bothering motion or stills.</p>
     </div>
     <div class="tiles">
-      <div class="tile"><span class="label">The outcome</span><b>More content</b><p>More photo and video from the same shoot, for social and other uses.</p></div>
-      <div class="tile"><span class="label">The how</span><b>Shadow shooting</b><p>Working behind the stills/photo team and the video/motion team.</p></div>
-      <div class="tile"><span class="label">The promise</span><b>No friction</b><p>Motion and stills keep their pace. Nobody gets pulled off their work.</p></div>
-      <div class="tile"><span class="label">Proof</span><b>Chevy Fleet</b><p>The case study, plus the Assistant Director's quote on set.</p></div>
+      <div class="tile"><b>More content</b><p>More photo and video from the same shoot, for social and other uses.</p></div>
+      <div class="tile"><b>Shadow shooting</b><p>Working behind the stills/photo team and the video/motion team.</p></div>
+      <div class="tile"><b>No friction</b><p>Motion and stills keep their pace. Nobody gets pulled off their work.</p></div>
+      <div class="tile"><b>GM Fleet</b><p>The case study, plus the Assistant Director's quote on set.</p></div>
     </div>
   </section>
 
@@ -239,10 +233,10 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
       <p class="lede">The wordmark is the logo: BRADY HUF in Big Shoulders Display 900, all caps. The BH monogram is for icons.</p>
     </div>
     <div class="marks">
-      <div class="mark"><span class="word">Brady Huf</span><span class="label">Wordmark · Bone on Ink</span></div>
-      <div class="mark"><img src="../favicon-192.png" alt="BH monogram"><span class="label">Monogram · favicon + app icon</span></div>
-      <div class="mark paper"><span class="word">Brady Huf</span><span class="label">Wordmark · Ink on Paper (footer)</span></div>
-      <div class="mark"><span class="s-mono">Photo + Video</span><span class="label">Descriptor · brady@huf.media</span></div>
+      <div class="mark"><span class="word">Brady Huf</span><span class="label">Wordmark, Bone on Ink</span></div>
+      <div class="mark"><img src="../favicon-192.png" alt="BH monogram"><span class="label">Monogram for the favicon and app icon</span></div>
+      <div class="mark paper"><span class="word">Brady Huf</span><span class="label">Wordmark, Ink on Paper</span></div>
+      <div class="mark"><span class="word" style="font-size:clamp(1.75rem,3.4vw,4.5rem)">Content Expansion Shooter</span><span class="label">Subtitle, under the name</span></div>
     </div>
   </section>
 
@@ -252,69 +246,60 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
       <p class="lede">One dark look. No accent color and no light mode: the footage supplies the color.</p>
     </div>
     <div class="swatches">
-      <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div><b>Ink</b><span class="label">#0A0A0A · background</span></div></div>
-      <div class="sw"><div class="chip" style="background:#151515"></div><div><b>Ink 2</b><span class="label">#151515 · tiles, boxes</span></div></div>
-      <div class="sw"><div class="chip" style="background:#f4f1ea"></div><div><b>Bone</b><span class="label">#F4F1EA · type</span></div></div>
-      <div class="sw"><div class="chip" style="background:#98958d"></div><div><b>Muted</b><span class="label">#98958D · labels</span></div></div>
-      <div class="sw"><div class="chip" style="background:#ece8df"></div><div><b>Paper</b><span class="label">#ECE8DF · footer</span></div></div>
-      <div class="sw"><div class="chip" style="background:linear-gradient(rgba(24,24,23,.56),rgba(24,24,23,.56)),url('../media/photos/800/fleet-05.jpg') center/cover"></div><div><b>Glass</b><span class="label">rgba(24,24,23,.56) · floating controls</span></div></div>
-      <div class="sw"><div class="chip" style="background:#625e57"></div><div><b>Paper label</b><span class="label">#625E57 · labels on Paper</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div><b>Ink</b><span class="label">#0A0A0A, background</span></div></div>
+      <div class="sw"><div class="chip" style="background:#151515"></div><div><b>Ink 2</b><span class="label">#151515, tiles, boxes</span></div></div>
+      <div class="sw"><div class="chip" style="background:#f4f1ea"></div><div><b>Bone</b><span class="label">#F4F1EA, type</span></div></div>
+      <div class="sw"><div class="chip" style="background:#98958d"></div><div><b>Muted</b><span class="label">#98958D, labels</span></div></div>
+      <div class="sw"><div class="chip" style="background:#ece8df"></div><div><b>Paper</b><span class="label">#ECE8DF, footer</span></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(rgba(24,24,23,.56),rgba(24,24,23,.56)),url('../media/photos/800/fleet-05.jpg') center/cover"></div><div><b>Glass</b><span class="label">rgba(24,24,23,.56), floating controls</span></div></div>
+      <div class="sw"><div class="chip" style="background:#625e57"></div><div><b>Paper label</b><span class="label">#625E57, labels on Paper</span></div></div>
     </div>
   </section>
 
   <section class="part wrap" aria-labelledby="type">
     <div class="part-head">
       <h2 id="type">Type</h2>
-      <p class="lede">Three Google Fonts, each with one job. Display is always uppercase. Labels are always mono, uppercase and openly tracked. Tracking tightens as type gets bigger, and every number uses tabular figures.</p>
+      <p class="lede">Two Google Fonts, each with one job. Display is always uppercase. Everything else is Schibsted Grotesk in sentence case. Tracking tightens as type gets bigger.</p>
     </div>
     <div class="spec">
-      <div><span class="label">Display</span><b>Big Shoulders Display</b><span class="label">800 · 900 · uppercase · line-height .78–1 · tracking -0.012em at hero size</span></div>
+      <div><b>Big Shoulders Display</b><span class="label">Headlines and section titles. Weights 800 and 900, uppercase, line-height .78 to 1.</span></div>
       <div><p class="sample s-display" style="line-height:.88">Content Expansion Shooter</p></div>
-      <div><span class="label">Body</span><b>Schibsted Grotesk</b><span class="label">400 · 500 · 16px / 1.5 · quotes 1.3 at -0.018em, 38ch max</span></div>
+      <div><b>Schibsted Grotesk</b><span class="label">Everything you read. Weights 400 and 500, 16px on a 1.5 line, quotes a little tighter.</span></div>
       <div><p class="sample s-body">Every setup the main teams built became more content for the brand.</p></div>
-      <div><span class="label">Labels</span><b>DM Mono</b><span class="label">400 · 500 · 0.72rem · tracking 0.12em · tabular figures</span></div>
-      <div><p class="sample s-mono">Video · 4 spots &nbsp; 01 / 13</p></div>
     </div>
   </section>
 
   <section class="part wrap" aria-labelledby="parts">
     <div class="part-head">
       <h2 id="parts">Pieces</h2>
-      <p class="lede">The building blocks every page reuses: outlined section titles with a two-label meta row, quotes, vertical video cards and stills.</p>
+      <p class="lede">The building blocks every page reuses: outlined section titles that stand alone, quotes, vertical video cards and stills.</p>
     </div>
     <div class="demo">
       <div>
-        <span class="label">Section title</span>
-        <div>
-          <p class="outlined">Chevy Fleet</p>
-          <div class="meta" style="margin-top:14px"><span class="label">GM / Chevy Fleet</span><span class="label">Stills</span></div>
-        </div>
-        <p class="label">Display 800 · transparent fill · 1.5px Bone stroke</p>
+        <p class="outlined">GM Fleet</p>
+        <p class="label">Section titles are outlined and carry the section on their own. Nothing small goes above them.</p>
       </div>
       <div>
-        <span class="label">Quote</span>
         <figure class="q">
           <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
-          <figcaption><b>Autumn Spadaro</b> · Assistant Director</figcaption>
+          <figcaption><b>Autumn Spadaro</b> Assistant Director</figcaption>
         </figure>
-        <p class="label">Word for word · Name bold · role after the dot</p>
+        <p class="label">Quotes run word for word, with the name in bold and the role underneath.</p>
       </div>
       <div>
-        <span class="label">Video card · 9:16</span>
         <div class="cards">
           <figure class="card"><div class="media tile-press"><img src="../media/farmers-market.jpg" alt="Farmers Market poster"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></div><figcaption><h3>Farmers Market</h3><span class="label">0:14</span></figcaption></figure>
           <figure class="card"><div class="media tile-press"><img src="../media/fishing.jpg" alt="Fishing poster"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></div><figcaption><h3>Fishing</h3><span class="label">0:15</span></figcaption></figure>
         </div>
-        <p class="label">Poster at rest · muted loop on hover · full export with sound in viewer</p>
+        <p class="label">Video cards are 9:16. They rest on a poster, loop silently on hover, and open full with sound.</p>
       </div>
       <div>
-        <span class="label">Stills</span>
         <div class="stills-row">
           <img src="../media/photos/800/fleet-3340.jpg" alt="Driver in a safety vest using the dash touchscreen, hard hat on the console" loading="lazy">
           <img src="../media/photos/800/fleet-09.jpg" alt="Builder checking a phone at a sawhorse table, Silverado behind" loading="lazy">
           <img src="../media/photos/800/fleet-2149.jpg" alt="GMC Sierra HD towing an orange trailer under a quarry conveyor" loading="lazy">
         </div>
-        <p class="label">One strip · never cropped · 2px gaps · square corners</p>
+        <p class="label">Stills run edge to edge: no gaps, no borders, square corners, never cropped.</p>
       </div>
     </div>
   </section>
@@ -325,30 +310,30 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
       <p class="lede">Footage is solid and square. Controls float above it as glass pills. Everything answers the moment it is touched. Press these.</p>
     </div>
     <div class="glass">
-      <span class="pill">01 / 13</span>
+      <span class="pill">1 of 13</span>
       <button type="button" class="pill press" aria-label="Previous (demo)">←</button>
       <button type="button" class="pill press" aria-label="Next (demo)">→</button>
       <button type="button" class="pill press">Close ✕</button>
     </div>
     <div class="tiles">
-      <div class="tile"><span class="label">Press</span><b>On touch-down</b><p>Controls scale to .95 and tiles to .975 in 80ms, then ease back on release.</p></div>
-      <div class="tile"><span class="label">Open + close</span><b>Materialize</b><p>Blur, scale and opacity move together, growing from the tile that was pressed and returning to it.</p></div>
-      <div class="tile"><span class="label">Drag</span><b>1:1</b><p>Swipe sideways for the next still, pull down to dismiss. A flick carries its speed. The ends stretch, then settle.</p></div>
-      <div class="tile"><span class="label">Settings</span><b>Respected</b><p>Reduced motion becomes a crossfade. Reduced transparency and high contrast turn glass solid.</p></div>
+      <div class="tile"><b>On touch-down</b><p>Controls scale to .95 and tiles dim in 80ms, then ease back on release.</p></div>
+      <div class="tile"><b>Materialize</b><p>Blur, scale and opacity move together, growing from the tile that was pressed and returning to it.</p></div>
+      <div class="tile"><b>1:1</b><p>Swipe sideways for the next still, pull down to dismiss. A flick carries its speed. The ends stretch, then settle.</p></div>
+      <div class="tile"><b>Respected</b><p>Reduced motion becomes a crossfade. Reduced transparency and high contrast turn glass solid.</p></div>
     </div>
   </section>
 
   <section class="part wrap" aria-labelledby="rules">
     <div class="part-head">
       <h2 id="rules">Rules</h2>
-      <p class="lede">Lead with footage. Keep copy to labels and a short paragraph. Use + for "and" and · as a separator.</p>
+      <p class="lede">Lead with footage. Let the heading carry the section, and keep copy to a short paragraph.</p>
     </div>
     <div class="rules">
       <div>
-        <span class="label">Do</span>
+        <h3>Do</h3>
         <ul>
           <li>Ink background, Bone type, everywhere.</li>
-          <li>Run work edge to edge with a <code>clamp(16px, 3vw, 40px)</code> gutter and 2px gaps.</li>
+          <li>Run photos and clips edge to edge across the screen, with no gaps between them.</li>
           <li>Write case studies in first person, plain and factual.</li>
           <li>Lead the pitch with more content from the same shoot, without bothering motion or stills.</li>
           <li>Give every photo descriptive alt text.</li>
@@ -356,9 +341,10 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
         </ul>
       </div>
       <div>
-        <span class="label">Don't</span>
+        <h3>Don't</h3>
         <ul>
           <li>Add colors, accent tints or a light theme.</li>
+          <li>Put small labels above headings, or set anything in a typewriter font.</li>
           <li>Round, shadow or box the footage. Only floating controls are pills.</li>
           <li>Stack glass on glass, or put it anywhere but over footage and scrolling content.</li>
           <li>Publish placeholders. If work isn't ready, leave it out.</li>
@@ -372,7 +358,6 @@ section.part { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw
 </main>
 
 <footer class="wrap">
-  <p class="label">Booking + inquiries</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>

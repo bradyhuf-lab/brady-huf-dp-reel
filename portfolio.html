@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brady Huf · Portfolio</title>
-<meta name="description" content="Brady Huf, photo + video. Content expansion shooter. Mitsubishi video spots, a content expansion reel, and Chevy Fleet photo + video in one portfolio.">
+<meta name="description" content="Brady Huf, photo + video. Content expansion shooter. Mitsubishi video spots, a content expansion reel, and GM Fleet photo + video in one portfolio.">
 <link rel="canonical" href="https://huf.media/portfolio.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brady Huf">
@@ -15,12 +15,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta property="og:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Brady Huf — Content Expansion Shooter">
 <meta name="twitter:description" content="Content Expansion Shooter capturing photo + video alongside motion and stills crews, for up to 3× the finished assets.">
 <meta name="twitter:image" content="https://huf.media/og-reel.jpg">
-<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Content Expansion Shooter">
+<meta name="twitter:image:alt" content="Five vertical frames from Brady Huf's video work under the title Brady Huf, Content Expansion Shooter">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500&display=swap">
 <style>
 :root {
   --ink: #0a0a0a;
@@ -45,7 +45,6 @@
   --glass-blur: blur(20px) saturate(170%);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(16px, 3vw, 40px);
   --band: clamp(56px, 6.5vw, 92px);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -71,10 +70,7 @@ a, button { touch-action: manipulation; }
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
-.label {
-  font-family: var(--mono); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase;
-  font-variant-numeric: tabular-nums; color: var(--muted); margin: 0;
-}
+.label { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
 
 /* Header: the only gradient at the top of the page, same as the homepage. It starts as solid page ink, so it meets the overscroll
    area without an edge, and eases out over the work. No backdrop-filter or mask: that layer can slip during the overscroll bounce. */
@@ -96,13 +92,16 @@ a, button { touch-action: manipulation; }
 .top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
-.top nav a { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.04em; }
+.top nav a { font-weight: 500; font-size: 0.9375rem; }
 
 /* Press feedback: lands on pointer-down in 80ms, eases back on release. */
 .press { transition: transform .4s var(--ease), opacity .25s, background-color .2s, color .2s, border-color .2s; }
 .press:active { transform: scale(.95); opacity: .72; transition-duration: .08s; }
-.tile-press { transition: transform .5s var(--ease), filter .3s; }
-.tile-press:active { transform: scale(.975); filter: brightness(.86); transition-duration: .08s; }
+/* Tiles sit edge to edge, so a press dims them in place: shrinking would open a gap. The focus ring is drawn inside, above the image, for the same reason. */
+.tile-press { transition: filter .3s; } /* media runs 1px wide, clipped by its tile, so fractional widths never show a seam */
+.tile-press:active { filter: brightness(.8); transition-duration: .08s; }
+.tile-press:focus-visible { outline: none; }
+.tile-press:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 2; outline: 3px solid var(--fg); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--ink); pointer-events: none; }
 @media (hover: hover) {
   .top nav a:hover, .link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 }
@@ -122,7 +121,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 3vw, 3.75rem); line-height: .84; letter-spacing: -0.015em; }
 @media (min-width: 701px) {
   footer { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; }
-  .me-row { grid-area: 1 / 2 / 3 / 3; align-self: end; margin-bottom: clamp(40px, 6vw, 80px); text-align: right; text-wrap: balance; } /* same bottom margin as .big-mail */
+  .me-row { grid-area: 1 / 2; align-self: end; margin-bottom: clamp(40px, 6vw, 80px); text-align: right; text-wrap: balance; } /* same bottom margin as .big-mail */
   .foot { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
@@ -180,7 +179,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 }
 .surface-paper :focus-visible { outline-color: var(--ink); }
 
-/* Intro: consistent eyebrow above heading, then stepped surface into the work */
+/* Intro: the heading, then straight into the work */
 .intro {
   display: grid; gap: clamp(10px, 1.1vw, 16px);
   padding-top: calc(env(safe-area-inset-top, 0px) + clamp(96px, 7.5vw, 120px)); padding-bottom: clamp(32px, 4vw, 56px);
@@ -189,17 +188,16 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   margin: 0 0 0 -0.02em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(4.2rem, 9vw, 11rem); line-height: .82; letter-spacing: -0.015em; font-optical-sizing: auto;
 }
-.intro .label { color: var(--muted); font-weight: 500; }
 
-/* The wall: photos and clips in justified rows. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
-.work { --gap: clamp(8px, 1.4vw, 20px); display: grid; gap: var(--gap); padding-block: clamp(36px, 4.5vw, 64px) clamp(48px, 6vw, 88px); }
+/* The wall: photos and clips in justified rows, edge to edge with no gaps. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
+.work { display: grid; }
 .work:empty { min-height: 200vh; } /* holds the footer down until the rows are in */
-.work-row { display: flex; gap: var(--gap); }
+.work-row { display: flex; }
 .tile {
   position: relative; flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0;
   background: var(--ink-3); color: var(--fg); text-align: left; cursor: pointer; overflow: hidden;
 }
-.tile img, .tile video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .9s var(--ease); }
+.tile img, .tile video { position: absolute; inset: 0; display: block; width: calc(100% + 1px); height: 100%; object-fit: cover; transition: opacity .5s ease, transform .9s var(--ease); }
 .tile img { opacity: 0; }
 .tile img.ready { opacity: 1; }
 .tile video { opacity: 0; transition-duration: .25s, .9s; pointer-events: none; } /* presses belong to the card */
@@ -210,7 +208,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   position: absolute; left: clamp(8px, .8vw, 12px); bottom: clamp(8px, .8vw, 12px); z-index: 1; display: inline-flex; align-items: center; gap: 7px;
   height: 26px; padding: 0 10px 0 9px; border-radius: 13px; background: var(--glass); border: 1px solid var(--glass-edge);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  font-family: var(--mono); font-weight: 500; font-size: 0.7rem; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+  font-weight: 500; font-size: 0.8125rem; line-height: 1;
 }
 .mark svg { width: 8px; height: 9px; fill: currentColor; }
 .name {
@@ -228,18 +226,21 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 /* After the wall: the rest of the stills and the case study on bone, separating the gallery from the ink footer */
 .more-band { padding-block: clamp(20px, 2vw, 32px); }
 .more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px; }
-.more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font-size: 0.8125rem; letter-spacing: 0.08em; font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
+.more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 500; text-decoration: none; text-align: left; cursor: pointer; }
 
 @media (max-width: 700px) {
   .intro { gap: 4px; padding-top: calc(env(safe-area-inset-top, 0px) + 68px); padding-bottom: 14px; }
   .intro h1 { font-size: clamp(2.75rem, 13vw, 3.5rem); line-height: .88; letter-spacing: -0.02em; }
-  .work { --gap: 5px; padding-block: 12px 18px; }
-  .mark { left: 6px; bottom: 6px; height: 22px; padding: 0 7px 0 6px; gap: 5px; border-radius: 11px; font-size: 0.65rem; letter-spacing: 0.02em; }
+  .mark { left: 6px; bottom: 6px; height: 22px; padding: 0 7px 0 6px; gap: 5px; border-radius: 11px; font-size: 0.75rem; }
   .mark svg { width: 7px; height: 8px; }
   .more-band { padding-block: 10px; }
   .more { flex-direction: column; align-items: stretch; gap: 0; }
   .more a, .more button { width: 100%; min-height: 48px; }
   .more > * + * { border-top: 1px solid var(--line); }
+}
+
+@media (min-width: 701px) and (min-height: 500px) { /* the links and footer share the centered column used on the other pages */
+  .more.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
 }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -266,7 +267,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   position: absolute; display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; margin: 0;
   background: var(--glass); border: 1px solid var(--glass-edge); color: var(--fg);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+  font-weight: 500; font-size: 0.875rem;
 }
 .vw-btn { pointer-events: auto; cursor: pointer; padding: 0; min-width: 44px; }
 .vw-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -291,7 +292,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 /* Preferences. Motion, transparency and contrast are separate settings, so each is handled on its own. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .press:active, .tile-press:active, .big-mail:active { transform: none; }
+  .press:active, .big-mail:active { transform: none; }
   .tile img, .tile video { transition: opacity .2s; }
   .tile:hover :is(img, video) { transform: none; }
 }
@@ -329,14 +330,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
 <main>
   <section class="intro wrap surface-ink">
-    <p class="label">Photo + Video · <span style="white-space:nowrap">Content Expansion Shooter</span></p>
     <h1>Portfolio</h1>
   </section>
-  <section class="work wrap surface-ink-2" id="work" aria-label="Photo + video"></section>
-  <section class="more-band surface-paper" aria-label="Chevy Fleet archive">
+  <section class="work surface-ink" id="work" aria-label="Photo + video"></section>
+  <section class="more-band surface-paper" aria-label="GM Fleet archive">
     <div class="more wrap">
       <button type="button" class="label link press" id="all-stills">All stills →</button>
-      <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
+      <a class="label link press" href="chevy-fleet.html">GM Fleet case study →</a>
     </div>
   </section>
 </main>
@@ -346,10 +346,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     <div class="me-frame"><img class="me" src="media/brady-portrait-v2-bust-320.webp" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="320" height="372"></div>
     <div>
       <p class="me-name">Brady Huf</p>
-      <p class="label">Photo + Video · Content Expansion Shooter</p>
+      <p class="label">Content Expansion Shooter</p>
     </div>
   </div>
-  <p class="label">Bookings</p>
   <a class="big-mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
@@ -376,7 +375,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 <script>
   // Each clip has a poster, a short muted loop for the page and the full export for playback with sound.
   const clip = (title, client, length, name) => ({ title, client, length, poster: `media/${name}.jpg`, loop: `media/loop-${name}.mp4`, full: `media/${name}.mp4` });
-  // Chevy Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
+  // GM Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
   const still = (name, alt, size) => ({ file: `fleet-${name}.jpg`, alt, size });
 
   // THE WALL, in order. Reorder, add or remove lines here and the rows re-balance on their own.
@@ -388,14 +387,14 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
 
     still("05", "White Silverado parked below quarry walls"),
-    clip("Chevy Silverado + Express · Framing Site", "Chevy Fleet", "0:29", "fleet-08"),
+    clip("Chevy Silverado + Express · Framing Site", "GM Fleet", "0:29", "fleet-08"),
     still("welder", "Welder at night surrounded by sparks and smoke"),
     still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"),
 
     clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"),
     still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
     still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
-    clip("Chevy Express · Office Canopy", "Chevy Fleet", "0:15", "fleet-01"),
+    clip("Chevy Express · Office Canopy", "GM Fleet", "0:15", "fleet-01"),
     still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
 
     still("07", "Man stepping out of a white pickup on a gravel job site"),
@@ -403,25 +402,25 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     clip("Fishing", "Mitsubishi", "0:15", "fishing"),
     still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
 
-    clip("Chevy + GMC Fleet · Quarry", "Chevy Fleet", "0:29", "fleet-10"),
+    clip("Chevy + GMC Fleet · Quarry", "GM Fleet", "0:29", "fleet-10"),
     still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
     still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
-    clip("Chevy Silverado + Silverado HD · Framing Site", "Chevy Fleet", "0:15", "fleet-09"),
+    clip("Chevy Silverado + Silverado HD · Framing Site", "GM Fleet", "0:15", "fleet-09"),
 
     still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
     clip("Prom", "Mitsubishi", "0:17", "prom"),
     still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
     still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
 
-    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:27", "fleet-05"),
+    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:27", "fleet-05"),
     still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
     still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
     still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"),
-    clip("Chevy Silverado HD · Quarry", "Chevy Fleet", "0:21", "fleet-07"),
+    clip("Chevy Silverado HD · Quarry", "GM Fleet", "0:21", "fleet-07"),
 
     still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
     still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"),
-    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:23", "fleet-03"),
+    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:23", "fleet-03"),
 
     still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"),
     still("03", "White Silverado with headlights on at dusk on a cleared lot"),
@@ -490,7 +489,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   PHOTOS.sort((a, b) => stillRank.get(a.file) - stillRank.get(b.file));
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const pad = (n) => String(n).padStart(2, "0");
   const photoSet = (file, widths) => widths.map((w) => `media/photos/${w}/${file} ${w}w`).join(", ");
   const ratio = (m) => (m.full ? 9 / 16 : m.size ? m.size[0] / m.size[1] : 2 / 3);
   // Loads an image, retrying twice (0.8s, then 2.4s) past any cached failure. While it has nothing to show the
@@ -803,7 +801,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     }
     function setIndex(i) {
       index = page.to = i;
-      count.textContent = `${pad(i + 1)} / ${pad(photos.length)}`;
+      count.textContent = `${i + 1} of ${photos.length}`;
       describe(photos[i].alt);
       prevBtn.setAttribute("aria-disabled", String(i === 0));
       nextBtn.setAttribute("aria-disabled", String(i === last));
