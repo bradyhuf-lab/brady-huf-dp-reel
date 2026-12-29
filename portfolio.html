@@ -519,31 +519,82 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     pump();
   }, { rootMargin: "500px 0px" });
 
-  // Clips rest on their poster. The one under the mouse or keyboard focus plays its silent loop, and only ever one at a time.
-  // Touch screens keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
-  let preview = null, viewerOpen = false, returningFocus = false;
-  function stopPreview(tile) {
-    if (!preview || (tile && preview.tile !== tile)) return;
-    const { video } = preview;
-    preview = null;
-    video.pause();
-    video.removeAttribute("src");
-    video.load(); // drops the download
-    video.remove();
+  // Clips rest on their poster until hovered/focused on desktop, or >=60% visible on touch (max 2 playing).
+  // Reduced motion keeps every poster still.
+  const loops = [];
+  let viewerOpen = false, returningFocus = false;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const syncLoop = (l) => {
+    if (l.active && !viewerOpen && !reduced.matches) {
+      if (!l.video.getAttribute("src")) {
+        l.video.src = l.src;
+        l.video.addEventListener("playing", () => l.video.classList.add("playing"), { once: true });
+      }
+      l.video.play().catch(() => {
+        l.active = false;
+        l.video.classList.remove("playing");
+        l.video.pause();
+        if (l.video.getAttribute("src")) {
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      });
+    } else {
+      l.video.pause();
+      if (!l.active) {
+        l.video.classList.remove("playing");
+        if (l.video.getAttribute("src")) { // drops the download and returns to poster
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      }
+    }
+  };
+  function stopHoverLoops(except) {
+    loops.forEach((o) => {
+      if (o !== except && o.active) {
+        o.active = false;
+        syncLoop(o);
+      }
+    });
   }
-  function startPreview(tile, m) {
-    if (reduced.matches || viewerOpen || (preview && preview.tile === tile)) return;
-    stopPreview();
-    const video = document.createElement("video");
-    video.muted = video.loop = video.playsInline = true;
-    video.setAttribute("aria-hidden", "true");
-    video.addEventListener("playing", () => video.classList.add("playing"), { once: true });
-    video.src = m.loop;
-    tile.querySelector("img").after(video);
-    preview = { tile, video };
-    video.play().catch(() => {});
+  function reconcileTouchLoops() {
+    if (fineHover.matches) return;
+    if (viewerOpen || reduced.matches) {
+      loops.forEach(syncLoop);
+      return;
+    }
+    let playing = 0;
+    loops.forEach((l) => {
+      if (l.active && !l.inView) {
+        l.active = false;
+        syncLoop(l);
+      } else if (l.active && l.inView) {
+        playing++;
+      }
+    });
+    loops.forEach((l) => {
+      if (playing < 2 && l.inView && !l.active) {
+        l.active = true;
+        playing++;
+        syncLoop(l);
+      } else if (l.active) {
+        syncLoop(l);
+      }
+    });
   }
-  reduced.addEventListener("change", () => stopPreview());
+  const touchLoops = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const l = loops.find((o) => o.el === entry.target);
+      if (l) l.inView = entry.isIntersecting;
+    });
+    reconcileTouchLoops();
+  }, { threshold: 0.6 });
+  reduced.addEventListener("change", () => (fineHover.matches ? loops.forEach(syncLoop) : reconcileTouchLoops()));
+  fineHover.addEventListener("change", () => {
+    stopHoverLoops();
+    if (!fineHover.matches) reconcileTouchLoops();
+  });
 
   function makeTile(m) {
     const tile = document.createElement("button");
@@ -559,10 +610,31 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       tile.source = { src: m.poster };
       tile.setAttribute("aria-label", `Play ${[m.title, m.client].filter(Boolean).join(", ")}, with sound`);
       tile.insertAdjacentHTML("beforeend", `<span class="name"><b>${m.title}</b>${m.client ? `<span class="label">${m.client}</span>` : ""}</span><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>${m.length}</span>`);
-      tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") startPreview(tile, m); });
-      tile.addEventListener("pointerleave", () => stopPreview(tile));
-      tile.addEventListener("focus", () => { if (!returningFocus && tile.matches(":focus-visible")) startPreview(tile, m); });
-      tile.addEventListener("blur", () => stopPreview(tile));
+      const video = document.createElement("video");
+      video.muted = video.loop = video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("aria-hidden", "true");
+      video.tabIndex = -1;
+      video.preload = "none";
+      img.after(video);
+      const l = { el: tile, video, src: m.loop, active: false, inView: false };
+      loops.push(l);
+      touchLoops.observe(tile);
+      const start = () => {
+        if (!fineHover.matches || reduced.matches || viewerOpen) return;
+        stopHoverLoops(l);
+        l.active = true;
+        syncLoop(l);
+      };
+      const stop = () => {
+        if (!fineHover.matches || !l.active) return;
+        l.active = false;
+        syncLoop(l);
+      };
+      tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") start(); });
+      tile.addEventListener("pointerleave", stop);
+      tile.addEventListener("focus", () => { if (!returningFocus && tile.matches(":focus-visible")) start(); });
+      tile.addEventListener("blur", stop);
       tile.addEventListener("click", () => viewer.clip(m, tile));
     } else {
       const i = PHOTOS.indexOf(m);
@@ -915,8 +987,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     tiles: tiles.filter((t, i) => WALL[i].file),
     onToggle(on) {
       viewerOpen = on;
-      if (on) stopPreview();
-      else { returningFocus = true; setTimeout(() => { returningFocus = false; }); } // focus coming back is not a request to play
+      if (on) loops.forEach(syncLoop);
+      else {
+        returningFocus = true;
+        setTimeout(() => { returningFocus = false; }); // focus coming back is not a request to play
+        if (!fineHover.matches) reconcileTouchLoops();
+        else stopHoverLoops();
+      }
     },
   });
   const allStills = document.getElementById("all-stills");

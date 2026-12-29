@@ -603,15 +603,22 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   }
   const ratio = (p) => (p.size ? p.size[0] / p.size[1] : 2 / 3);
 
-  // Clip cards stay on their poster. Only the one under the pointer or keyboard focus plays its silent loop.
-  // Touch devices keep the poster and open the full clip on tap. Reduced motion keeps every poster still.
+  // Clip cards stay on their poster until hovered/focused on desktop, or >=60% visible on touch (max 2 playing).
+  // Reduced motion keeps every poster still.
   const loops = [];
   let viewerOpen = false;
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
   const syncLoop = (l) => {
     if (l.active && !viewerOpen && !reduced.matches) {
       if (!l.video.getAttribute("src")) l.video.src = l.src;
-      l.video.play().catch(() => {});
+      l.video.play().catch(() => {
+        l.active = false;
+        l.video.pause();
+        if (l.video.getAttribute("src")) {
+          l.video.removeAttribute("src");
+          l.video.load();
+        }
+      });
     } else {
       l.video.pause();
       if (!l.active && l.video.getAttribute("src")) { // back to the poster frame
@@ -628,6 +635,38 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       }
     });
   }
+  function reconcileTouchLoops() {
+    if (fineHover.matches) return;
+    if (viewerOpen || reduced.matches) {
+      loops.forEach(syncLoop);
+      return;
+    }
+    let playing = 0;
+    loops.forEach((l) => {
+      if (l.active && !l.inView) {
+        l.active = false;
+        syncLoop(l);
+      } else if (l.active && l.inView) {
+        playing++;
+      }
+    });
+    loops.forEach((l) => {
+      if (playing < 2 && l.inView && !l.active) {
+        l.active = true;
+        playing++;
+        syncLoop(l);
+      } else if (l.active) {
+        syncLoop(l);
+      }
+    });
+  }
+  const touchLoops = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const l = loops.find((o) => o.el === entry.target);
+      if (l) l.inView = entry.isIntersecting;
+    });
+    reconcileTouchLoops();
+  }, { threshold: 0.6 });
   // Posters load when their card is within 200px of the screen.
   const posters = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
@@ -652,8 +691,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       el.prepend(img);
       posters.observe(img);
     }
-    const l = { video, src: clip.loop || clip.full, active: false };
+    const l = { el, video, src: clip.loop || clip.full, active: false, inView: false };
     loops.push(l);
+    touchLoops.observe(el);
     const start = () => {
       if (!fineHover.matches || reduced.matches || viewerOpen) return;
       stopHoverLoops(l);
@@ -661,7 +701,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       syncLoop(l);
     };
     const stop = () => {
-      if (!l.active) return;
+      if (!fineHover.matches || !l.active) return;
       l.active = false;
       syncLoop(l);
     };
@@ -670,7 +710,11 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     el.addEventListener("focus", () => { if (el.matches(":focus-visible")) start(); });
     el.addEventListener("blur", stop);
   }
-  reduced.addEventListener("change", () => loops.forEach(syncLoop));
+  reduced.addEventListener("change", () => (fineHover.matches ? loops.forEach(syncLoop) : reconcileTouchLoops()));
+  fineHover.addEventListener("change", () => {
+    stopHoverLoops();
+    if (!fineHover.matches) reconcileTouchLoops();
+  });
 
   // Hero background: silent loops that start on load and never stop for hover, focus or the viewer, so they stay out of `loops`.
   // Reduced motion rests them on their posters. Panels hidden at this width have no matching <source>, so they download nothing.
@@ -1018,7 +1062,11 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   }
   const viewer = createViewer({
     photos: PHOTOS, tiles,
-    onToggle(on) { viewerOpen = on; loops.forEach(syncLoop); },
+    onToggle(on) {
+      viewerOpen = on;
+      if (!on && !fineHover.matches) reconcileTouchLoops();
+      else loops.forEach(syncLoop);
+    },
   });
 
   document.querySelectorAll("[data-clip]").forEach((el) => {
