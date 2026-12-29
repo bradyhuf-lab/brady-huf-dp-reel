@@ -156,7 +156,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   }
   .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
   .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
-  .top .menu a.mail { display: inline-flex; border-bottom: 0; font-family: var(--mono); font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
+  .top .menu a.mail { display: inline-flex; }
   .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
 @media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
@@ -317,9 +317,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       <a class="press" href="chevy-fleet.html">Case Study</a>
       <a class="press" href="index.html#kit">Kit</a>
       <a class="press" href="index.html#about">About</a>
-      <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
+      <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
     </div>
-    <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
+    <a class="mail press" href="mailto:brady@huf.media" aria-label="Email Brady at brady@huf.media">Contact</a>
   </nav>
 </header>
 
