@@ -87,6 +87,8 @@ a, button { touch-action: manipulation; }
 .top::before, .top::after { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; transition: opacity .14s; }
 .top::before { background: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,.98) 14%, rgba(10,10,10,.93) 28%, rgba(10,10,10,.78) 42%, rgba(10,10,10,.54) 56%, rgba(10,10,10,.29) 70%, rgba(10,10,10,.1) 84%, rgba(10,10,10,.03) 93%, rgba(10,10,10,0) 100%); }
 .top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
+/* Phones: the intro sits right under the header, so the gradient only comes in as the page starts to scroll. */
+@media (max-width: 700px) { .top::before { opacity: var(--shade, 1); } }
 .top.on-paper { color: var(--ink); }
 .top.on-paper::before { opacity: 0; }
 .top.on-paper::after { opacity: 1; }
@@ -125,6 +127,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   -webkit-mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(to bottom, #000 58%, transparent 98%), linear-gradient(to right, transparent, #000 24%, #000 76%, transparent); mask-composite: intersect;
 }
+.me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 @media (max-width: 700px) {
   footer { padding-block: 32px max(12px, env(safe-area-inset-bottom, 0px)); }
   .big-mail { margin: 6px 0 20px; font-size: clamp(2rem, 13vw, 3.4rem); }
@@ -133,13 +136,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .me-row > :last-child { position: relative; margin-top: 0; padding-bottom: 4px; }
   .me-name { font-size: clamp(2rem, 8.8vw, 2.6rem); margin-bottom: 4px; }
 }
-.me-name { margin: 0 0 10px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6.6rem); line-height: .84; letter-spacing: -0.015em; }
 
 .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .top .menu a.mail { display: none; } /* only in the phone sheet */
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
 .menu-btn { display: none; }
+@media (min-width: 701px) { .menu a { position: relative; } .menu a::after { content: ""; position: absolute; inset: 0 -11px; } } /* short links still get a 44px target */
 @media (max-width: 700px) {
   .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
   .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
@@ -1024,6 +1027,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       return r.top <= 4 && r.bottom >= 48;
     });
     header.classList.toggle("on-paper", onPaper);
+    header.style.setProperty("--shade", Math.min(1, Math.max(0, scrollY / 24)));
   };
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);

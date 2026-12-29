@@ -92,7 +92,7 @@ a, button { touch-action: manipulation; }
 .top::after { background: linear-gradient(to bottom, rgba(236,232,223,1) 0%, rgba(236,232,223,.98) 14%, rgba(236,232,223,.93) 28%, rgba(236,232,223,.78) 42%, rgba(236,232,223,.54) 56%, rgba(236,232,223,.29) 70%, rgba(236,232,223,.1) 84%, rgba(236,232,223,.03) 93%, rgba(236,232,223,0) 100%); opacity: 0; }
 .top.on-paper { color: var(--ink); }
 .top.on-paper::before { opacity: 0; }
-.top.on-paper::after { opacity: 1; }
+.top.on-paper::after { opacity: var(--shade, 1); }
 .top.on-paper :focus-visible { outline-color: var(--ink); }
 .top a, .top .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; pointer-events: auto; }
 .brand { font-family: var(--display); font-weight: 900; font-size: 1.45rem; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1; }
@@ -214,6 +214,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
 .menu-btn { display: none; }
+@media (min-width: 701px) { .menu a { position: relative; } .menu a::after { content: ""; position: absolute; inset: 0 -11px; } } /* short links still get a 44px target */
 @media (max-width: 700px) {
   .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
   .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
@@ -236,9 +237,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .top.menu-open::after { opacity: 0; }
 .top.menu-open :focus-visible { outline-color: var(--fg); }
 
-/* Keep anchored headings and their eyebrows clear of the fixed header and its gradient tail, with the bone section filling behind the top bar. */
-#kit { scroll-margin-top: 28px; }
-#about { scroll-margin-top: 28px; }
+/* Kit and About land with the section edge at the top of the screen: this cancels the page's scroll-padding.
+   Their top padding keeps the heading below the fixed header. */
+#kit, #about { scroll-margin-top: -96px; }
 #fleet { scroll-margin-top: 16px; }
 
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: clamp(20px, 2.4vw, 32px); }
@@ -260,7 +261,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 @media (max-width: 860px) { .split-spacer { display: none; } }
 
 /* Kit: compact hairline 2×2 grid on desktop, tight stacked list on mobile. */
-.kit { padding-block: clamp(48px, 4vw, 60px) clamp(28px, 3vw, 40px); }
+.kit { padding-block: 72px clamp(28px, 3vw, 40px); }
 .kit .band-head { gap: 6px; margin-bottom: clamp(16px, 1.8vw, 24px); }
 .kit .band-head h2 { font-size: clamp(3rem, 5.4vw, 5.2rem); line-height: .86; }
 .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
@@ -366,13 +367,14 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .band { padding-block: 44px; }
   .band-head { gap: 8px; margin-bottom: 20px; }
   .band-head h2, .fleet-note .band-head h2 { font-size: clamp(3rem, 14vw, 4.4rem); line-height: .86; }
+  .kit { padding-top: 64px; }
   .words { padding-block: 28px; }
   .q-progress { margin-bottom: 16px; }
   .quote { gap: 12px; }
   .quote blockquote { font-size: 1.2rem; line-height: 1.32; }
   .quote-face { width: 40px; height: 40px; }
   .quote figcaption { font-size: .72rem; }
-  .on-set { padding-block: 48px 44px; }
+  .on-set { padding-block: 64px 44px; }
   .on-set .band-head h2 { font-size: clamp(2.15rem, 9.2vw, 3.2rem); line-height: .94; }
   .on-set-body { padding-top: 16px; }
   .on-set-body p { font-size: 1rem; line-height: 1.48; }
@@ -457,11 +459,11 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       </div>
       <div class="quotes" id="quotes">
         <figure class="quote on" aria-roledescription="slide">
-          <blockquote>Brady was fantastic to work with! Highly self-sufficient and captured far more photo and video content than we planned for.</blockquote>
+          <blockquote>Brady was fantastic to work with! Highly self-sufficient and captured far more photo and video content than we planned for…</blockquote>
           <figcaption class="with-face"><img class="quote-face" src="media/eric-zaar.jpg" width="320" height="320" alt="Eric Zaar, Digitas Agency" loading="lazy" decoding="async"><span><b>Eric Zaar</b> · Digitas Agency</span></figcaption>
         </figure>
         <figure class="quote" aria-roledescription="slide">
-          <blockquote>He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
+          <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
           <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
         </figure>
       </div>
@@ -484,10 +486,10 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     <div class="cta-row wrap"><a class="cta press" href="portfolio.html">View the full portfolio →</a></div>
   </section>
 
-  <section class="band kit surface-paper" aria-labelledby="kit">
+  <section class="band kit surface-paper" id="kit" aria-labelledby="kit-title">
     <div class="band-head wrap">
       <div class="meta"><span class="label">Camera · Lens · Audio</span></div>
-      <h2 id="kit">Kit</h2>
+      <h2 id="kit-title">Kit</h2>
     </div>
     <div class="wrap kit-grid">
       <article class="kit-item">
@@ -531,10 +533,10 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     </div>
   </section>
 
-  <section class="on-set surface-paper" aria-labelledby="about">
+  <section class="on-set surface-paper" id="about" aria-labelledby="about-title">
     <div class="band-head wrap">
       <div class="meta"><span class="label">On set</span></div>
-      <h2 id="about" class="on-set-title">What is a Content Expansion Shooter?</h2>
+      <h2 id="about-title" class="on-set-title">What is a Content Expansion Shooter?</h2>
     </div>
     <div class="wrap split on-set-body">
       <div class="split-spacer" aria-hidden="true"></div>
@@ -1112,12 +1114,16 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   // Header turns from ink to paper while a bone section is behind it.
   const header = document.querySelector(".top"), menuBtn = document.querySelector(".menu-btn");
   const paperBands = [...document.querySelectorAll(".surface-paper")];
+  const anchored = [...document.querySelectorAll("#kit, #about")];
   const paintHeader = () => {
     const onPaper = paperBands.some((el) => {
       const r = el.getBoundingClientRect();
       return r.top <= 4 && r.bottom >= 48;
     });
     header.classList.toggle("on-paper", onPaper);
+    // At the very top of Kit or About the paper is bare behind the header, so its gradient waits until content nears it.
+    const edge = anchored.map((el) => -el.getBoundingClientRect().top).find((y) => y >= -4 && y < 24);
+    header.style.setProperty("--shade", edge === undefined ? 1 : Math.max(0, edge / 24));
   };
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);

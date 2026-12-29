@@ -148,27 +148,10 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
   :root { --band: 32px; }
-  .d-only, .quote-mid, .roles { display: none; }
   .hero { height: clamp(460px, 66svh, 580px); min-height: 460px; }
   .wall { --panels: 1; } .panel:not(.center) { display: none; }
   .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .82; }
   .hero h1 span { display: block; }
-  .band-head { gap: 8px; margin-bottom: 18px; }
-  .band-head h2 { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .86; letter-spacing: -0.015em; -webkit-text-stroke-width: 1.25px; }
-  .split { gap: 12px; }
-  .row { padding-block: 30px; }
-  .overview { gap: 0.75em; font-size: 0.96875rem; }
-  .overview p { line-height: 1.48; }
-  .quote { gap: 14px; }
-  .quote blockquote { font-size: 1.15rem; line-height: 1.38; letter-spacing: -0.012em; }
-  .quote-face { width: 44px; height: 44px; }
-  .strip-band .band-head { margin-bottom: 10px; }
-  .still { height: clamp(236px, 37svh, 320px); }
-  .strip-foot { gap: 10px; margin-top: 8px; }
-  .strip-foot > div { gap: 4px 16px; }
-  .more { font-size: 0.8125rem; }
-  footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
-  .big-mail { margin: 8px 0 24px; font-size: clamp(2.2rem, 12.6vw, 4rem); }
 }
 
 /* Two-column rows: label on the left, reading text on the right */
@@ -211,18 +194,6 @@ footer :focus-visible { outline-color: var(--ink); }
 .spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 4.4vw, 72px) clamp(12px, 2vw, 32px); }
 @media (max-width: 1100px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .spots-foot { display: none; }
-@media (max-width: 700px) {
-  .spots {
-    display: flex; gap: 12px; overflow: auto hidden; overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 4px;
-    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
-  }
-  .spots::-webkit-scrollbar { display: none; }
-  .spot { flex: 0 0 54vw; max-width: 224px; gap: 10px; scroll-snap-align: start; }
-  .spot figcaption { padding-right: 0; }
-  .spot h3 { font-size: 0.98rem; line-height: 1.06; }
-  .spots-foot { display: grid; gap: 10px; margin-top: 12px; }
-}
 .spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
 .spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
@@ -295,6 +266,7 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
 .menu-btn { display: none; }
+@media (min-width: 701px) { .menu a { position: relative; } .menu a::after { content: ""; position: absolute; inset: 0 -11px; } } /* short links still get a 44px target */
 @media (max-width: 700px) {
   .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
   .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
@@ -346,12 +318,38 @@ footer :focus-visible { outline-color: var(--ink); }
 .row { padding-block: var(--band); }
 .overview { display: grid; gap: 1.1em; font-size: clamp(1.0625rem, 1.5vw, 1.4rem); }
 .overview p { margin: 0; line-height: 1.55; letter-spacing: -0.006em; max-width: 54ch; text-wrap: pretty; }
-.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 36px); margin: clamp(16px, 2vw, 28px) 0 0; }
-.roles div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
-.roles dd { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1; text-wrap: balance; }
-@media (max-width: 560px) { .roles { grid-template-columns: minmax(0, 1fr); } }
 
 .more { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; text-wrap: balance; }
+/* Phone rhythm. Keep this after the base rules above: same specificity, so the later rule wins. */
+@media (max-width: 700px) {
+  .band-head { gap: 8px; margin-bottom: 18px; }
+  .band-head h2 { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .86; letter-spacing: -0.015em; -webkit-text-stroke-width: 1.25px; }
+  .split { gap: 12px; }
+  .row { padding-block: 30px; }
+  .overview { gap: 0.75em; font-size: 0.96875rem; }
+  .overview p { line-height: 1.48; }
+  .quote { gap: 14px; }
+  .quote blockquote { font-size: 1.15rem; line-height: 1.38; letter-spacing: -0.012em; }
+  .quote-face { width: 44px; height: 44px; }
+  .strip-band .band-head { margin-bottom: 10px; }
+  .still { height: clamp(236px, 37svh, 320px); }
+  .strip-foot { gap: 10px; margin-top: 8px; }
+  .strip-foot > div { gap: 4px 16px; }
+  .more { font-size: 0.8125rem; }
+  footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
+  .big-mail { margin: 8px 0 24px; font-size: clamp(2.2rem, 12.6vw, 4rem); }
+  .spots {
+    display: flex; gap: 12px; overflow: auto hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scrollbar-width: none;
+    margin-top: -6px; padding-block: 6px; /* room for the focus outline, which the scroller would clip */
+    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+  }
+  .spots::-webkit-scrollbar { display: none; }
+  .spot { flex: 0 0 54vw; max-width: 224px; gap: 10px; scroll-snap-align: start; }
+  .spot figcaption { padding-right: 0; }
+  .spot h3 { font-size: 0.98rem; line-height: 1.06; }
+  .spots-foot { display: grid; gap: 10px; margin-top: 10px; }
+}
 [hidden] { display: none !important; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -465,14 +463,14 @@ footer :focus-visible { outline-color: var(--ink); }
   <section class="row wrap split surface-ink" aria-label="About the shoot">
     <p class="label">The shoot</p>
     <div class="overview">
-      <p>Chevy Fleet was a motion and stills shoot. I shadowed the photo and motion teams, turning each setup into more content for social and other uses without pulling them away from their work.</p>
+      <p>Chevy Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
     </div>
   </section>
 
   <section class="row words wrap split surface-paper" aria-label="Kind words">
     <p class="label">From set</p>
     <figure class="quote">
-      <blockquote>Working with Brady on set is a breeze. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
+      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule.</blockquote>
       <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
     </figure>
   </section>
@@ -486,7 +484,7 @@ footer :focus-visible { outline-color: var(--ink); }
     <div class="spots wrap" id="spots"></div>
     <div class="spots-foot wrap">
       <div class="strip-bar" aria-hidden="true"><i id="spots-bar"></i></div>
-      <p class="label">Swipe · Tap for sound</p>
+      <p class="label">Swipe for more</p>
     </div>
   </section>
 
@@ -757,7 +755,8 @@ footer :focus-visible { outline-color: var(--ink); }
       btn.innerHTML = '<span class="still-frame"><img alt="" decoding="async" draggable="false"><span class="still-cap"></span></span>';
       btn.querySelector(".still-cap").textContent = p.alt;
       const img = btn.querySelector("img");
-      img.dataset.sizes = `calc(${ratio(p).toFixed(3)} * clamp(240px, 48vh, 640px))`;
+      const r = ratio(p).toFixed(3);
+      img.dataset.sizes = `(max-width: 700px) calc(${r} * clamp(236px, 37vh, 320px)), calc(${r} * clamp(240px, 48vh, 640px))`;
       img.dataset.srcset = photoSet(p.file, [800, 1200, 1800]);
       img.dataset.src = `media/photos/800/${p.file}`;
       btn.addEventListener("click", () => onOpen(i, btn));
@@ -1239,6 +1238,12 @@ footer :focus-visible { outline-color: var(--ink); }
       fig.querySelector("h3").textContent = clip.title;
       fig.querySelector(".label").textContent = clip.length || "";
       btn.addEventListener("click", () => viewer.clip({ client: "Chevy Fleet", ...clip }, btn));
+      // Browsers leave a half-visible card where it is, so keyboard focus brings the whole card and its outline into the strip.
+      btn.addEventListener("focus", () => {
+        if (!btn.matches(":focus-visible")) return;
+        const left = fig.getBoundingClientRect().left - spotsEl.getBoundingClientRect().left - parseFloat(getComputedStyle(spotsEl).paddingLeft);
+        spotsEl.scrollBy({ left, behavior: reduced.matches ? "instant" : "smooth" });
+      });
       spotsEl.append(fig);
       addLoop(btn, clip);
     });
