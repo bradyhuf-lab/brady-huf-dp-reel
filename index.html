@@ -739,9 +739,35 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
       if (v.paused) v.play().catch(() => {});
     }
   });
+  // A loop that errors, or hangs for 8s with no data arriving, is requested again along with its poster (which usually failed
+  // with it). Without this, one bad response leaves that column empty for the whole visit.
+  function recoverHero(v) {
+    const source = v.querySelector("source"), file = source.getAttribute("src");
+    let tries = 0, timer;
+    const after = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+    const watch = () => after(8000, () => {
+      if (document.hidden) watch(); // background tabs may hold loading back
+      else if (!v.paused && v.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) retry(); // paused means autoplay was refused, not a failed load
+    });
+    const retry = () => {
+      if (!v.offsetParent || reduced.matches || tries >= 6) return;
+      tries++;
+      source.src = `${file}?retry=${tries}`;
+      v.poster = `${v.dataset.poster}?retry=${tries}`;
+      v.load();
+      v.play().catch(() => {});
+      watch();
+    };
+    // Capture, because a failed <source> fires an error that does not bubble. Hidden panels fire one too; retry() skips them.
+    v.addEventListener("error", () => after(Math.min(800 * 3 ** tries, 10000), retry), true);
+    ["loadstart", "progress", "waiting"].forEach((type) => v.addEventListener(type, watch));
+    ["playing", "timeupdate"].forEach((type) => v.addEventListener(type, () => { clearTimeout(timer); tries = 0; }));
+    watch();
+  }
   heroVideos.forEach((v) => {
     v.muted = v.defaultMuted = v.loop = v.playsInline = true; // iOS checks the properties as well as the attributes
     posters.observe(v);
+    recoverHero(v);
   });
   playHero();
   reduced.addEventListener("change", playHero);
