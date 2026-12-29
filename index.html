@@ -305,6 +305,58 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .me { width: min(68%, 270px); margin-inline: auto; }
 }
 
+/* Desktop composition. Phones keep the stacked layout above, sideways too: hence the height check. */
+.fleet-bg { display: none; }
+@media (min-width: 701px) and (min-height: 500px) {
+  /* Below the hero, text sits in one centered column on wide screens while the media keeps running edge to edge. */
+  main .wrap:not(.hero-text, .intro), main.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
+  .quote { gap: clamp(28px, 3vw, 48px); }
+  .quote blockquote { max-width: none; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.024em; }
+
+  /* Portfolio: the button shares the heading's line, so the row of work closes the section. */
+  .work-band { display: grid; align-items: end; padding-bottom: 0; }
+  .work-band .band-head { grid-area: 1 / 1; }
+  .work-band .cta-row { grid-area: 1 / 1; margin: 0 0 clamp(28px, 3.2vw, 48px); text-align: right; }
+
+  /* Case study: one frame from the shoot carries the title, the numbers and the link together. */
+  .fleet-note { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(48vw, 92svh); padding-block: 140px clamp(40px, 4vw, 72px); overflow: hidden; }
+  .fleet-bg { display: block; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
+  .fleet-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.74) 34%, rgba(10,10,10,.12) 66%, rgba(10,10,10,0) 100%); }
+  .fleet-note .band-head { margin-bottom: clamp(20px, 2.2vw, 36px); }
+  .fleet-note .band-head h2 { font-size: clamp(5rem, 11.5vw, 13rem); line-height: .8; margin-left: -0.02em; color: var(--fg); -webkit-text-stroke: 0; }
+  .fleet-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-top: clamp(20px, 2vw, 32px); }
+  .proof { display: flex; gap: clamp(24px, 3.4vw, 56px); margin: 0; padding: 0; border: 0; }
+  .proof > div + div { padding-left: clamp(24px, 3.4vw, 56px); border-color: rgba(244, 241, 234, .3); }
+  .proof .label { color: var(--fg); }
+  .case-link { flex: none; min-height: 56px; padding: 0 28px; border: 1px solid var(--fg); border-radius: 28px; background: var(--fg); color: var(--ink); }
+
+  /* About: the heading fills the text column and runs up to the portrait, so the two read as one picture. */
+  .me-row { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); }
+  .about .band-head h2 { font-size: clamp(5rem, 13vw, 14rem); line-height: .8; margin-left: -0.02em; white-space: nowrap; }
+  .about-text > p { max-width: 58ch; font-size: clamp(1rem, 1.4vw, 1.375rem); }
+  .me { width: min(100%, 33vw, 540px); }
+
+  footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; padding-bottom: clamp(48px, 5vw, 80px); }
+  .big-mail { margin: 0; }
+  .foot { flex-direction: column; align-items: flex-end; gap: 0; padding: 0; border: 0; }
+  .foot > span { order: 1; }
+  .foot > * { min-height: 32px; }
+}
+@media (min-width: 701px) and (max-width: 859px) and (min-height: 500px) { /* tablets: taller, so the title clears the trucks */
+  .fleet-note { min-height: 600px; }
+  .proof { gap: 16px; }
+  .proof > div + div { padding-left: 16px; }
+}
+@media (min-width: 1001px) and (min-height: 500px) {
+  /* Kit: four across. Names and notes line up between columns. */
+  .kit { padding-block: 88px clamp(56px, 5vw, 80px); }
+  .kit .band-head { margin-bottom: clamp(28px, 3vw, 44px); }
+  .kit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; }
+  .kit-item, .kit-item:nth-child(-n + 2) { grid-row: span 2; grid-template-rows: subgrid; row-gap: 10px; padding-block: 18px 0; border-bottom: 0; }
+  .kit-item h3 { font-size: clamp(1.6rem, 2.3vw, 2.5rem); }
+  .kit-line { font-size: 1.0625rem; }
+}
+
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
 .viewer { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; overscroll-behavior: contain; }
 .viewer.open { display: block; }
@@ -452,7 +504,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     </div>
   </section>
 
-  <section class="band surface-ink" aria-labelledby="portfolio">
+  <section class="band work-band surface-ink" aria-labelledby="portfolio">
     <div class="band-head wrap">
       <h2 id="portfolio">Portfolio</h2>
     </div>
@@ -492,12 +544,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   </section>
 
   <section class="band fleet-note surface-ink" aria-labelledby="fleet">
+    <img class="fleet-bg" src="media/fleet-lineup-wide-1600.webp" srcset="media/fleet-lineup-wide-1600.webp 1600w, media/fleet-lineup-wide-2560.webp 2560w, media/fleet-lineup-wide-3200.webp 3200w" sizes="100vw" width="3200" height="2144" alt="" loading="lazy" decoding="async">
     <div class="band-head wrap">
       <a class="fleet-title-link" href="chevy-fleet.html" aria-label="GM / Chevy Fleet case study">
         <h2 id="fleet">Chevy Fleet</h2>
       </a>
     </div>
-    <div class="wrap">
+    <div class="wrap fleet-row">
       <dl class="proof">
         <div><dt class="label">Content pieces delivered</dt><dd>62</dd></div>
         <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
@@ -509,7 +562,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   <section class="about wrap surface-paper" id="about" aria-labelledby="about-title">
     <div class="me-row">
-      <div class="me-frame"><img class="me" src="media/brady-portrait-v2-600.webp" srcset="media/brady-portrait-v2-600.webp 600w, media/brady-portrait-v2-1000.webp 1000w, media/brady-portrait-v2-1600.webp 1600w" sizes="(max-width: 700px) min(62vw, 270px), clamp(270px, 29vw, 420px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1600" height="3048"></div>
+      <div class="me-frame"><img class="me" src="media/brady-portrait-v2-600.webp" srcset="media/brady-portrait-v2-600.webp 600w, media/brady-portrait-v2-1000.webp 1000w, media/brady-portrait-v2-1600.webp 1600w" sizes="(max-width: 700px) min(62vw, 270px), min(33vw, 540px)" alt="Portrait of Brady Huf" loading="lazy" decoding="async" width="1600" height="3048"></div>
       <div class="about-text">
         <div class="band-head">
           <h2 id="about-title">About Brady</h2>

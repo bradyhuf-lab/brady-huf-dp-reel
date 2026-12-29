@@ -320,6 +320,32 @@ footer :focus-visible { outline-color: var(--ink); }
   .big-mail { margin: 8px 0 24px; font-size: clamp(2rem, 13vw, 3.4rem); }
   .spot figcaption { margin-top: 10px; }
 }
+/* Desktop composition. Phones keep the stacked layout above, sideways too: hence the height check. */
+.shoot-photo { display: none; }
+@media (min-width: 701px) and (min-height: 500px) {
+  /* Below the hero, text sits in one centered column on wide screens while the media keeps running edge to edge. */
+  main .wrap:not(.hero-text, .intro), main.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
+  .quote { gap: clamp(28px, 3vw, 48px); }
+  .quote blockquote { max-width: none; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.024em; }
+
+  .stats-band { padding-block: clamp(48px, 5.5vw, 88px); }
+  .stats { grid-template-columns: 2.35fr 1.15fr 1.15fr .8fr; }
+  .stat-content { display: flex; }
+  #piece-count { display: none; } /* it is one of the big numbers here */
+  .stat dd { font-size: clamp(5rem, 14.6vw, 15rem); }
+
+  /* The shoot: words on one half, a frame from it on the other. */
+  .shoot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: 0; padding-right: 0 !important; }
+  .overview { font-size: clamp(1.125rem, 1.9vw, 2.125rem); padding: 48px clamp(32px, 5vw, 96px) 48px 0; }
+  .overview p { max-width: 34em; line-height: 1.42; }
+  .shoot-photo { display: block; width: 100%; height: 100%; min-height: clamp(320px, 33vw, 820px); object-fit: cover; }
+
+  footer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; padding-bottom: clamp(48px, 5vw, 80px); }
+  .big-mail { margin: 0; }
+  .foot { flex-direction: column; align-items: flex-end; gap: 0; padding: 0; border: 0; }
+  .foot > span { order: 1; }
+  .foot > * { min-height: 32px; }
+}
 [hidden] { display: none !important; }
 
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
@@ -431,10 +457,11 @@ footer :focus-visible { outline-color: var(--ink); }
     <p class="label wrap" id="piece-count">62 content pieces delivered</p>
   </section>
 
-  <section class="row wrap surface-ink" aria-label="About the shoot">
+  <section class="row wrap shoot surface-ink" aria-label="About the shoot">
     <div class="overview">
       <p>Chevy Fleet was a motion and stills shoot. I worked as the content expansion shooter, shadowing the photo and motion teams and turning each setup into more content for social and other uses without pulling them away from their work.</p>
     </div>
+    <img class="shoot-photo" src="media/fleet-worker-wide-960.webp" srcset="media/fleet-worker-wide-960.webp 960w, media/fleet-worker-wide-1600.webp 1600w" sizes="50vw" width="1600" height="1120" alt="White Silverado parked in a quarry, worker standing beside it" loading="lazy" decoding="async">
   </section>
 
   <section class="row words wrap surface-paper" aria-label="Kind words">

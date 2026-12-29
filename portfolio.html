@@ -239,6 +239,10 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .more > * + * { border-top: 1px solid var(--line); }
 }
 
+@media (min-width: 701px) and (min-height: 500px) { /* the links and footer share the centered column used on the other pages */
+  .more.wrap, footer.wrap { padding-inline: max(var(--gutter), (100% - 1520px) / 2); }
+}
+
 /* Viewer. Position, scale, blur and opacity are driven by the springs in createViewer(). */
 .viewer { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; overscroll-behavior: contain; }
 .viewer.open { display: block; }
