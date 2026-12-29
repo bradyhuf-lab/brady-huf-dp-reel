@@ -191,11 +191,8 @@ footer :focus-visible { outline-color: var(--ink); }
 .band-head .meta { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; min-height: 28px; }
 
 /* Vertical video cards */
-.spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 4.4vw, 72px) clamp(12px, 2vw, 32px); }
-@media (max-width: 1100px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.spots-foot { display: none; }
-.spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
-.spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
+.spot { flex: none; margin: 0; }
+.spot button { position: relative; display: block; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
 .spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .spot .play {
   position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -207,10 +204,10 @@ footer :focus-visible { outline-color: var(--ink); }
   .spot button:hover :is(img, video) { transform: scale(1.03); }
   .spot button:hover .play { background: var(--fg); color: var(--ink); }
 }
-.spot figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-right: 4px; }
+.spot figcaption { width: 0; min-width: 100%; margin-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .spot h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.28rem); letter-spacing: -0.004em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
 
-/* Stills strip: one row of equal-height, uncropped frames that runs off both edges.
+/* Strip, shared by the videos and the stills: one row of equal-height, uncropped frames that runs off both edges.
    It is a native sideways scroller, so touch, trackpad and vertical page scroll behave normally. */
 .strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .strip-nav { display: flex; align-items: center; gap: 4px; margin: 0 -14px -14px 0; }
@@ -225,8 +222,9 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 .strip::-webkit-scrollbar, .strip-chapters::-webkit-scrollbar { display: none; }
 .strip-chapter { display: flex; gap: 2px; flex: none; }
+.still, .spot button { height: clamp(240px, 48vh, 640px); height: clamp(240px, 48svh, 640px); }
 .still {
-  position: relative; flex: none; height: clamp(240px, 48vh, 640px); height: clamp(240px, 48svh, 640px); aspect-ratio: var(--r);
+  position: relative; flex: none; aspect-ratio: var(--r);
   display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
 }
 .still:focus-visible { z-index: 1; }
@@ -237,8 +235,8 @@ footer :focus-visible { outline-color: var(--ink); }
   background: linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,.56) 55%, rgba(10,10,10,0)); opacity: 0; transition: opacity .3s;
 }
 .still:focus-visible .still-cap { opacity: 1; }
-.strip.dragging, .strip.dragging .still { cursor: grabbing; }
-.strip.dragging .still { transform: none; filter: none; }
+.strip.dragging, .strip.dragging button { cursor: grabbing; }
+.strip.dragging button { transform: none; filter: none; }
 @media (hover: hover) {
   .strip { --lift: 16px; }
   .still:hover .still-frame { transform: translateY(calc(var(--lift) * -1)); }
@@ -333,23 +331,13 @@ footer :focus-visible { outline-color: var(--ink); }
   .quote blockquote { font-size: 1.15rem; line-height: 1.38; letter-spacing: -0.012em; }
   .quote-face { width: 44px; height: 44px; }
   .strip-band .band-head { margin-bottom: 10px; }
-  .still { height: clamp(236px, 37svh, 320px); }
+  .still, .spot button { height: clamp(236px, 37svh, 320px); }
   .strip-foot { gap: 10px; margin-top: 8px; }
   .strip-foot > div { gap: 4px 16px; }
   .more { font-size: 0.8125rem; }
   footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
   .big-mail { margin: 8px 0 24px; font-size: clamp(2.2rem, 12.6vw, 4rem); }
-  .spots {
-    display: flex; gap: 12px; overflow: auto hidden; overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity; scrollbar-width: none;
-    margin-top: -6px; padding-block: 6px; /* room for the focus outline, which the scroller would clip */
-    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
-  }
-  .spots::-webkit-scrollbar { display: none; }
-  .spot { flex: 0 0 54vw; max-width: 224px; gap: 10px; scroll-snap-align: start; }
-  .spot figcaption { padding-right: 0; }
-  .spot h3 { font-size: 0.98rem; line-height: 1.06; }
-  .spots-foot { display: grid; gap: 10px; margin-top: 10px; }
+  .spot figcaption { margin-top: 10px; }
 }
 [hidden] { display: none !important; }
 
@@ -478,15 +466,21 @@ footer :focus-visible { outline-color: var(--ink); }
   </section>
 
   <!-- Appears on its own once VIDEOS (in the script below) has a clip in it. -->
-  <section class="band surface-ink" id="video-band" aria-labelledby="video" hidden>
+  <section class="band strip-band surface-ink" id="video-band" aria-labelledby="video" hidden>
     <div class="band-head wrap">
-      <div class="meta"><span class="label" id="video-count"></span><span class="label">9:16 · Plays with sound</span></div>
-      <h2 id="video">Video</h2>
+      <div class="strip-head">
+        <h2 id="video">Video</h2>
+        <div class="strip-nav">
+          <span class="label" id="spots-range"></span>
+          <button type="button" class="press" id="spots-prev" aria-label="Previous videos" aria-controls="spots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button>
+          <button type="button" class="press" id="spots-next" aria-label="More videos" aria-controls="spots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="spots wrap" id="spots"></div>
-    <div class="spots-foot wrap">
+    <div class="strip wrap" id="spots" role="group" aria-label="Chevy Fleet videos. Arrow keys browse, Enter plays with sound."></div>
+    <div class="strip-foot wrap">
       <div class="strip-bar" aria-hidden="true"><i id="spots-bar"></i></div>
-      <p class="label">Swipe for more</p>
+      <p class="label">Drag or swipe · Select to play with sound</p>
     </div>
   </section>
 
@@ -692,10 +686,15 @@ footer :focus-visible { outline-color: var(--ink); }
   const touchLoops = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const l = loops.find((o) => o.el === entry.target);
-      if (l) l.inView = entry.isIntersecting;
+      if (!l) return;
+      l.inView = entry.intersectionRatio >= 0.6;
+      if (!entry.isIntersecting && l.active) { // gone, sideways or up the page: a hovered or focused card stops too
+        l.active = false;
+        syncLoop(l);
+      }
     });
     reconcileTouchLoops();
-  }, { threshold: 0.6 });
+  }, { threshold: [0, 0.6] });
   function addLoop(el, clip) {
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
@@ -739,32 +738,13 @@ footer :focus-visible { outline-color: var(--ink); }
   });
 
   // ---------------------------------------------------------------------------
-  // Stills strip: drag, swipe, arrow keys or the prev/next buttons.
-  // Photos render as one flat strip in their fixed display order.
+  // Strip: drag, swipe, arrow keys or the prev/next buttons. The videos and the stills each get one.
+  // tiles: its buttons, in order. lazy: load each tile's image only as it comes near.
+  // Controls are found by name: `${name}-prev`, -next, -range and -bar.
   // ---------------------------------------------------------------------------
-  function createStrip({ photos, onOpen }) {
-    const strip = document.getElementById("stills");
-    const prev = document.getElementById("strip-prev"), next = document.getElementById("strip-next");
-    const range = document.getElementById("strip-range"), bar = document.getElementById("strip-bar");
-    const tiles = photos.map((p, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "still tile-press";
-      btn.tabIndex = i ? -1 : 0; // one tab stop; arrow keys move along the strip
-      btn.style.setProperty("--r", ratio(p));
-      btn.setAttribute("aria-label", `View photo ${i + 1} of ${photos.length}: ${p.alt}`);
-      btn.innerHTML = '<span class="still-frame"><img alt="" decoding="async" draggable="false"><span class="still-cap"></span></span>';
-      btn.querySelector(".still-cap").textContent = p.alt;
-      const img = btn.querySelector("img");
-      const r = ratio(p).toFixed(3);
-      img.dataset.sizes = `(max-width: 700px) calc(${r} * clamp(236px, 37vh, 320px)), calc(${r} * clamp(240px, 48vh, 640px))`;
-      img.dataset.srcset = photoSet(p.file, [800, 1200, 1800]);
-      img.dataset.src = `media/photos/800/${p.file}`;
-      btn.addEventListener("click", () => onOpen(i, btn));
-
-      strip.append(btn);
-      return btn;
-    });
+  function createStrip({ strip, name, tiles, lazy = false }) {
+    const [prev, next, range, bar] = ["prev", "next", "range", "bar"].map((part) => document.getElementById(`${name}-${part}`));
+    tiles.forEach((t, i) => { t.tabIndex = i ? -1 : 0; }); // one tab stop; arrow keys move along the strip
 
     // goal: where a button or key press is taking the strip, so quick presses add up.
     let goal = null, settle = 0, frame = 0, glide = 0, drag = null, swallow = false, active = null;
@@ -802,14 +782,13 @@ footer :focus-visible { outline-color: var(--ink); }
     }
     function paint() {
       frame = 0;
-      const x = at(), g = gutter(), w = strip.clientWidth, middle = (t) => t.offsetLeft + t.offsetWidth / 2;
+      const x = at(), w = strip.clientWidth, middle = (t) => t.offsetLeft + t.offsetWidth / 2;
       const seen = tiles.filter((t) => middle(t) > x && middle(t) < x + w);
       const a = tiles.indexOf(seen[0]) + 1, b = a + seen.length - 1;
-      range.textContent = `${a === b ? pad(a) : `${pad(a)}–${pad(b)}`} / ${photos.length}`;
+      range.textContent = `${a === b ? pad(a) : `${pad(a)}–${pad(b)}`} / ${pad(tiles.length)}`;
       prev.setAttribute("aria-disabled", String(x < 2));
       next.setAttribute("aria-disabled", String(x > end() - 2));
       bar.style.transform = `translateX(${(strip.scrollLeft / strip.scrollWidth) * 100}%) scaleX(${Math.min(1, w / strip.scrollWidth)})`;
-      const lead = tiles.find((t) => middle(t) > x + g);
     }
     const queue = () => { frame = frame || requestAnimationFrame(paint); };
 
@@ -824,8 +803,8 @@ footer :focus-visible { outline-color: var(--ink); }
     addEventListener("resize", queue);
 
     strip.addEventListener("focusin", (e) => {
-      const t = e.target.closest(".still");
-      if (t) tiles.forEach((o) => { o.tabIndex = o === t ? 0 : -1; });
+      const t = e.target;
+      if (tiles.includes(t)) tiles.forEach((o) => { o.tabIndex = o === t ? 0 : -1; });
     });
     strip.addEventListener("keydown", (e) => {
       const i = tiles.indexOf(e.target), last = tiles.length - 1;
@@ -866,7 +845,7 @@ footer :focus-visible { outline-color: var(--ink); }
       const d = drag, a = d.track[0], b = d.track[d.track.length - 1];
       drag = null;
       strip.classList.remove("dragging");
-      if (d.on || d.caught) { swallow = true; setTimeout(() => { swallow = false; }, 40); } // a drag never opens a photo
+      if (d.on || d.caught) { swallow = true; setTimeout(() => { swallow = false; }, 40); } // a drag never opens a tile
       if (!d.on || reduced.matches || e.type === "pointercancel" || e.timeStamp - b.t > 90 || b.t === a.t) return;
       let v = -(b.x - a.x) / (b.t - a.t), x = strip.scrollLeft, then = performance.now();
       const coast = (now) => {
@@ -887,8 +866,9 @@ footer :focus-visible { outline-color: var(--ink); }
     // On a jump only the destination loads, not every photo it glides past.
     // Tiles stay observed for good, so moving them or their chapters is safe.
     const beside = 160, inView = new Set();
-    const loaders = new Map(tiles.map((t) => [t, createLoader(t.querySelector("img"), () => inView.delete(t))]));
+    const loaders = new Map((lazy ? tiles : []).map((t) => [t, createLoader(t.querySelector("img"), () => inView.delete(t))]));
     function fill() {
+      if (!lazy) return;
       const there = (t) => t.offsetLeft + t.offsetWidth > goal - beside && t.offsetLeft < goal + strip.clientWidth + beside;
       (goal === null ? [...inView] : tiles.filter(there)).forEach((t) => loaders.get(t).start());
     }
@@ -901,11 +881,29 @@ footer :focus-visible { outline-color: var(--ink); }
       inView.clear();
       if (seen[seen.length - 1].isIntersecting) tiles.forEach((t) => across.observe(t));
     }, { rootMargin: "200px 0px" });
-    near.observe(strip);
+    if (lazy) near.observe(strip);
     paint();
-    return tiles;
   }
-  const tiles = createStrip({ photos: PHOTOS, onOpen: (i, el) => viewer.photo(i, el) });
+
+  const stills = document.getElementById("stills");
+  const tiles = PHOTOS.map((p, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "still tile-press";
+    btn.style.setProperty("--r", ratio(p));
+    btn.setAttribute("aria-label", `View photo ${i + 1} of ${PHOTOS.length}: ${p.alt}`);
+    btn.innerHTML = '<span class="still-frame"><img alt="" decoding="async" draggable="false"><span class="still-cap"></span></span>';
+    btn.querySelector(".still-cap").textContent = p.alt;
+    const img = btn.querySelector("img");
+    const r = ratio(p).toFixed(3);
+    img.dataset.sizes = `(max-width: 700px) calc(${r} * clamp(236px, 37vh, 320px)), calc(${r} * clamp(240px, 48vh, 640px))`;
+    img.dataset.srcset = photoSet(p.file, [800, 1200, 1800]);
+    img.dataset.src = `media/photos/800/${p.file}`;
+    btn.addEventListener("click", () => viewer.photo(i, btn));
+    stills.append(btn);
+    return btn;
+  });
+  createStrip({ strip: stills, name: "strip", tiles, lazy: true });
 
   // ---------------------------------------------------------------------------
   // Viewer: stills you can swipe, throw and dismiss, or one video with sound.
@@ -1223,14 +1221,8 @@ footer :focus-visible { outline-color: var(--ink); }
 
   if (VIDEOS.length) {
     document.getElementById("video-band").hidden = false;
-    document.getElementById("video-count").textContent = `${VIDEOS.length} ${VIDEOS.length === 1 ? "cut" : "cuts"}`;
-    const spotsEl = document.getElementById("spots");
-    const spotsBar = document.getElementById("spots-bar");
-    const paintSpots = () => {
-      if (!spotsEl || !spotsBar || !spotsEl.scrollWidth) return;
-      spotsBar.style.transform = `translateX(${(spotsEl.scrollLeft / spotsEl.scrollWidth) * 100}%) scaleX(${Math.min(1, spotsEl.clientWidth / spotsEl.scrollWidth)})`;
-    };
-    VIDEOS.forEach((clip) => {
+    const spots = document.getElementById("spots");
+    const cards = VIDEOS.map((clip) => {
       const fig = document.createElement("figure");
       fig.className = "spot";
       fig.innerHTML = `<button type="button" class="tile-press"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg></span></button><figcaption><h3></h3><span class="label"></span></figcaption>`;
@@ -1239,20 +1231,11 @@ footer :focus-visible { outline-color: var(--ink); }
       fig.querySelector("h3").textContent = clip.title;
       fig.querySelector(".label").textContent = clip.length || "";
       btn.addEventListener("click", () => viewer.clip({ client: "Chevy Fleet", ...clip }, btn));
-      // Browsers leave a half-visible card where it is, so keyboard focus brings the whole card and its outline into the strip.
-      btn.addEventListener("focus", () => {
-        if (!btn.matches(":focus-visible")) return;
-        const left = fig.getBoundingClientRect().left - spotsEl.getBoundingClientRect().left - parseFloat(getComputedStyle(spotsEl).paddingLeft);
-        spotsEl.scrollBy({ left, behavior: reduced.matches ? "instant" : "smooth" });
-      });
-      spotsEl.append(fig);
+      spots.append(fig);
       addLoop(btn, clip);
+      return btn;
     });
-    if (spotsBar) {
-      spotsEl.addEventListener("scroll", () => requestAnimationFrame(paintSpots), { passive: true });
-      addEventListener("resize", paintSpots);
-      paintSpots();
-    }
+    createStrip({ strip: spots, name: "spots", tiles: cards });
   }
 
   // Header turns from ink to paper while a bone section is behind it.
