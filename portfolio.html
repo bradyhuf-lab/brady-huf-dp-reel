@@ -423,6 +423,51 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     still("1613", "Worker seated between the open rear doors of a white cargo van, looking down at a laptop", [1200, 1577]),
   ];
   const PHOTOS = [...WALL.filter((m) => m.file), ...MORE_STILLS];
+  const STILL_ORDER = [
+    "07",
+    "05",
+    "1613",
+    "3237",
+    "12",
+    "2260",
+    "1645",
+    "09",
+    "2958",
+    "1572",
+    "4772",
+    "04",
+    "4236",
+    "3241",
+    "4270",
+    "2047",
+    "1677",
+    "14",
+    "3281",
+    "1559",
+    "4326",
+    "3340",
+    "1689",
+    "3549",
+    "4497",
+    "2397",
+    "4598",
+    "06",
+    "2149",
+    "1635",
+    "03",
+    "08",
+    "welder",
+    "3248",
+    "11",
+    "2073",
+    "4044",
+    "17",
+    "3497",
+    "1603",
+    "16",
+  ];
+  const stillRank = new Map(STILL_ORDER.map((name, i) => [`fleet-${name}.jpg`, i]));
+  PHOTOS.sort((a, b) => stillRank.get(a.file) - stillRank.get(b.file));
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = (n) => String(n).padStart(2, "0");
