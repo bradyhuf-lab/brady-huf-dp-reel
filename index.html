@@ -136,7 +136,7 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 .hero h1 span { display: inline-block; }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
-  .wall { --panels: 1; } .panel:not(.center) { display: none; }
+  .wall { --panels: 2; } .panel:not(.phone) { display: none; }
   .hero h1 { font-size: min(var(--h1-phone, 34vw), 22svh); line-height: .87; }
   .hero h1 span { display: block; }
 }
@@ -416,11 +416,12 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="wall" aria-hidden="true">
-      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/farmers-market.jpg"><source src="media/loop-farmers-market.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
-      <div class="panel"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fishing.jpg"><source src="media/loop-fishing.mp4" type="video/mp4" media="(min-width: 701px)"></video></div>
-      <div class="panel center"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/reel.jpg"><source src="media/loop-reel.mp4" type="video/mp4"></video></div>
+      <!-- Chevy and Mitsubishi alternate, so any neighbouring columns left on smaller screens still show both. -->
+      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fleet-04.jpg"><source src="media/loop-fleet-04.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
+      <div class="panel phone"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fishing.jpg"><source src="media/loop-fishing.mp4" type="video/mp4"></video></div>
+      <div class="panel phone"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fleet-08.jpg"><source src="media/loop-fleet-08.mp4" type="video/mp4"></video></div>
       <div class="panel"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/picnic.jpg"><source src="media/loop-picnic.mp4" type="video/mp4" media="(min-width: 701px)"></video></div>
-      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/prom.jpg"><source src="media/loop-prom.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
+      <div class="panel edge"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" data-poster="media/fleet-01.jpg"><source src="media/loop-fleet-01.mp4" type="video/mp4" media="(min-width: 1101px)"></video></div>
     </div>
     <div class="hero-text wrap">
       <p class="label">Photo + Video</p>
