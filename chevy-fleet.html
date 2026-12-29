@@ -139,8 +139,10 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
 .hero-sub { margin: clamp(14px, 1.6vw, 26px) 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.75rem, 3.4vw, 4.5rem); line-height: .95; letter-spacing: 0; }
+/* The display face draws its M with kinked, pinched diagonals, which look distorted at title size. This one-glyph font swaps in an M with straight diagonals, same cap height and stem weight. */
+@font-face { font-family: "Huf M"; font-weight: 900; unicode-range: U+4D; src: url(data:font/woff;base64,d09GRgABAAAAAAJwAAoAAAAAAowAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADEAAABgUtNKoWNtYXAAAAGgAAAAKQAAADQADACgZ2x5ZgAAAdQAAAA6AAAAOnQCZHBoZWFkAAAA9AAAADYAAAA2M/XWNGhoZWEAAAEsAAAAIAAAACQN3gTVaG10eAAAAZgAAAAIAAAACAoUAFBsb2NhAAABzAAAAAYAAAAGAB0AAG1heHAAAAFMAAAAFgAAACAABAAQbmFtZQAAAhAAAABOAAAAWi+LFatwb3N0AAACYAAAAA8AAAAmADQAAAABAAAAAQAAIEVa918PPPUAAwfQAAAAAOdZxZYAAAAA51nFlgBQAAAF3AZAAAAAAwACAAAAAAAAeJxjYGRgYN/wL4yBgU2HIYAhgPUOA1AEBTABAGFsA8N4nGNgZGBgYGLgYwDRIBYaAAACDAAVAAB4nGNgZuVibmFgZWBhIAwYkTn2QACkfBl82Tf8C2NgYN/AuAohy+YAJBQYGADDzQYNAAAAA+gAAAYsAFB4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxCC+L7//0PI/1vAfAYAU5MGqQAAAAAAAAAAHQAAAAEAUAAABdwGQAANAAAzESETMxMhESERAyEDEVABwu4s7gHC/tT6/sD6BkD7NQTL+cAEnPtkBJz7ZAAAeJwtiDEOgCAQBOcQYzTG0ppX+AYaGn5AATRUJPzfwzjFZGcBy4MwEdbPE8OmtSB21+fg/Lfh4vajuBBzHS11PIOCIxDJVK1Gor/fhQl0AAB4nGNgYsAPQPIGAACqADUA) format("woff"); }
 .hero h1 {
-  margin: 0 0 0 -0.031em; font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  margin: 0 0 0 -0.031em; font-family: "Huf M", var(--display); font-weight: 900; text-transform: uppercase;
   font-size: min(var(--h1, 20vw), 58svh); line-height: .78; letter-spacing: -0.012em; white-space: nowrap;
 }
 .hero h1 span { display: inline-block; }
@@ -240,7 +242,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .strip-bar { height: 1px; background: var(--line); overflow: hidden; }
 .strip-bar i { display: block; flex: none; width: 100%; height: 1px; background: var(--fg); transform-origin: left; }
 
-.hero { --h1: 27.8vw; --h1-phone: 46vw; }
+.hero { --h1: 27.5vw; --h1-phone: 46vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
 
 .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }

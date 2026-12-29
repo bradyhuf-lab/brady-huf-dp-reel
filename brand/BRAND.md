@@ -72,10 +72,10 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
 | Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
-| Case study hero title ("GM Fleet") | Display 900 | Fitted to the full width: `27.8vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
+| Case study hero title ("GM Fleet") | Display 900 | "GM Fleet" uses the custom straight-diagonal M ("Huf M"), here and on the homepage. Size type with `font-size` only, never stretch it. Fitted to the full width: `27.5vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
 | Case study hero subtitle ("Case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
 | Section title ("Mitsubishi", "GM Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
-| Homepage case study block | Display 900 | "Case Study" over "GM Fleet", both the same width: `16.6cqw` / `20.75cqw` across 70% of the column, stats `9cqw` and the link stacked beside them. Phones: full width, `23.7cqw` / `29.6cqw`, stats `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
+| Homepage case study block | Display 900 | "Case Study" over "GM Fleet", both the same width: `16.6cqw` / `20.45cqw` across 70% of the column, stats `9cqw` and the link stacked beside them. Phones: full width, `23.7cqw` / `29.2cqw`, stats `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
 | Footer name | Display 900 | `clamp(2.4rem, 7vw, 6.6rem)` | `.84` | `-0.015em` |

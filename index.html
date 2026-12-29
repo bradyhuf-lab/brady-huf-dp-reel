@@ -199,11 +199,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 }
 
 /* Case study: GM Fleet band */
+/* The display face draws its M with kinked, pinched diagonals, which look distorted at title size. This one-glyph font swaps in an M with straight diagonals, same cap height and stem weight. */
+@font-face { font-family: "Huf M"; font-weight: 900; unicode-range: U+4D; src: url(data:font/woff;base64,d09GRgABAAAAAAJwAAoAAAAAAowAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADEAAABgUtNKoWNtYXAAAAGgAAAAKQAAADQADACgZ2x5ZgAAAdQAAAA6AAAAOnQCZHBoZWFkAAAA9AAAADYAAAA2M/XWNGhoZWEAAAEsAAAAIAAAACQN3gTVaG10eAAAAZgAAAAIAAAACAoUAFBsb2NhAAABzAAAAAYAAAAGAB0AAG1heHAAAAFMAAAAFgAAACAABAAQbmFtZQAAAhAAAABOAAAAWi+LFatwb3N0AAACYAAAAA8AAAAmADQAAAABAAAAAQAAIEVa918PPPUAAwfQAAAAAOdZxZYAAAAA51nFlgBQAAAF3AZAAAAAAwACAAAAAAAAeJxjYGRgYN/wL4yBgU2HIYAhgPUOA1AEBTABAGFsA8N4nGNgZGBgYGLgYwDRIBYaAAACDAAVAAB4nGNgZuVibmFgZWBhIAwYkTn2QACkfBl82Tf8C2NgYN/AuAohy+YAJBQYGADDzQYNAAAAA+gAAAYsAFB4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxCC+L7//0PI/1vAfAYAU5MGqQAAAAAAAAAAHQAAAAEAUAAABdwGQAANAAAzESETMxMhESERAyEDEVABwu4s7gHC/tT6/sD6BkD7NQTL+cAEnPtkBJz7ZAAAeJwtiDEOgCAQBOcQYzTG0ppX+AYaGn5AATRUJPzfwzjFZGcBy4MwEdbPE8OmtSB21+fg/Lfh4vajuBBzHS11PIOCIxDJVK1Gor/fhQl0AAB4nGNgYsAPQPIGAACqADUA) format("woff"); }
 /* Case study block: type is sized from the column (cqw), so both title lines run its full width. The .031em pulls the letters flush with the text below. */
 .fleet-lock { container-type: inline-size; }
 .fleet-title-link h2, .fleet-name { margin: 0 0 0 -.031em; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.014em; white-space: nowrap; color: var(--fg); }
 .fleet-title-link h2 { font-size: min(23.7cqw, 8rem); }
-.fleet-name { font-size: min(29.6cqw, 10rem); }
+.fleet-name { font-family: "Huf M", var(--display); font-size: min(29.2cqw, 9.87rem); }
 .fleet-title-link { display: grid; gap: 14px; width: fit-content; max-width: 100%; margin-bottom: 28px; color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
 .fleet-title-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 8px; }
 @media (hover: hover) { .fleet-title-link:hover { opacity: .72; } }
@@ -331,7 +333,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .fleet-lock { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 26.5fr); grid-template-rows: 1fr auto; column-gap: 3.5%; }
   .fleet-title-link { grid-row: 1 / 3; gap: 2.2cqw; margin: 0; }
   .fleet-title-link h2 { font-size: 16.6cqw; }
-  .fleet-name { font-size: 20.75cqw; }
+  .fleet-name { font-size: 20.45cqw; }
   .proof { display: flex; flex-direction: column; justify-content: space-between; gap: 0; margin: 0 0 2.3cqw; padding: 0; border: 0; }
   .proof > div { flex-direction: row-reverse; align-items: center; gap: 1.5cqw; }
   .proof > div + div { padding: 0; border: 0; }
