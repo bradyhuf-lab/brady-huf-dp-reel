@@ -189,15 +189,21 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   font-size: clamp(4.2rem, 9vw, 11rem); line-height: .82; letter-spacing: -0.015em; font-optical-sizing: auto;
 }
 
-/* The wall: photos and clips in justified rows, edge to edge with no gaps. Each tile grows by its own aspect ratio, so rows end flush and nothing is cropped. */
+/* The wall: hand-composed spreads of large, wide, tall and small tiles, edge to edge with no gaps. Placement comes from SPREADS in the script. */
 .work { display: grid; }
-.work:empty { min-height: 200vh; } /* holds the footer down until the rows are in */
-.work-row { display: flex; }
+.work:empty { min-height: 200vh; } /* holds the footer down until the tiles are in */
+.spread { display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); aspect-ratio: 12 / 8; }
 .tile {
-  position: relative; flex: calc(var(--r) * 10) 1 0; min-width: 0; aspect-ratio: var(--r); display: block; margin: 0; padding: 0; border: 0;
+  position: relative; grid-area: var(--wide); min-width: 0; min-height: 0; display: block; margin: 0; padding: 0; border: 0;
   background: var(--ink-3); color: var(--fg); text-align: left; cursor: pointer; overflow: hidden;
 }
-.tile img, .tile video { position: absolute; inset: 0; display: block; width: calc(100% + 1px); height: 100%; object-fit: cover; transition: opacity .5s ease, transform .9s var(--ease); }
+@media (min-width: 1901px) { .work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .spread { grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); aspect-ratio: 4 / var(--rows); }
+  .tile { grid-area: var(--phone); }
+}
+.tile img, .tile video { position: absolute; inset: 0; display: block; width: calc(100% + 1px); height: calc(100% + 1px); object-fit: cover; object-position: var(--wide-crop); transition: opacity .5s ease, transform .9s var(--ease); }
+@media (max-width: 700px) { .tile img, .tile video { object-position: var(--phone-crop); } }
 .tile img { opacity: 0; }
 .tile img.ready { opacity: 1; }
 .tile video { opacity: 0; transition-duration: .25s, .9s; pointer-events: none; } /* presses belong to the card */
@@ -378,53 +384,62 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   // GM Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
   const still = (name, alt, size) => ({ file: `fleet-${name}.jpg`, alt, size });
 
-  // THE WALL, in order. Reorder, add or remove lines here and the rows re-balance on their own.
-  const WALL = [
-    still("3340", "Driver in a safety vest using the dash touchscreen, hard hat on the console"),
-    clip("Content Expansion Reel", "", "0:29", "reel"),
-    still("09", "Builder checking a phone at a sawhorse table, Silverado behind"),
-    clip("Picnic", "Mitsubishi", "0:17", "picnic"),
-    still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
-
-    still("05", "White Silverado parked below quarry walls"),
-    clip("Chevy Silverado + Express · Framing Site", "GM Fleet", "0:29", "fleet-08"),
-    still("welder", "Welder at night surrounded by sparks and smoke"),
-    still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"),
-
-    clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"),
-    still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
-    still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
-    clip("Chevy Express · Office Canopy", "GM Fleet", "0:15", "fleet-01"),
-    still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
-
-    still("07", "Man stepping out of a white pickup on a gravel job site"),
-    still("4326", "Hands plugging a power cord into a truck bed outlet"),
-    clip("Fishing", "Mitsubishi", "0:15", "fishing"),
-    still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
-
-    clip("Chevy + GMC Fleet · Quarry", "GM Fleet", "0:29", "fleet-10"),
-    still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
-    still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
-    clip("Chevy Silverado + Silverado HD · Framing Site", "GM Fleet", "0:15", "fleet-09"),
-
-    still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
-    clip("Prom", "Mitsubishi", "0:17", "prom"),
-    still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
-    still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
-
-    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:27", "fleet-05"),
-    still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
-    still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
-    still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"),
-    clip("Chevy Silverado HD · Quarry", "GM Fleet", "0:21", "fleet-07"),
-
-    still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
-    still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"),
-    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:23", "fleet-03"),
-
-    still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"),
-    still("03", "White Silverado with headlights on at dusk on a cleared lot"),
+  // THE WALL, in spreads. Each line is one photo or clip, then:
+  //   focus: the point (x%, y%) its crop keeps in view
+  //   wide:  column, row, width, height on a 12 x 8 spread (tablets up; very wide screens pair spreads side by side)
+  //   phone: the same on a 4-column spread, as many rows as it needs
+  // Every spread must fill its rectangle completely, so the wall has no holes. The four favorites are the first spread.
+  const SPREADS = [
+    [
+      { ...still("3340", "Driver in a safety vest using the dash touchscreen, hard hat on the console"), focus: [50, 45], wide: [1, 1, 5, 8], phone: [1, 1, 4, 5] },
+      { ...still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"), focus: [60, 55], wide: [6, 1, 4, 4], phone: [1, 6, 2, 3] },
+      { ...still("09", "Builder checking a phone at a sawhorse table, Silverado behind"), focus: [50, 52], wide: [10, 1, 3, 4], phone: [3, 6, 2, 3] },
+      { ...still("05", "White Silverado parked below quarry walls"), focus: [50, 52], wide: [6, 5, 7, 4], phone: [1, 9, 4, 3] },
+    ],
+    [
+      { ...clip("Picnic", "Mitsubishi", "0:17", "picnic"), focus: [50, 52], wide: [1, 1, 4, 8], phone: [1, 1, 2, 4] },
+      { ...still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"), focus: [60, 38], wide: [5, 1, 5, 5], phone: [3, 1, 2, 3] },
+      { ...clip("Content Expansion Reel", "", "0:29", "reel"), focus: [50, 45], wide: [10, 1, 3, 5], phone: [3, 4, 2, 4] },
+      { ...clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"), focus: [50, 60], wide: [5, 6, 3, 3], phone: [1, 5, 2, 3] },
+      { ...still("1689", "White GMC Savana with roof ladders on a country road at dusk"), focus: [55, 50], wide: [8, 6, 5, 3], phone: [1, 8, 4, 3] },
+    ],
+    [
+      { ...still("welder", "Welder at night surrounded by sparks and smoke"), focus: [50, 42], wide: [1, 1, 4, 5], phone: [1, 1, 2, 3] },
+      { ...clip("Chevy Silverado + Express · Framing Site", "GM Fleet", "0:29", "fleet-08"), focus: [45, 50], wide: [5, 1, 3, 5], phone: [1, 4, 2, 4] },
+      { ...still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"), focus: [50, 56], wide: [8, 1, 5, 3], phone: [1, 8, 4, 3] },
+      { ...still("07", "Man stepping out of a white pickup on a gravel job site"), focus: [40, 50], wide: [8, 4, 5, 5], phone: [3, 5, 2, 3] },
+      { ...still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"), focus: [60, 45], wide: [1, 6, 4, 3], phone: [1, 11, 4, 3] },
+      { ...still("4326", "Hands plugging a power cord into a truck bed outlet"), focus: [60, 50], wide: [5, 6, 3, 3], phone: [3, 1, 2, 4] },
+    ],
+    [
+      { ...still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"), focus: [55, 62], wide: [1, 1, 4, 3], phone: [3, 5, 2, 3] },
+      { ...clip("Fishing", "Mitsubishi", "0:15", "fishing"), focus: [60, 52], wide: [5, 1, 3, 5], phone: [1, 5, 2, 4] },
+      { ...still("14", "Builder reviewing plans at a plywood table, Silverado behind"), focus: [50, 55], wide: [8, 1, 5, 5], phone: [1, 9, 2, 3] },
+      { ...still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"), focus: [50, 42], wide: [1, 4, 4, 5], phone: [1, 1, 4, 4] },
+      { ...clip("Chevy + GMC Fleet · Quarry", "GM Fleet", "0:29", "fleet-10"), focus: [50, 48], wide: [5, 6, 6, 3], phone: [1, 12, 4, 2] },
+      { ...clip("Chevy Express · Office Canopy", "GM Fleet", "0:15", "fleet-01"), focus: [40, 52], wide: [11, 6, 2, 3], phone: [3, 8, 2, 4] },
+    ],
+    [
+      { ...clip("Chevy Silverado + Silverado HD · Framing Site", "GM Fleet", "0:15", "fleet-09"), focus: [50, 50], wide: [1, 1, 3, 5], phone: [1, 1, 2, 4] },
+      { ...still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"), focus: [50, 63], wide: [4, 1, 5, 2], phone: [1, 8, 4, 2] },
+      { ...clip("GMC Sierra HD · Quarry", "GM Fleet", "0:27", "fleet-05"), focus: [50, 55], wide: [9, 1, 4, 3], phone: [1, 10, 4, 3] },
+      { ...still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"), focus: [50, 58], wide: [4, 3, 5, 6], phone: [3, 1, 2, 3] },
+      { ...still("06", "Woman working on a laptop on a tailgate beside a telehandler"), focus: [45, 45], wide: [9, 4, 4, 5], phone: [1, 5, 2, 3] },
+      { ...clip("Prom", "Mitsubishi", "0:17", "prom"), focus: [50, 40], wide: [1, 6, 3, 3], phone: [3, 4, 2, 4] },
+    ],
+    [
+      { ...still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"), focus: [60, 60], wide: [1, 1, 4, 6], phone: [1, 1, 4, 5] },
+      { ...still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]), focus: [40, 45], wide: [5, 1, 4, 5], phone: [1, 6, 2, 3] },
+      { ...still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"), focus: [60, 50], wide: [9, 1, 2, 3], phone: [3, 13, 2, 3] },
+      { ...clip("Chevy Silverado HD · Quarry", "GM Fleet", "0:21", "fleet-07"), focus: [60, 42], wide: [11, 1, 2, 3], phone: [1, 9, 2, 4] },
+      { ...still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"), focus: [50, 53], wide: [9, 4, 4, 2], phone: [3, 10, 2, 3] },
+      { ...still("1677", "Rearview mirror and windshield camera, trees out of focus behind"), focus: [60, 58], wide: [1, 7, 4, 2], phone: [1, 13, 2, 3] },
+      { ...still("03", "White Silverado with headlights on at dusk on a cleared lot"), focus: [50, 50], wide: [5, 6, 4, 3], phone: [1, 19, 4, 3] },
+      { ...clip("GMC Sierra HD · Quarry", "GM Fleet", "0:23", "fleet-03"), focus: [50, 52], wide: [9, 6, 2, 3], phone: [3, 6, 2, 4] },
+      { ...still("3237", "Dark blue Silverado HD parked on gravel in a quarry"), focus: [50, 52], wide: [11, 6, 2, 3], phone: [1, 16, 4, 3] },
+    ],
   ];
+  const WALL = SPREADS.flat();
   // Alternate angles that would crowd the wall. Swiping past its last photo carries on into these.
   const MORE_STILLS = [
     still("08", "Blue Silverado HD and white Silverado in a quarry"),
@@ -614,11 +629,24 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     if (!fineHover.matches) reconcileTouchLoops();
   });
 
+  // Turns a focus point into the object-position that centers it as far as the photo's edges allow.
+  function cropAt(m, shape) {
+    const r = ratio(m);
+    const seen = [Math.min(1, shape / r), Math.min(1, r / shape)]; // share of the width and height left in view
+    return seen.map((part, i) => `${part === 1 ? 50 : Math.round(Math.min(1, Math.max(0, (m.focus[i] / 100 - part / 2) / (1 - part))) * 100)}%`).join(" ");
+  }
+  // How wide the photo is drawn, crop included, as a share of the screen.
+  const drawn = (m, [, , w, h], cols) => Math.ceil((Math.max(w, h * ratio(m)) / cols) * 100);
+
   function makeTile(m) {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "tile tile-press";
-    tile.style.setProperty("--r", ratio(m));
+    ["wide", "phone"].forEach((k) => {
+      const [x, y, w, h] = m[k];
+      tile.style.setProperty(`--${k}`, `${y} / ${x} / span ${h} / span ${w}`);
+      tile.style.setProperty(`--${k}-crop`, cropAt(m, w / h));
+    });
     const img = new Image(...(m.full ? [720, 1280] : m.size || [1200, 1800]));
     img.alt = ""; // the button carries the description
     img.decoding = "async";
@@ -656,41 +684,22 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       tile.addEventListener("click", () => viewer.clip(m, tile));
     } else {
       const i = PHOTOS.indexOf(m);
-      tile.source = { src: `media/photos/800/${m.file}`, srcset: photoSet(m.file, [800, 1200, 1800]) };
+      tile.source = { src: `media/photos/800/${m.file}`, srcset: photoSet(m.file, [800, 1200, 1800]),
+        sizes: `(max-width: 700px) ${drawn(m, m.phone, 4)}vw, (min-width: 1901px) ${drawn(m, m.wide, 24)}vw, ${drawn(m, m.wide, 12)}vw` };
       tile.setAttribute("aria-label", `View photo: ${m.alt}`);
       tile.addEventListener("click", () => viewer.photo(i, tile));
     }
     return tile;
   }
 
-  // Rows. Phones and tablets 3, laptops 5 and 4 in turn, very wide screens 6. A short last row borrows from the one above.
-  const work = document.getElementById("work");
   const tiles = WALL.map(makeTile);
-  const sizesOf = () => (innerWidth <= 1000 ? [3] : innerWidth <= 1900 ? [5, 4] : [6]);
-  let layout = "";
-  function layoutWall() {
-    const cols = sizesOf();
-    if (layout === cols.join()) return;
-    layout = cols.join();
-    const rows = [];
-    for (let i = 0, r = 0; i < tiles.length; r++) rows.push(tiles.slice(i, (i += cols[r % cols.length])));
-    if (rows.length > 1) {
-      const last = rows[rows.length - 1], above = rows[rows.length - 2];
-      while (last.length < above.length - 1) last.unshift(above.pop());
-    }
-    const focused = document.activeElement;
-    work.replaceChildren(...rows.map((group) => {
-      const row = document.createElement("div");
-      row.className = "work-row";
-      const sum = group.reduce((n, t) => n + Number(t.style.getPropertyValue("--r")), 0);
-      group.forEach((t) => { if (t.source.srcset) t.firstChild.sizes = t.source.sizes = `${Math.ceil((t.style.getPropertyValue("--r") / sum) * 100)}vw`; });
-      row.append(...group);
-      return row;
-    }));
-    if (tiles.includes(focused)) focused.focus({ preventScroll: true });
-  }
-  layoutWall();
-  addEventListener("resize", layoutWall);
+  document.getElementById("work").append(...SPREADS.map((group) => {
+    const spread = document.createElement("div");
+    spread.className = "spread";
+    spread.style.setProperty("--rows", Math.max(...group.map((m) => m.phone[1] + m.phone[3] - 1)));
+    spread.append(...group.map((m) => tiles[WALL.indexOf(m)]));
+    return spread;
+  }));
   tiles.forEach((t) => near.observe(t));
 
   // ---------------------------------------------------------------------------
