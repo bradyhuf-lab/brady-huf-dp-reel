@@ -147,9 +147,28 @@ footer :focus-visible { outline-color: var(--ink); }
 .hero h1 span { display: inline-block; }
 @media (max-width: 1100px) { .wall { --panels: 3; } .panel.edge { display: none; } }
 @media (max-width: 700px) {
+  :root { --band: 32px; }
+  .d-only, .quote-mid, .roles { display: none; }
+  .hero { height: clamp(460px, 66svh, 580px); min-height: 460px; }
   .wall { --panels: 1; } .panel:not(.center) { display: none; }
-  .hero h1 { font-size: min(var(--h1-phone, 34vw), 30svh); line-height: .8; }
+  .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .82; }
   .hero h1 span { display: block; }
+  .band-head { gap: 8px; margin-bottom: 18px; }
+  .band-head h2 { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .86; letter-spacing: -0.015em; -webkit-text-stroke-width: 1.25px; }
+  .split { gap: 12px; }
+  .row { padding-block: 30px; }
+  .overview { gap: 0.75em; font-size: 0.96875rem; }
+  .overview p { line-height: 1.48; }
+  .quote { gap: 14px; }
+  .quote blockquote { font-size: 1.15rem; line-height: 1.38; letter-spacing: -0.012em; }
+  .quote-face { width: 44px; height: 44px; }
+  .strip-band .band-head { margin-bottom: 10px; }
+  .still { height: clamp(236px, 37svh, 320px); }
+  .strip-foot { gap: 10px; margin-top: 8px; }
+  .strip-foot > div { gap: 4px 16px; }
+  .more { font-size: 0.8125rem; }
+  footer { padding-block: 36px max(16px, env(safe-area-inset-bottom, 0px)); }
+  .big-mail { margin: 8px 0 24px; font-size: clamp(2.2rem, 12.6vw, 4rem); }
 }
 
 /* Two-column rows: label on the left, reading text on the right */
@@ -191,7 +210,19 @@ footer :focus-visible { outline-color: var(--ink); }
 /* Vertical video cards */
 .spots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 4.4vw, 72px) clamp(12px, 2vw, 32px); }
 @media (max-width: 1100px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.spots-foot { display: none; }
+@media (max-width: 700px) {
+  .spots {
+    display: flex; gap: 12px; overflow: auto hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 4px;
+    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+  }
+  .spots::-webkit-scrollbar { display: none; }
+  .spot { flex: 0 0 54vw; max-width: 224px; gap: 10px; scroll-snap-align: start; }
+  .spot figcaption { padding-right: 0; }
+  .spot h3 { font-size: 0.98rem; line-height: 1.06; }
+  .spots-foot { display: grid; gap: 10px; margin-top: 12px; }
+}
 .spot { margin: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .spot button { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--ink-2); cursor: pointer; overflow: hidden; }
 .spot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
@@ -297,10 +328,14 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 #piece-count { margin-top: clamp(24px, 3vw, 40px); padding-top: clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); }
 @media (max-width: 700px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-  .stat:first-child { grid-column: 1 / -1; padding-bottom: 14vw; border-bottom: 1px solid var(--line); }
-  .stat:first-child dd { font-size: 42vw; }
-  .stat:nth-child(2) { border-left: 0; padding-left: 0; }
+  .stats-band { padding-block: 28px 24px; }
+  .stats { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 0.85fr); row-gap: 0; align-items: stretch; }
+  .stat { gap: 8px; }
+  .stat:first-child { grid-column: auto; padding-bottom: 0; padding-right: 12px; border-bottom: 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 12px; }
+  .stat dd { margin-top: auto; font-size: clamp(3rem, 15.5vw, 4rem); line-height: .82; }
+  .stat:first-child dd { font-size: clamp(3.3rem, 17.5vw, 4.4rem); }
+  .stat dt.label { font-size: 0.6875rem; line-height: 1.25; letter-spacing: 0.08em; }
 }
 
 /* Overview & editorial rows */
@@ -415,30 +450,24 @@ footer :focus-visible { outline-color: var(--ink); }
 
   <section class="stats-band surface-paper" aria-label="Shoot numbers">
     <dl class="stats wrap">
-      <div class="stat"><dt class="label">Photos shot · One shoot</dt><dd>3,509</dd></div>
+      <div class="stat"><dt class="label">Pieces of content</dt><dd>62</dd></div>
       <div class="stat"><dt class="label">Retouched stills</dt><dd>52</dd></div>
       <div class="stat"><dt class="label">Motion cuts</dt><dd>10</dd></div>
     </dl>
-    <p class="label wrap" id="piece-count">62 pieces of content</p>
   </section>
 
   <section class="row wrap split surface-ink" aria-label="About the shoot">
-    <p class="label">The shoot</p>
+    <p class="label">What is a Content Expansion Shooter?</p>
     <div class="overview">
-      <p>Chevy Fleet was a motion and stills shoot. I came on as the content expansion shooter, shadow shooting behind both the photo team and the video and motion team.</p>
-      <p>The job: get a lot more content out of the same shoot, for social media and other uses, without pulling motion or stills away from their work. Every setup the main teams built became more content for the brand.</p>
-      <dl class="roles">
-        <div><dt class="label">Role</dt><dd>Content expansion shooter</dd></div>
-        <div><dt class="label">Behind</dt><dd>Photo team</dd></div>
-        <div><dt class="label">Behind</dt><dd>Video + motion</dd></div>
-      </dl>
+      <p>Shadow shooting behind the photo and motion teams turns each setup into more content for social and other uses.</p>
+      <p>It adds coverage without pulling the teams away from their work.</p>
     </div>
   </section>
 
   <section class="row words wrap split surface-paper" aria-label="Kind words">
     <p class="label">From set</p>
     <figure class="quote">
-      <blockquote>Working with Brady on set is a breeze. He anticipates what the motion team is moving to next and stays aware of the full project schedule. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
+      <blockquote>Working with Brady on set is a breeze. He moves quickly while keeping the energy positive, which makes the AD process so much smoother for me.</blockquote>
       <figcaption class="with-face"><img class="quote-face" src="media/autumn-spadaro.jpg" width="320" height="320" alt="Autumn Spadaro, Assistant Director" loading="lazy" decoding="async"><span><b>Autumn Spadaro</b> · Assistant Director</span></figcaption>
     </figure>
   </section>
@@ -450,6 +479,10 @@ footer :focus-visible { outline-color: var(--ink); }
       <h2 id="video">Video</h2>
     </div>
     <div class="spots wrap" id="spots"></div>
+    <div class="spots-foot wrap">
+      <div class="strip-bar" aria-hidden="true"><i id="spots-bar"></i></div>
+      <p class="label">Swipe · Tap for sound</p>
+    </div>
   </section>
 
   <section class="band strip-band surface-ink-2" aria-labelledby="photo">
@@ -466,7 +499,7 @@ footer :focus-visible { outline-color: var(--ink); }
     <div class="strip wrap" id="stills" role="group" aria-label="Chevy Fleet stills. Arrow keys browse, Enter enlarges."></div>
     <div class="strip-foot wrap">
       <div class="strip-bar" aria-hidden="true"><i id="strip-bar"></i></div>
-      <div><p class="label">Drag or swipe · Select to enlarge</p><p class="more" id="more">Additional deliverables &amp; motion cuts from this shoot are being added.</p></div>
+      <div><p class="label">Drag or swipe · Select to enlarge</p><p class="more" id="more">More deliverables from this shoot are being added.</p></div>
     </div>
   </section>
 </main>
@@ -1185,7 +1218,13 @@ footer :focus-visible { outline-color: var(--ink); }
 
   if (VIDEOS.length) {
     document.getElementById("video-band").hidden = false;
-    document.getElementById("video-count").textContent = `Video · ${VIDEOS.length} ${VIDEOS.length === 1 ? "cut" : "cuts"}`;
+    document.getElementById("video-count").textContent = `${VIDEOS.length} ${VIDEOS.length === 1 ? "cut" : "cuts"}`;
+    const spotsEl = document.getElementById("spots");
+    const spotsBar = document.getElementById("spots-bar");
+    const paintSpots = () => {
+      if (!spotsEl || !spotsBar || !spotsEl.scrollWidth) return;
+      spotsBar.style.transform = `translateX(${(spotsEl.scrollLeft / spotsEl.scrollWidth) * 100}%) scaleX(${Math.min(1, spotsEl.clientWidth / spotsEl.scrollWidth)})`;
+    };
     VIDEOS.forEach((clip) => {
       const fig = document.createElement("figure");
       fig.className = "spot";
@@ -1195,9 +1234,14 @@ footer :focus-visible { outline-color: var(--ink); }
       fig.querySelector("h3").textContent = clip.title;
       fig.querySelector(".label").textContent = clip.length || "";
       btn.addEventListener("click", () => viewer.clip({ client: "Chevy Fleet", ...clip }, btn));
-      document.getElementById("spots").append(fig);
+      spotsEl.append(fig);
       addLoop(btn, clip);
     });
+    if (spotsBar) {
+      spotsEl.addEventListener("scroll", () => requestAnimationFrame(paintSpots), { passive: true });
+      addEventListener("resize", paintSpots);
+      paintSpots();
+    }
   }
 
   // Header turns from ink to paper while a bone section is behind it.
