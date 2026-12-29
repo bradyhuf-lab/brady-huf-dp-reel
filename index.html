@@ -111,7 +111,7 @@ a, button { touch-action: manipulation; }
 /* Footer: stays on ink, so the portrait dissolves into the page */
 footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-block: clamp(56px, 7vw, 96px) max(16px, env(safe-area-inset-bottom, 0px)); }
 .big-mail {
-  display: block; width: fit-content; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
+  display: flex; align-items: center; width: fit-content; min-height: 44px; max-width: 100%; margin: 14px 0 clamp(40px, 6vw, 80px); text-decoration: none; transform-origin: left center;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(2.4rem, 13.4vw, 17rem); line-height: .84; letter-spacing: -0.015em;
 }
@@ -371,7 +371,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .quote { gap: 12px; }
   .quote blockquote { font-size: 1.2rem; line-height: 1.32; }
   .quote-face { width: 40px; height: 40px; }
-  .quote figcaption { font-size: .65rem; }
+  .quote figcaption { font-size: .72rem; }
   .on-set { padding-block: 48px 44px; }
   .on-set .band-head h2 { font-size: clamp(2.15rem, 9.2vw, 3.2rem); line-height: .94; }
   .on-set-body { padding-top: 16px; }
