@@ -259,18 +259,22 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .on-set-body p { margin: 0; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.58; letter-spacing: -0.005em; max-width: 54ch; text-wrap: pretty; }
 @media (max-width: 860px) { .split-spacer { display: none; } }
 
-/* Kit: a spec sheet. Hairlines and type only. */
-.kit { padding-block: clamp(112px, 10vw, 144px) var(--band); }
-.kit-item { padding-block: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--line); }
-.kit-item:last-child { border-bottom: 1px solid var(--line); }
-.kit-item > * { min-width: 0; }
+/* Kit: compact hairline 2×2 grid on desktop, tight stacked list on mobile. */
+.kit { padding-block: clamp(48px, 4vw, 60px) clamp(28px, 3vw, 40px); }
+.kit .band-head { gap: 6px; margin-bottom: clamp(16px, 1.8vw, 24px); }
+.kit .band-head h2 { font-size: clamp(3rem, 5.4vw, 5.2rem); line-height: .86; }
+.kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
+.kit-item { display: grid; align-content: start; gap: 5px; min-width: 0; padding-block: clamp(12px, 1.4vw, 18px); border-top: 1px solid var(--line); }
+.kit-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
 .kit-item .label { margin: 0; }
-.kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.85rem, 3.2vw, 3.1rem); line-height: 1; letter-spacing: -0.008em; text-wrap: balance; }
-.kit-lead { margin: clamp(12px, 1.2vw, 18px) 0 0; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.48; letter-spacing: -0.006em; max-width: 52ch; text-wrap: pretty; }
-.kit-specs { margin: clamp(20px, 2vw, 28px) 0 0; }
-.kit-specs > div { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; padding-block: 11px; border-top: 1px solid var(--line); }
-.kit-specs dd { margin: 0; line-height: 1.5; }
-@media (max-width: 560px) { .kit-specs > div { grid-template-columns: minmax(0, 1fr); } }
+.kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 2.3vw, 2.25rem); line-height: .96; letter-spacing: -0.012em; text-wrap: balance; }
+.kit-line { margin: 0; font-size: 0.9375rem; line-height: 1.42; letter-spacing: -0.004em; text-wrap: balance; }
+@media (max-width: 700px) {
+  .kit-grid { grid-template-columns: minmax(0, 1fr); }
+  .kit-item { padding-block: 10px; gap: 4px; }
+  .kit-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .kit-item:last-child { border-bottom: 1px solid var(--line); }
+}
 
 /* Kind words: one quote at a time. The progress bar is the timer. */
 .words { padding-block: var(--band); }
@@ -452,47 +456,27 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   <section class="band kit surface-paper" aria-labelledby="kit">
     <div class="band-head wrap">
-      <div class="meta"><span class="label">Camera · Lens · Audio</span><span class="label">One-person unit</span></div>
+      <div class="meta"><span class="label">Camera · Lens · Audio</span></div>
       <h2 id="kit">Kit</h2>
     </div>
-    <div class="wrap">
-      <article class="kit-item split">
+    <div class="wrap kit-grid">
+      <article class="kit-item">
         <p class="label">Camera</p>
-        <div>
-          <h3>Canon EOS C50</h3>
-          <p class="kit-lead">3:2 Open Gate uses the full frame, so one take cleanly delivers 9:16 vertical, 4:5, and 16:9.</p>
-          <dl class="kit-specs">
-            <div><dt class="label">Video</dt><dd>7K full-frame 3:2 Open Gate, internal 12-bit Cinema RAW Light</dd></div>
-            <div><dt class="label">Frame rates</dt><dd>Up to 7K 60p · 4K 120p · 7K-oversampled 4K</dd></div>
-            <div><dt class="label">Image</dt><dd>Canon Log 2/3 · 15+ stops dynamic range · Dual Base ISO 800 / 6400</dd></div>
-            <div><dt class="label">Focus</dt><dd>Dual Pixel CMOS AF II</dd></div>
-            <div><dt class="label">Sync + sound</dt><dd>Timecode · Dual XLR</dd></div>
-            <div><dt class="label">Photo</dt><dd>32.3 MP full-frame stills, RAW / C-RAW, up to 40 fps burst</dd></div>
-          </dl>
-        </div>
+        <h3>Canon EOS C50</h3>
+        <p class="kit-line">7K full-frame Cinema RAW Light · 4K 120p · 32 MP stills</p>
       </article>
-      <article class="kit-item split">
+      <article class="kit-item">
         <p class="label">Lens</p>
-        <div>
-          <h3>Canon RF 24–105mm f/2.8 L IS USM Z</h3>
-          <p class="kit-lead">Wide set coverage to tight portraits with zero lens-swap downtime.</p>
-          <dl class="kit-specs">
-            <div><dt class="label">Aperture</dt><dd>Constant f/2.8 across 24–105mm</dd></div>
-            <div><dt class="label">Stabilization</dt><dd>5.5-stop Optical IS</dd></div>
-            <div><dt class="label">Control</dt><dd>Cinema iris ring · Dual Nano USM</dd></div>
-          </dl>
-        </div>
+        <h3>Canon RF 24–105mm f/2.8 L IS USM Z</h3>
       </article>
-      <article class="kit-item split">
+      <article class="kit-item">
         <p class="label">Audio</p>
-        <div>
-          <h3>Full Social Audio Kit</h3>
-          <p class="kit-lead">Directional dialogue, interviews, and clean ambient sound.</p>
-          <dl class="kit-specs">
-            <div><dt class="label">DJI Mic 3</dt><dd>Dual-file 32-bit float internal backup recording · Built-in timecode sync · Dual-band wireless, up to 400 m · Adaptive gain control</dd></div>
-            <div><dt class="label">Shotgun mic</dt><dd>Setup available, plus dual XLR on the C50</dd></div>
-          </dl>
-        </div>
+        <h3>DJI Mic 3</h3>
+        <p class="kit-line">32-bit float · timecode</p>
+      </article>
+      <article class="kit-item">
+        <p class="label">Audio</p>
+        <h3>Shotgun Mic Setup</h3>
       </article>
     </div>
   </section>
