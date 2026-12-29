@@ -20,7 +20,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - **What it is:** an extra shooter on a production who gets a lot more content out of the same shoot, for social media and other uses.
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
-- **On-set blurb (homepage):** Heading: "What is a Content Expansion Shooter?" Paragraph: "As a content expansion shooter, I am a self-contained, one-person unit alongside motion and stills without ever slowing down the schedule. While the primary crew focuses on the hero spot, I capture the extra video and photography they don't have time to grab: vertical social cuts, platform-ready stills, and client requests that usually wouldn't fit into the schedule. Same shoot day, zero friction on set, up to 3× the finished assets for the client."
+- **About section (homepage, `#about`):** eyebrow "Content Expansion Shooter", heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
 - **Proof on the site:** the Chevy Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
 - Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
@@ -96,7 +96,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
 - **Section spacing:** `clamp(80px, 11vw, 168px)` below each work band.
-- **Page order:** glass header → hero wall → quote or numbers → work bands → kit and on-set blurb (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
+- **Page order:** glass header → hero wall → quote or numbers → work bands → kit, case study and About with portrait (homepage) → footer with the big email (Ink on the homepage, Paper on the case study).
 - **Section header pattern:** giant outlined title, then one row of two mono labels, left and right (e.g. `Video · 4 spots` / `9:16 · Plays with sound`).
 - **Reading rows** are two columns: mono label in the left third, text in the right two thirds. One column under 860px.
 - **Responsive:** 4 video cards per row → 2 under 860px. Homepage hero wall: 5 panels → 3 under 1100px → 1 under 700px. No sideways scrolling at any width.
