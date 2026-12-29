@@ -262,6 +262,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .hero { --h1: 21.2vw; --h1-phone: 38vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
 
+.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .top .menu a.mail { display: none; } /* only in the phone sheet */
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
@@ -429,6 +430,7 @@ footer :focus-visible { outline-color: var(--ink); }
     <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     <div class="menu" id="menu">
       <a class="press" href="portfolio.html">Portfolio</a>
+      <a class="press" href="chevy-fleet.html" aria-current="page">Case Study</a>
       <a class="press" href="index.html#kit">Kit</a>
       <a class="press" href="index.html#about">About</a>
       <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
