@@ -247,6 +247,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .proof > div + div { border-left: 1px solid var(--line); padding-left: clamp(14px, 2vw, 28px); }
 .proof .label { letter-spacing: 0.08em; }
 .proof dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .84; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
+@media (min-width: 861px) and (max-width: 1100px) { .proof { grid-template-columns: max-content repeat(2, minmax(0, 1fr)); } } /* keeps the longer first label on one line */
 @media (max-width: 560px) {
   .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
@@ -518,7 +519,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       <div class="split-spacer" aria-hidden="true"></div>
       <div>
         <dl class="proof">
-          <div><dt class="label">Pieces</dt><dd>62</dd></div>
+          <div><dt class="label">Content pieces delivered</dt><dd>62</dd></div>
           <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
           <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
         </dl>
