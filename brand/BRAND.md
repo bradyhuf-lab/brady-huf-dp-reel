@@ -75,6 +75,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | Case study hero title ("Chevy Fleet") | Display 900 | Fitted to the full width: `21.2vw`; `38vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
 | Case study hero subtitle ("GM case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
 | Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
+| Homepage case study block | Display 900 | Sized from the column so "GM / Chevy Fleet" runs its full width (`15.7cqw`). "Case Study" and the stats `11cqw`; phones `23.7cqw` and `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
 | Footer name | Display 900 | `clamp(2.4rem, 7vw, 6.6rem)` | `.84` | `-0.015em` |

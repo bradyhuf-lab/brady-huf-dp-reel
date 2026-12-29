@@ -199,8 +199,13 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 }
 
 /* Case study: GM / Chevy Fleet band */
-.fleet-note .band-head h2 { font-size: clamp(3.4rem, 7.6vw, 7.8rem); line-height: .84; letter-spacing: -0.014em; }
-.fleet-title-link { display: grid; gap: clamp(10px, 1.1vw, 16px); width: fit-content; max-width: 100%; color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
+/* Case study block: type is sized from the column (cqw), so both title lines run its full width. The .031em pulls the letters flush with the text below. */
+.fleet-lock { container-type: inline-size; }
+.fleet-title-link h2, .fleet-name { margin: 0 0 0 -.031em; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.014em; white-space: nowrap; color: var(--fg); }
+.fleet-title-link h2 { font-size: min(23.7cqw, 8rem); }
+.fleet-name { font-size: min(15.7cqw, 5.3rem); }
+.fleet-name span { font-size: .8em; line-height: 0; vertical-align: .2em; } /* the slash hangs below the line by default; this sits it level with the capitals */
+.fleet-title-link { display: grid; gap: 14px; width: fit-content; max-width: 100%; margin-bottom: 28px; color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
 .fleet-title-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 8px; }
 @media (hover: hover) { .fleet-title-link:hover { opacity: .72; } }
 .fleet-title-link:active { opacity: .82; }
@@ -241,7 +246,8 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 32px); margin: 0 0 clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: clamp(20px, 2.4vw, 32px); }
 .proof > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; min-width: 0; }
 .proof > div + div { border-left: 1px solid var(--line); padding-left: clamp(14px, 2vw, 28px); }
-.proof dd { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .84; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
+.proof .label { font-size: clamp(1rem, 4.9vw, 1.1875rem); line-height: 1.25; color: var(--fg); }
+.proof dd { margin: 0 0 0 -.031em; font-family: var(--display); font-weight: 900; font-size: 5.5rem; line-height: .84; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
 @media (min-width: 861px) and (max-width: 1100px) { .proof { grid-template-columns: max-content repeat(2, minmax(0, 1fr)); } } /* keeps the longer first label on one line */
 @media (max-width: 560px) {
   .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -318,15 +324,20 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .work-band .cta-row { grid-area: 1 / 1; margin: 0 0 clamp(28px, 3.2vw, 48px); text-align: right; }
 
   /* Case study: one frame from the shoot carries the title, the numbers and the link together. */
-  .fleet-note { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(48vw, 92svh); padding-block: 140px clamp(40px, 4vw, 72px); overflow: hidden; }
-  .fleet-bg { display: block; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
-  .fleet-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.74) 34%, rgba(10,10,10,.12) 66%, rgba(10,10,10,0) 100%); }
-  .fleet-note .band-head { margin-bottom: clamp(20px, 2.2vw, 36px); }
-  .fleet-note .band-head h2 { font-size: clamp(5rem, 11.5vw, 13rem); line-height: .8; margin-left: -0.02em; color: var(--fg); -webkit-text-stroke: 0; }
-  .fleet-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-top: clamp(20px, 2vw, 32px); }
-  .proof { display: flex; gap: clamp(24px, 3.4vw, 56px); margin: 0; padding: 0; border: 0; }
-  .proof > div + div { padding-left: clamp(24px, 3.4vw, 56px); border-color: rgba(244, 241, 234, .3); }
-  .proof .label { color: var(--fg); }
+  /* --ground is where the tires meet the dirt. The photo is placed so that line lands there, and the type starts below it at every width. */
+  .fleet-note { --u: min(1vw, 16px); --ground: max(20 * var(--u), 14vw); position: relative; isolation: isolate; overflow: hidden; padding-block: calc(var(--ground) + 2.4 * var(--u)) calc(3.4 * var(--u)); }
+  .fleet-bg { display: block; position: absolute; left: 0; top: calc(var(--ground) - 37.9vw); z-index: -2; width: 100%; height: auto; }
+  .fleet-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(10,10,10,0) calc(var(--ground) - 5vw), rgba(10,10,10,.5) calc(var(--ground) + 3vw), rgba(10,10,10,.72) calc(var(--ground) + 16vw), var(--ink) calc(var(--ground) + 28.5vw)); }
+  .fleet-lock { position: relative; }
+  .fleet-title-link { gap: 1.9cqw; margin-bottom: 3.2cqw; }
+  .fleet-title-link h2 { font-size: 11cqw; }
+  .fleet-name { font-size: 15.7cqw; }
+  .proof { grid-template-columns: 1.3fr 1.1fr auto; gap: 0; margin: 0; padding: 0; border: 0; }
+  .proof > div { flex-direction: row-reverse; align-items: center; gap: 1.5cqw; }
+  .proof > div + div { padding-left: 3cqw; border-color: rgba(244, 241, 234, .3); }
+  .proof dd { font-size: 11cqw; line-height: .82; }
+  .proof .label { width: min-content; min-width: 7.2em; font-size: clamp(1rem, 1.9cqw, 1.75rem); line-height: 1.2; }
+  .fleet-lock .case-link { position: absolute; right: 0; top: calc(4.5cqw - 28px); }
   .case-link { flex: none; min-height: 56px; padding: 0 28px; border: 1px solid var(--fg); border-radius: 28px; background: var(--fg); color: var(--ink); }
 
   /* About: the heading fills the text column and runs up to the portrait, so the two read as one picture. */
@@ -340,11 +351,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .foot { flex-direction: column; align-items: flex-end; gap: 0; padding: 0; border: 0; }
   .foot > span { order: 1; }
   .foot > * { min-height: 32px; }
-}
-@media (min-width: 701px) and (max-width: 859px) and (min-height: 500px) { /* tablets: taller, so the title clears the trucks */
-  .fleet-note { min-height: 600px; }
-  .proof { gap: 16px; }
-  .proof > div + div { padding-left: 16px; }
 }
 @media (min-width: 1001px) and (min-height: 500px) {
   /* Kit: four across. Names and notes line up between columns. */
@@ -406,7 +412,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .hero { height: 76svh; min-height: 500px; }
   .band { padding-block: 44px; }
   .band-head { gap: 8px; margin-bottom: 20px; }
-  .band-head h2, .fleet-note .band-head h2 { font-size: clamp(3rem, 14vw, 4.4rem); line-height: .86; }
+  .band-head h2 { font-size: clamp(3rem, 14vw, 4.4rem); line-height: .86; }
   .kit { padding-top: 64px; }
   .words { padding-block: 28px; }
   .q-progress { margin-bottom: 16px; }
@@ -419,7 +425,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .about-text > p { line-height: 1.48; }
   .proof { padding-block: 14px; gap: 12px 16px; margin-bottom: 10px; }
   .proof > div:first-child { padding-bottom: 12px; }
-  .proof dd { font-size: 2.25rem; }
   .cta-row { margin-top: 20px; }
   footer { padding-top: 36px; }
   .big-mail { font-size: clamp(2rem, 13vw, 3.4rem); margin: 8px 0 24px; }
@@ -443,7 +448,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   :root { --ink: #000; --ink-2: #000; --ink-3: #111; --fg: #fff; --muted: #d4d0c7; --paper: #fff; --paper-label: #222; --paper-line: rgba(0, 0, 0, .55); --line: rgba(255, 255, 255, .6); --glass: #000; --glass-edge: #fff; }
   .top::before { border-bottom: 1px solid var(--fg); }
   .top::after { border-bottom: 1px solid var(--ink); }
-  .band-head h2, .fleet-note h2 { color: var(--fg); -webkit-text-stroke: 0; }
+  .band-head h2 { color: var(--fg); -webkit-text-stroke: 0; }
   .surface-paper .band-head h2 { color: var(--ink); }
   .vw-btn[aria-disabled="true"] { color: #a8a49b; border-color: #a8a49b; }
 }
@@ -544,19 +549,18 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   <section class="band fleet-note surface-ink" aria-labelledby="fleet">
     <img class="fleet-bg" src="media/fleet-lineup-wide-1600.webp" srcset="media/fleet-lineup-wide-1600.webp 1600w, media/fleet-lineup-wide-2560.webp 2560w, media/fleet-lineup-wide-3200.webp 3200w" sizes="100vw" width="3200" height="2144" alt="" loading="lazy" decoding="async">
-    <div class="band-head wrap">
-      <a class="fleet-title-link" href="chevy-fleet.html" aria-label="GM / Chevy Fleet case study">
-        <h2 id="fleet">Chevy Fleet</h2>
+    <div class="wrap"><div class="fleet-lock">
+      <a class="fleet-title-link" href="chevy-fleet.html">
+        <h2 id="fleet">Case Study</h2>
+        <p class="fleet-name">GM <span>/</span> Chevy Fleet</p>
       </a>
-    </div>
-    <div class="wrap fleet-row">
       <dl class="proof">
         <div><dt class="label">Content pieces delivered</dt><dd>62</dd></div>
         <div><dt class="label">Retouched stills</dt><dd>52</dd></div>
         <div><dt class="label">Motion cuts</dt><dd>10</dd></div>
       </dl>
       <a class="label case-link link press" href="chevy-fleet.html">View the case study →</a>
-    </div>
+    </div></div>
   </section>
 
   <section class="about wrap surface-paper" id="about" aria-labelledby="about-title">
