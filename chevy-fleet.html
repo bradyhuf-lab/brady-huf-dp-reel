@@ -149,7 +149,7 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (max-width: 700px) {
   :root { --band: 32px; }
   .hero { height: clamp(460px, 66svh, 580px); min-height: 460px; }
-  .wall { --panels: 1; } .panel:not(.center) { display: none; }
+  .wall { --panels: 1; } .panel:not(.phone) { display: none; }
   .hero h1 { font-size: min(var(--h1-phone, 34vw), 26svh); line-height: .82; }
   .hero h1 span { display: block; }
 }
@@ -440,9 +440,9 @@ footer :focus-visible { outline-color: var(--ink); }
 <main>
   <section class="hero" aria-label="Chevy Fleet case study">
     <div class="wall">
-      <div class="panel"><img src="media/photos/1200/fleet-welder.jpg" srcset="media/photos/800/fleet-welder.jpg 800w, media/photos/1200/fleet-welder.jpg 1200w, media/photos/1800/fleet-welder.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
-      <div class="panel center"><img src="media/photos/1200/fleet-05.jpg" srcset="media/photos/800/fleet-05.jpg 800w, media/photos/1200/fleet-05.jpg 1200w, media/photos/1800/fleet-05.jpg 1800w" sizes="max(34vw, 67svh)" alt="" fetchpriority="high"></div>
-      <div class="panel"><img src="media/photos/1200/fleet-04.jpg" srcset="media/photos/800/fleet-04.jpg 800w, media/photos/1200/fleet-04.jpg 1200w, media/photos/1800/fleet-04.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
+      <div class="panel phone"><img src="media/photos/1200/fleet-3340.jpg" srcset="media/photos/800/fleet-3340.jpg 800w, media/photos/1200/fleet-3340.jpg 1200w, media/photos/1800/fleet-3340.jpg 1800w" sizes="max(34vw, 67svh)" alt="" fetchpriority="high"></div>
+      <div class="panel"><img src="media/photos/1200/fleet-09.jpg" srcset="media/photos/800/fleet-09.jpg 800w, media/photos/1200/fleet-09.jpg 1200w, media/photos/1800/fleet-09.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
+      <div class="panel"><img src="media/photos/1200/fleet-2149.jpg" srcset="media/photos/800/fleet-2149.jpg 800w, media/photos/1200/fleet-2149.jpg 1200w, media/photos/1800/fleet-2149.jpg 1800w" sizes="max(34vw, 67svh)" alt=""></div>
     </div>
     <div class="hero-text wrap">
       <p class="label">Case study · GM / Chevy Fleet</p>
@@ -552,15 +552,16 @@ footer :focus-visible { outline-color: var(--ink); }
   // Frames are 2:3 unless size says otherwise.
   // group sets the chapter. A line can go anywhere in the list; a new group name adds its own chapter and jump link.
   const PHOTOS = [
-    // Five-group fixed round-robin, then evenly spaced remaining stills.
-    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Chevy Silverado · Job Sites" },
+    // Four featured stills first, then a mix that keeps neighbours from different groups.
+    { file: "fleet-3340.jpg", alt: "Driver in a safety vest using the dash touchscreen, hard hat on the console", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Chevy Silverado · Job Sites" },
+    { file: "fleet-2149.jpg", alt: "GMC Sierra HD towing an orange trailer under a quarry conveyor", group: "GMC Sierra HD · Quarry" },
     { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls", group: "Chevy Silverado · Quarry" },
+    { file: "fleet-07.jpg", alt: "Man stepping out of a white pickup on a gravel job site", group: "Chevy Silverado · Job Sites" },
     { file: "fleet-1613.jpg", alt: "Worker seated between the open rear doors of a white cargo van, looking down at a laptop", size: [1200, 1577], group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-3237.jpg", alt: "Dark blue Silverado HD parked on gravel in a quarry", group: "Chevy Silverado HD · Quarry" },
     { file: "fleet-12.jpg", alt: "Woman on a laptop on a tailgate next to lumber stacks and framing", size: [1200, 1530], group: "Chevy Silverado · Job Sites" },
     { file: "fleet-2260.jpg", alt: "GMC Sierra HD parked below a conveyor and gravel pile", group: "GMC Sierra HD · Quarry" },
-    { file: "fleet-1645.jpg", alt: "Looking into the empty cargo bay of a white van, with shelving on both sides", group: "Chevy Express + GMC Savana · On Location" },
-    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind", group: "Chevy Silverado · Job Sites" },
     { file: "fleet-2958.jpg", alt: "Four Chevy and GMC pickups lined up across a quarry floor", group: "Chevy Silverado · Quarry" },
     { file: "fleet-1572.jpg", alt: "White Chevy Express parked outside a modern office building", size: [1200, 1604], group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-4772.jpg", alt: "Rear of a white Silverado with an orange telehandler raised behind it", group: "Chevy Silverado · Job Sites" },
@@ -574,14 +575,12 @@ footer :focus-visible { outline-color: var(--ink); }
     { file: "fleet-3281.jpg", alt: "White Silverado parked in a quarry, worker standing beside it", group: "Chevy Silverado · Quarry" },
     { file: "fleet-1559.jpg", alt: "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck", group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-4326.jpg", alt: "Hands plugging a power cord into a truck bed outlet", group: "Chevy Silverado · Job Sites" },
-    { file: "fleet-3340.jpg", alt: "Driver in a safety vest using the dash touchscreen, hard hat on the console", group: "Chevy Silverado · Quarry" },
     { file: "fleet-1689.jpg", alt: "White GMC Savana with roof ladders on a country road at dusk", group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-3549.jpg", alt: "Worker in a hard hat using a laptop on a lowered tailgate", group: "Chevy Silverado HD · Quarry" },
     { file: "fleet-4497.jpg", alt: "Builder at a miter saw inside a framed garage, white Silverado behind", size: [1200, 1569], group: "Chevy Silverado · Job Sites" },
     { file: "fleet-2397.jpg", alt: "GMC Sierra HD in a quarry with a loader and conveyors behind", group: "GMC Sierra HD · Quarry" },
     { file: "fleet-4598.jpg", alt: "Woman with a tablet sitting in the open rear of a cargo van at a home build", group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-06.jpg", alt: "Woman working on a laptop on a tailgate beside a telehandler", group: "Chevy Silverado · Job Sites" },
-    { file: "fleet-2149.jpg", alt: "GMC Sierra HD towing an orange trailer under a quarry conveyor", group: "GMC Sierra HD · Quarry" },
     { file: "fleet-1635.jpg", alt: "White Chevy Express parked beside a modern building", group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-03.jpg", alt: "White Silverado with headlights on at dusk on a cleared lot", group: "Chevy Silverado · Job Sites" },
     { file: "fleet-08.jpg", alt: "Blue Silverado HD and white Silverado in a quarry", group: "Chevy Silverado · Quarry" },
@@ -589,7 +588,6 @@ footer :focus-visible { outline-color: var(--ink); }
     { file: "fleet-3248.jpg", alt: "Close-up of a dark blue Silverado HD rear wheel and fender", group: "Chevy Silverado HD · Quarry" },
     { file: "fleet-11.jpg", alt: "Close-up of a Silverado grille and headlight", group: "Chevy Silverado · Job Sites" },
     { file: "fleet-2073.jpg", alt: "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow", group: "GMC Sierra HD · Quarry" },
-    { file: "fleet-4044.jpg", alt: "Man in a denim jacket and cap on a phone call beside a Chevy Express van", group: "Chevy Express + GMC Savana · On Location" },
     { file: "fleet-17.jpg", alt: "Rear of a Silverado with a toolbox, beside a stack of sheathing", group: "Chevy Silverado · Job Sites" },
     { file: "fleet-3497.jpg", alt: "Worker in a hard hat and safety vest leaning on a white truck bed, seen from behind", group: "Chevy Silverado · Quarry" },
     { file: "fleet-1603.jpg", alt: "Worker sitting in the open rear of a white cargo van, working on a laptop", group: "Chevy Express + GMC Savana · On Location" },

@@ -330,7 +330,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   <section class="work wrap surface-ink-2" id="work" aria-label="Photo + video"></section>
   <section class="more-band surface-paper" aria-label="Chevy Fleet archive">
     <div class="more wrap">
-      <button type="button" class="label link press" id="all-stills"></button>
+      <button type="button" class="label link press" id="all-stills">All stills →</button>
       <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
     </div>
   </section>
@@ -376,60 +376,59 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   // THE WALL, in order. Reorder, add or remove lines here and the rows re-balance on their own.
   const WALL = [
-    still("welder", "Welder at night surrounded by sparks and smoke"),
+    still("3340", "Driver in a safety vest using the dash touchscreen, hard hat on the console"),
     clip("Content Expansion Reel", "", "0:29", "reel"),
-    still("05", "White Silverado parked below quarry walls"),
+    still("09", "Builder checking a phone at a sawhorse table, Silverado behind"),
     clip("Picnic", "Mitsubishi", "0:17", "picnic"),
+    still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
+
+    still("05", "White Silverado parked below quarry walls"),
+    clip("Chevy Silverado + Express · Framing Site", "Chevy Fleet", "0:29", "fleet-08"),
+    still("welder", "Welder at night surrounded by sparks and smoke"),
     still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"),
 
-    still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
-    clip("Chevy Silverado + Express · Framing Site", "Chevy Fleet", "0:29", "fleet-08"),
-    still("3340", "Driver in a safety vest using the dash touchscreen, hard hat on the console"),
-    still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
-
     clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"),
-    still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
-    still("07", "Man stepping out of a white pickup on a gravel job site"),
+    still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
+    still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
     clip("Chevy Express · Office Canopy", "Chevy Fleet", "0:15", "fleet-01"),
+    still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
+
+    still("07", "Man stepping out of a white pickup on a gravel job site"),
     still("4326", "Hands plugging a power cord into a truck bed outlet"),
-
-    still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
-    still("1645", "Looking into the empty cargo bay of a white van, with shelving on both sides"),
     clip("Fishing", "Mitsubishi", "0:15", "fishing"),
-    still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
+    still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
 
-    still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
     clip("Chevy + GMC Fleet · Quarry", "Chevy Fleet", "0:29", "fleet-10"),
-    still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
-    still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
+    still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
+    still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
     clip("Chevy Silverado + Silverado HD · Framing Site", "Chevy Fleet", "0:15", "fleet-09"),
 
-    still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
+    still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
     clip("Prom", "Mitsubishi", "0:17", "prom"),
-    still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
-    still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
+    still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
+    still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
 
     clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:27", "fleet-05"),
-    still("4044", "Man in a denim jacket and cap on a phone call beside a Chevy Express van"),
+    still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
+    still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
     still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"),
     clip("Chevy Silverado HD · Quarry", "Chevy Fleet", "0:21", "fleet-07"),
-    still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
 
+    still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
     still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"),
     clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:23", "fleet-03"),
+
     still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"),
     still("03", "White Silverado with headlights on at dusk on a cleared lot"),
   ];
   // Alternate angles that would crowd the wall. Swiping past its last photo carries on into these.
   const MORE_STILLS = [
-    still("09", "Builder checking a phone at a sawhorse table, Silverado behind"),
     still("08", "Blue Silverado HD and white Silverado in a quarry"),
     still("2958", "Four Chevy and GMC pickups lined up across a quarry floor"),
     still("3281", "White Silverado parked in a quarry, worker standing beside it"),
     still("3497", "Worker in a hard hat and safety vest leaning on a white truck bed, seen from behind"),
     still("3248", "Close-up of a dark blue Silverado HD rear wheel and fender"),
     still("2397", "GMC Sierra HD in a quarry with a loader and conveyors behind"),
-    still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
     still("11", "Close-up of a Silverado grille and headlight"),
     still("16", "White Silverado parked at a new home construction site", [1200, 1580]),
     still("12", "Woman on a laptop on a tailgate next to lumber stacks and framing", [1200, 1530]),
@@ -442,14 +441,15 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   ];
   const PHOTOS = [...WALL.filter((m) => m.file), ...MORE_STILLS];
   const STILL_ORDER = [
-    "07",
+    "3340",
+    "09",
+    "2149",
     "05",
+    "07",
     "1613",
     "3237",
     "12",
     "2260",
-    "1645",
-    "09",
     "2958",
     "1572",
     "4772",
@@ -463,14 +463,12 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     "3281",
     "1559",
     "4326",
-    "3340",
     "1689",
     "3549",
     "4497",
     "2397",
     "4598",
     "06",
-    "2149",
     "1635",
     "03",
     "08",
@@ -478,7 +476,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     "3248",
     "11",
     "2073",
-    "4044",
     "17",
     "3497",
     "1603",
@@ -1015,7 +1012,6 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     },
   });
   const allStills = document.getElementById("all-stills");
-  allStills.textContent = `All ${PHOTOS.length} Chevy Fleet stills →`;
   allStills.addEventListener("click", () => viewer.photo(0, allStills));
 
   // Header turns from ink to paper while a bone section is behind it.

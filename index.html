@@ -260,21 +260,19 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 .on-set-body p { margin: 0; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.58; letter-spacing: -0.005em; max-width: 54ch; text-wrap: pretty; }
 @media (max-width: 860px) { .split-spacer { display: none; } }
 
-/* Kit: compact hairline 2×2 grid on desktop, tight stacked list on mobile. */
+/* Kit: three compact hairline columns on desktop, tight stacked list on mobile. */
 .kit { padding-block: 72px clamp(28px, 3vw, 40px); }
 .kit .band-head { gap: 6px; margin-bottom: clamp(16px, 1.8vw, 24px); }
 .kit .band-head h2 { font-size: clamp(3rem, 5.4vw, 5.2rem); line-height: .86; }
-.kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
-.kit-item { display: grid; align-content: start; gap: 5px; min-width: 0; padding-block: clamp(12px, 1.4vw, 18px); border-top: 1px solid var(--line); }
-.kit-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+.kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
+.kit-item { display: grid; align-content: start; gap: 5px; min-width: 0; padding-block: clamp(12px, 1.4vw, 18px); border-block: 1px solid var(--line); }
 .kit-item .label { margin: 0; }
 .kit-item h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 2.3vw, 2.25rem); line-height: .96; letter-spacing: -0.012em; text-wrap: balance; }
 .kit-line { margin: 0; font-size: 0.9375rem; line-height: 1.42; letter-spacing: -0.004em; text-wrap: balance; }
 @media (max-width: 700px) {
   .kit-grid { grid-template-columns: minmax(0, 1fr); }
   .kit-item { padding-block: 10px; gap: 4px; }
-  .kit-item:nth-last-child(-n+2) { border-bottom: 0; }
-  .kit-item:last-child { border-bottom: 1px solid var(--line); }
+  .kit-item:not(:last-child) { border-bottom: 0; }
 }
 
 /* Kind words: one quote at a time. The progress bar is the timer. */
@@ -476,11 +474,11 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       <h2 id="portfolio">Portfolio</h2>
     </div>
     <div class="hl-row wrap">
-      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="0" aria-label="View photo: Welder at night surrounded by sparks and smoke"><img src="media/photos/800/fleet-welder.jpg" srcset="media/photos/800/fleet-welder.jpg 800w, media/photos/1200/fleet-welder.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
+      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="0" aria-label="View photo: Driver in a safety vest using the dash touchscreen, hard hat on the console"><img src="media/photos/800/fleet-3340.jpg" srcset="media/photos/800/fleet-3340.jpg 800w, media/photos/1200/fleet-3340.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
       <button type="button" class="hl tile-press" style="--r:.5625" data-clip="picnic" aria-label="Play Picnic, Mitsubishi, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:17</span></button>
-      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="1" aria-label="View photo: White Silverado parked below quarry walls"><img src="media/photos/800/fleet-05.jpg" srcset="media/photos/800/fleet-05.jpg 800w, media/photos/1200/fleet-05.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
+      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="1" aria-label="View photo: Builder checking a phone at a sawhorse table, Silverado behind"><img src="media/photos/800/fleet-09.jpg" srcset="media/photos/800/fleet-09.jpg 800w, media/photos/1200/fleet-09.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
       <button type="button" class="hl tile-press" style="--r:.5625" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site, Chevy Fleet, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:29</span></button>
-      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="2" aria-label="View photo: Worker in a hard hat on a phone call, leaning on a truck bed"><img src="media/photos/800/fleet-04.jpg" srcset="media/photos/800/fleet-04.jpg 800w, media/photos/1200/fleet-04.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
+      <button type="button" class="hl tile-press" style="--r:.6667" data-photo="2" aria-label="View photo: GMC Sierra HD towing an orange trailer under a quarry conveyor"><img src="media/photos/800/fleet-2149.jpg" srcset="media/photos/800/fleet-2149.jpg 800w, media/photos/1200/fleet-2149.jpg 1200w" sizes="(max-width: 700px) 50vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
       <button type="button" class="hl tile-press" style="--r:.5625" data-clip="farmers" aria-label="Play Farmers Market, Mitsubishi, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:14</span></button>
     </div>
     <div class="cta-row wrap"><a class="cta press" href="portfolio.html">View the full portfolio →</a></div>
@@ -503,12 +501,8 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       </article>
       <article class="kit-item">
         <p class="label">Audio</p>
-        <h3>DJI Mic 3</h3>
-        <p class="kit-line">32-bit float · timecode</p>
-      </article>
-      <article class="kit-item">
-        <p class="label">Audio</p>
-        <h3>Shotgun Mic Setup</h3>
+        <h3>DJI Mic 3 + Shotgun Mic</h3>
+        <p class="kit-line">Wireless lav kit: 32-bit float · timecode<br>Shotgun boom kit</p>
       </article>
     </div>
   </section>
@@ -588,9 +582,9 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 
   // Homepage highlight stills. Order matches data-photo in the Portfolio section.
   const PHOTOS = [
-    { file: "fleet-welder.jpg", alt: "Welder at night surrounded by sparks and smoke" },
-    { file: "fleet-05.jpg", alt: "White Silverado parked below quarry walls" },
-    { file: "fleet-04.jpg", alt: "Worker in a hard hat on a phone call, leaning on a truck bed" },
+    { file: "fleet-3340.jpg", alt: "Driver in a safety vest using the dash touchscreen, hard hat on the console" },
+    { file: "fleet-09.jpg", alt: "Builder checking a phone at a sawhorse table, Silverado behind" },
+    { file: "fleet-2149.jpg", alt: "GMC Sierra HD towing an orange trailer under a quarry conveyor" },
   ];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = (n) => String(n).padStart(2, "0");
