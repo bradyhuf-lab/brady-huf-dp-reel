@@ -231,6 +231,7 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 
 .hero { --h1: 8.7vw; --h1-phone: 22.6vw; }
 
+.top .menu a.mail { display: none; } /* only in the phone sheet */
 /* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
 .menu { display: contents; }
 .menu-btn { display: none; }
@@ -247,7 +248,10 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
   }
   .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
   .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+  .top .menu a.mail { display: inline-flex; border-bottom: 0; font-family: var(--mono); font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
+  .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
 }
+@media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
 
 /* These titles have a label above them, so they stop lower to keep it clear of the header. */
 #fleet { scroll-margin-top: 32px; }
@@ -396,14 +400,14 @@ footer { overflow-x: clip; padding-block: 0 max(16px, env(safe-area-inset-bottom
 <body>
 
 <header class="top wrap">
-  <span class="brand">Brady Huf</span>
+  <a class="brand press" href="index.html" aria-label="Brady Huf, home">Brady Huf</a>
   <nav aria-label="Main">
     <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     <div class="menu" id="menu">
-      <a class="press" href="#mitsu">Mitsubishi</a>
-      <a class="press" href="#fleet">Chevy Fleet</a>
+      <a class="press" href="portfolio.html">Portfolio</a>
       <a class="press" href="#kit">Kit</a>
       <a class="press" href="#about">About</a>
+      <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
     </div>
     <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   </nav>

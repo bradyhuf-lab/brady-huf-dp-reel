@@ -246,7 +246,29 @@ footer :focus-visible { outline-color: var(--ink); }
 
 .hero { --h1: 21.2vw; --h1-phone: 38vw; }
 @media (min-width: 701px) { .wall { --panels: 3; } }
-@media (max-width: 380px) { .top .mail { display: none; } }
+.top .menu a.mail { display: none; } /* only in the phone sheet */
+/* Section links: inline on wide screens, a full-screen sheet behind a two-line button on phones. */
+.menu { display: contents; }
+.menu-btn { display: none; }
+@media (max-width: 700px) {
+  .top .brand, .top .mail, .menu-btn { position: relative; z-index: 1; }
+  .menu-btn { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+  .menu-btn i { width: 22px; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
+  .menu-open .menu-btn i:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .menu {
+    position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) var(--gutter) 32px; background: var(--ink); pointer-events: auto;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s;
+  }
+  .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+  .top .menu a { flex: none; padding-block: 16px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+  .top .menu a.mail { display: inline-flex; border-bottom: 0; font-family: var(--mono); font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
+  .menu-open nav > .mail { visibility: hidden; } /* the sheet has its own */
+}
+@media (max-width: 350px) { .top nav > a.mail { display: none; } } /* the address is also in the menu and footer */
+.top.menu-open { color: var(--fg); } /* the sheet is ink even when the header is over the paper footer */
+.top.menu-open :focus-visible { outline-color: currentColor; }
 
 /* Shoot numbers */
 .stats { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1fr); padding-block: clamp(56px, 7vw, 112px) clamp(72px, 9vw, 144px); margin: 0; }
@@ -349,7 +371,13 @@ footer :focus-visible { outline-color: var(--ink); }
 <header class="top wrap">
   <a class="brand press" href="./">Brady Huf</a>
   <nav aria-label="Main">
-    <a class="press" href="./">← Reel</a>
+    <button class="menu-btn press" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <a class="press" href="portfolio.html">Portfolio</a>
+      <a class="press" href="index.html#kit">Kit</a>
+      <a class="press" href="index.html#about">About</a>
+      <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
+    </div>
     <a class="mail press" href="mailto:brady@huf.media">brady@huf.media</a>
   </nav>
 </header>
@@ -1145,6 +1173,21 @@ footer :focus-visible { outline-color: var(--ink); }
   addEventListener("scroll", paintHeader, { passive: true });
   addEventListener("resize", paintHeader);
   paintHeader();
+  // Phone menu: the page behind is inert and locked while the sheet is open.
+  const header = top_, menuBtn = document.querySelector(".menu-btn");
+  function setMenu(open) {
+    if (open === header.classList.contains("menu-open")) return;
+    header.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    document.querySelectorAll("body > :is(main, footer)").forEach((el) => { el.inert = open; });
+  }
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
   // iOS Safari only applies :active on touch-down when a touchstart listener exists.
   document.addEventListener("touchstart", () => {}, { passive: true });
 </script>
