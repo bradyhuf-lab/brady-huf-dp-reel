@@ -20,7 +20,7 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
 - **About section (homepage, `#about`):** heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
-- **Proof on the site:** the Chevy Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
+- **Proof on the site:** the GM Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
 - Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
 
 ### Wordmark
@@ -72,10 +72,10 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
 | Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
-| Case study hero title ("Chevy Fleet") | Display 900 | Fitted to the full width: `21.2vw`; `38vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
-| Case study hero subtitle ("GM case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
-| Section title ("Mitsubishi", "Chevy Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
-| Homepage case study block | Display 900 | Sized from the column so "GM / Chevy Fleet" runs its full width (`15.7cqw`). "Case Study" and the stats `11cqw`; phones `23.7cqw` and `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
+| Case study hero title ("GM Fleet") | Display 900 | Fitted to the full width: `27.8vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
+| Case study hero subtitle ("Case study") | Display 800 | `clamp(1.75rem, 3.4vw, 4.5rem)`; `8.6vw` on phones | `.95` | `0` |
+| Section title ("Mitsubishi", "GM Fleet") | Display 800, **outlined**: transparent fill, `1.5px` Bone stroke | `clamp(4rem, 15vw, 17rem)` | `.8` | `0` (outlines must not touch) |
+| Homepage case study block | Display 900 | "Case Study" over "GM Fleet", both the same width: `16.6cqw` / `20.75cqw` across 70% of the column, stats `9cqw` and the link stacked beside them. Phones: full width, `23.7cqw` / `29.6cqw`, stats `5.5rem`. Type always starts below the trucks | `.82` | `-0.014em` |
 | Stat ("3,509") | Display 900, tabular figures | `clamp(6rem, 17vw, 17rem)` | `.78` | `-0.02em` |
 | Footer email | Display 900 | `clamp(2.4rem, 13.4vw, 17rem)` | `.84` | `-0.015em` |
 | Footer name | Display 900 | `clamp(2.4rem, 7vw, 6.6rem)` | `.84` | `-0.015em` |
@@ -129,7 +129,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Keyboard: `Esc` closes, `←` `→` move between stills.
 - Touch or drag: sideways for the next still, down to dismiss.
 
-### Adding Chevy Fleet work
+### Adding GM Fleet work
 - Everything goes in the `VIDEOS` and `PHOTOS` lists at the top of the script in `chevy-fleet.html`, one line per item. Add `size: [width, height]` only if a still isn't 2:3.
 - The Video section appears with the first clip. The "being added" note disappears at 52 stills and 10 videos. The case study states 62 pieces of content: 52 retouched stills and 10 motion cuts.
 - `index.html` has its own `PHOTOS` list for the homepage.
@@ -174,7 +174,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Display headings are UPPERCASE (set by CSS, so type them in normal case in the HTML).
 - Case-study copy is **first person**, plain and factual.
 - Testimonials: the quote word for word, then a 56px round monochrome portrait and **Name** (bold) with the role or company underneath. Never edit a client's words.
-- Client names are the section titles (`Mitsubishi`, `Chevy Fleet`). It is always **Chevy Fleet**.
+- Client names are the section titles (`Mitsubishi`, `GM Fleet`). It is always **GM Fleet**.
 - When describing the service, lead with the outcome (**more content from the same shoot**) and the low-friction part (**without bothering motion or stills**). Shadow shooting is the how, not the headline.
 
 ---
@@ -185,7 +185,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - Keep everything on Ink with Bone type.
 - Use the two fonts only, each in its role.
 - Lead with footage; let the heading carry the section and keep copy to a short paragraph.
-- Use only real, verified numbers: 3,509 photos shot, 52 retouched stills, 10 motion cuts, 62 pieces of content. "Up to 3× the finished assets" is the service promise, not a Chevy Fleet stat.
+- Use only real, verified numbers: 3,509 photos shot, 52 retouched stills, 10 motion cuts, 62 pieces of content. "Up to 3× the finished assets" is the service promise, not a GM Fleet stat.
 
 **Don't**
 - Add colors, accent tints or a light theme.
@@ -202,7 +202,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 | File | What it is |
 |---|---|
 | `index.html` | Live homepage (Content Expansion Shooter) |
-| `chevy-fleet.html` | Live Chevy Fleet case study, linked from the homepage |
+| `chevy-fleet.html` | Live GM Fleet case study, linked from the homepage |
 | `brand/BRAND.md` | This guide |
 | `brand/index.html` | Visual version of this guide (`noindex`) |
 | `media/` | Videos, posters, portrait, stills (`media/photos/<width>/`) |

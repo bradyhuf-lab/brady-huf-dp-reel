@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brady Huf · Content Expansion Shooter</title>
-<meta name="description" content="Brady Huf, photo + video. Content expansion shooter: more content from the same shoot. Mitsubishi video spots and Chevy Fleet photo + video.">
+<meta name="description" content="Brady Huf, photo + video. Content expansion shooter: more content from the same shoot. Mitsubishi video spots and GM Fleet photo + video.">
 <link rel="canonical" href="https://huf.media/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brady Huf">
@@ -198,13 +198,12 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .cta { width: 100%; }
 }
 
-/* Case study: GM / Chevy Fleet band */
+/* Case study: GM Fleet band */
 /* Case study block: type is sized from the column (cqw), so both title lines run its full width. The .031em pulls the letters flush with the text below. */
 .fleet-lock { container-type: inline-size; }
 .fleet-title-link h2, .fleet-name { margin: 0 0 0 -.031em; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.014em; white-space: nowrap; color: var(--fg); }
 .fleet-title-link h2 { font-size: min(23.7cqw, 8rem); }
-.fleet-name { font-size: min(15.7cqw, 5.3rem); }
-.fleet-name span { font-size: .8em; line-height: 0; vertical-align: .2em; } /* the slash hangs below the line by default; this sits it level with the capitals */
+.fleet-name { font-size: min(29.6cqw, 10rem); }
 .fleet-title-link { display: grid; gap: 14px; width: fit-content; max-width: 100%; margin-bottom: 28px; color: inherit; text-decoration: none; cursor: pointer; transition: opacity .2s; }
 .fleet-title-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 8px; }
 @media (hover: hover) { .fleet-title-link:hover { opacity: .72; } }
@@ -328,16 +327,17 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   .fleet-note { --u: min(1vw, 16px); --ground: max(20 * var(--u), 14vw); position: relative; isolation: isolate; overflow: hidden; padding-block: calc(var(--ground) + 2.4 * var(--u)) calc(3.4 * var(--u)); }
   .fleet-bg { display: block; position: absolute; left: 0; top: calc(var(--ground) - 37.9vw); z-index: -2; width: 100%; height: auto; }
   .fleet-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(10,10,10,0) calc(var(--ground) - 5vw), rgba(10,10,10,.5) calc(var(--ground) + 3vw), rgba(10,10,10,.72) calc(var(--ground) + 16vw), var(--ink) calc(var(--ground) + 28.5vw)); }
-  .fleet-lock { position: relative; }
-  .fleet-title-link { gap: 1.9cqw; margin-bottom: 3.2cqw; }
-  .fleet-title-link h2 { font-size: 11cqw; }
-  .fleet-name { font-size: 15.7cqw; }
-  .proof { grid-template-columns: 1.3fr 1.1fr auto; gap: 0; margin: 0; padding: 0; border: 0; }
+  /* Title block on the left, numbers and link stacked to the same height on the right. */
+  .fleet-lock { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 26.5fr); grid-template-rows: 1fr auto; column-gap: 3.5%; }
+  .fleet-title-link { grid-row: 1 / 3; gap: 2.2cqw; margin: 0; }
+  .fleet-title-link h2 { font-size: 16.6cqw; }
+  .fleet-name { font-size: 20.75cqw; }
+  .proof { display: flex; flex-direction: column; justify-content: space-between; gap: 0; margin: 0 0 2.3cqw; padding: 0; border: 0; }
   .proof > div { flex-direction: row-reverse; align-items: center; gap: 1.5cqw; }
-  .proof > div + div { padding-left: 3cqw; border-color: rgba(244, 241, 234, .3); }
-  .proof dd { font-size: 11cqw; line-height: .82; }
-  .proof .label { width: min-content; min-width: 7.2em; font-size: clamp(1rem, 1.9cqw, 1.75rem); line-height: 1.2; }
-  .fleet-lock .case-link { position: absolute; right: 0; top: calc(4.5cqw - 28px); }
+  .proof > div + div { padding: 0; border: 0; }
+  .proof dd { font-size: 9cqw; line-height: .82; min-width: .98em; }
+  .proof .label { font-size: clamp(1rem, 1.9cqw, 1.75rem); line-height: 1.2; }
+  .fleet-lock .case-link { justify-content: center; min-height: clamp(44px, 4.1cqw, 60px); padding: 0 12px; font-size: clamp(.9375rem, 1.4cqw, 1.25rem); white-space: nowrap; }
   .case-link { flex: none; min-height: 56px; padding: 0 28px; border: 1px solid var(--fg); border-radius: 28px; background: var(--fg); color: var(--ink); }
 
   /* About: the heading fills the text column and runs up to the portrait, so the two read as one picture. */
@@ -515,7 +515,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
       <button type="button" class="hl tile-press" style="--r:.6667" data-photo="0" aria-label="View photo: Driver in a safety vest using the dash touchscreen, hard hat on the console"><img src="media/photos/800/fleet-3340.jpg" srcset="media/photos/800/fleet-3340.jpg 800w, media/photos/1200/fleet-3340.jpg 1200w" sizes="(max-width: 700px) 55vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
       <button type="button" class="hl tile-press" style="--r:.5625" data-clip="picnic" aria-label="Play Picnic, Mitsubishi, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:17</span></button>
       <button type="button" class="hl tile-press" style="--r:.6667" data-photo="1" aria-label="View photo: Builder checking a phone at a sawhorse table, Silverado behind"><img src="media/photos/800/fleet-09.jpg" srcset="media/photos/800/fleet-09.jpg 800w, media/photos/1200/fleet-09.jpg 1200w" sizes="(max-width: 700px) 55vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
-      <button type="button" class="hl tile-press" style="--r:.5625" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site, Chevy Fleet, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:29</span></button>
+      <button type="button" class="hl tile-press" style="--r:.5625" data-clip="fleet08" aria-label="Play Chevy Silverado + Express · Framing Site, GM Fleet, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:29</span></button>
       <button type="button" class="hl tile-press" style="--r:.6667" data-photo="2" aria-label="View photo: GMC Sierra HD towing an orange trailer under a quarry conveyor"><img src="media/photos/800/fleet-2149.jpg" srcset="media/photos/800/fleet-2149.jpg 800w, media/photos/1200/fleet-2149.jpg 1200w" sizes="(max-width: 700px) 55vw, 18vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"></button>
       <button type="button" class="hl tile-press" style="--r:.5625" data-clip="farmers" aria-label="Play Farmers Market, Mitsubishi, with sound"><span class="mark"><svg viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg>0:14</span></button>
     </div>
@@ -551,7 +551,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     <div class="wrap"><div class="fleet-lock">
       <a class="fleet-title-link" href="chevy-fleet.html">
         <h2 id="fleet">Case Study</h2>
-        <p class="fleet-name">GM <span>/</span> Chevy Fleet</p>
+        <p class="fleet-name">GM Fleet</p>
       </a>
       <dl class="proof">
         <div><dt class="label">Content pieces delivered</dt><dd>62</dd></div>
@@ -582,7 +582,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   <div class="foot">
     <span class="label">© 2026 Brady Huf</span>
     <a class="label link press" href="portfolio.html">Full portfolio →</a>
-    <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
+    <a class="label link press" href="chevy-fleet.html">GM Fleet case study →</a>
   </div>
 </footer>
 
@@ -607,7 +607,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
   const CLIPS = {
     farmers: { title: "Farmers Market", client: "Mitsubishi", loop: "media/loop-farmers-market.mp4", full: "media/farmers-market.mp4", poster: "media/farmers-market.jpg" },
     picnic:  { title: "Picnic",         client: "Mitsubishi", loop: "media/loop-picnic.mp4",         full: "media/picnic.mp4",         poster: "media/picnic.jpg" },
-    fleet08: { title: "Chevy Silverado + Express · Framing Site", client: "Chevy Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
+    fleet08: { title: "Chevy Silverado + Express · Framing Site", client: "GM Fleet", loop: "media/loop-fleet-08.mp4", full: "media/fleet-08.mp4", poster: "media/fleet-08.jpg" },
   };
 
   // Homepage highlight stills. Order matches data-photo in the Portfolio section.

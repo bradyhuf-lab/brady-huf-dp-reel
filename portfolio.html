@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brady Huf · Portfolio</title>
-<meta name="description" content="Brady Huf, photo + video. Content expansion shooter. Mitsubishi video spots, a content expansion reel, and Chevy Fleet photo + video in one portfolio.">
+<meta name="description" content="Brady Huf, photo + video. Content expansion shooter. Mitsubishi video spots, a content expansion reel, and GM Fleet photo + video in one portfolio.">
 <link rel="canonical" href="https://huf.media/portfolio.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brady Huf">
@@ -333,10 +333,10 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     <h1>Portfolio</h1>
   </section>
   <section class="work surface-ink" id="work" aria-label="Photo + video"></section>
-  <section class="more-band surface-paper" aria-label="Chevy Fleet archive">
+  <section class="more-band surface-paper" aria-label="GM Fleet archive">
     <div class="more wrap">
       <button type="button" class="label link press" id="all-stills">All stills →</button>
-      <a class="label link press" href="chevy-fleet.html">Chevy Fleet case study →</a>
+      <a class="label link press" href="chevy-fleet.html">GM Fleet case study →</a>
     </div>
   </section>
 </main>
@@ -375,7 +375,7 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
 <script>
   // Each clip has a poster, a short muted loop for the page and the full export for playback with sound.
   const clip = (title, client, length, name) => ({ title, client, length, poster: `media/${name}.jpg`, loop: `media/loop-${name}.mp4`, full: `media/${name}.mp4` });
-  // Chevy Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
+  // GM Fleet stills, exported at 800/1200/1800/3200px wide. Frames are 2:3 unless `size` says otherwise.
   const still = (name, alt, size) => ({ file: `fleet-${name}.jpg`, alt, size });
 
   // THE WALL, in order. Reorder, add or remove lines here and the rows re-balance on their own.
@@ -387,14 +387,14 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     still("2149", "GMC Sierra HD towing an orange trailer under a quarry conveyor"),
 
     still("05", "White Silverado parked below quarry walls"),
-    clip("Chevy Silverado + Express · Framing Site", "Chevy Fleet", "0:29", "fleet-08"),
+    clip("Chevy Silverado + Express · Framing Site", "GM Fleet", "0:29", "fleet-08"),
     still("welder", "Welder at night surrounded by sparks and smoke"),
     still("04", "Worker in a hard hat on a phone call, leaning on a truck bed"),
 
     clip("Farmers Market", "Mitsubishi", "0:14", "farmers-market"),
     still("1689", "White GMC Savana with roof ladders on a country road at dusk"),
     still("2073", "Silver GMC Sierra HD kicking up dust in a quarry, orange trailer in tow"),
-    clip("Chevy Express · Office Canopy", "Chevy Fleet", "0:15", "fleet-01"),
+    clip("Chevy Express · Office Canopy", "GM Fleet", "0:15", "fleet-01"),
     still("3241", "Close-up of a dark blue Silverado HD grille and hood scoop"),
 
     still("07", "Man stepping out of a white pickup on a gravel job site"),
@@ -402,25 +402,25 @@ footer { background: var(--ink); color: var(--fg); overflow-x: clip; padding-blo
     clip("Fishing", "Mitsubishi", "0:15", "fishing"),
     still("2260", "GMC Sierra HD parked below a conveyor and gravel pile"),
 
-    clip("Chevy + GMC Fleet · Quarry", "Chevy Fleet", "0:29", "fleet-10"),
+    clip("Chevy + GMC Fleet · Quarry", "GM Fleet", "0:29", "fleet-10"),
     still("14", "Builder reviewing plans at a plywood table, Silverado behind"),
     still("3549", "Worker in a hard hat using a laptop on a lowered tailgate"),
-    clip("Chevy Silverado + Silverado HD · Framing Site", "Chevy Fleet", "0:15", "fleet-09"),
+    clip("Chevy Silverado + Silverado HD · Framing Site", "GM Fleet", "0:15", "fleet-09"),
 
     still("06", "Woman working on a laptop on a tailgate beside a telehandler"),
     clip("Prom", "Mitsubishi", "0:17", "prom"),
     still("2047", "Silver GMC Sierra HD towing an orange trailer past a quarry wall"),
     still("1603", "Worker sitting in the open rear of a white cargo van, working on a laptop"),
 
-    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:27", "fleet-05"),
+    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:27", "fleet-05"),
     still("4497", "Builder at a miter saw inside a framed garage, white Silverado behind", [1200, 1569]),
     still("3237", "Dark blue Silverado HD parked on gravel in a quarry"),
     still("17", "Rear of a Silverado with a toolbox, beside a stack of sheathing"),
-    clip("Chevy Silverado HD · Quarry", "Chevy Fleet", "0:21", "fleet-07"),
+    clip("Chevy Silverado HD · Quarry", "GM Fleet", "0:21", "fleet-07"),
 
     still("1677", "Rearview mirror and windshield camera, trees out of focus behind"),
     still("1559", "White Chevy Express with its rear doors open under a curved canopy, worker with a hand truck"),
-    clip("GMC Sierra HD · Quarry", "Chevy Fleet", "0:23", "fleet-03"),
+    clip("GMC Sierra HD · Quarry", "GM Fleet", "0:23", "fleet-03"),
 
     still("4598", "Woman with a tablet sitting in the open rear of a cargo van at a home build"),
     still("03", "White Silverado with headlights on at dusk on a cleared lot"),
