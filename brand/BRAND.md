@@ -93,7 +93,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 ## 4. Layout
 
 - **Edge to edge.** Content runs the full width with a side gutter of `clamp(16px, 3vw, 40px)` (never less than the phone's safe area).
-- **Portfolio wall:** hand-composed spreads that mix large, wide, tall and small tiles, never a uniform grid. Each photo has a focus point so crops keep faces and vehicles in view. The four favorite stills lead.
+- **Portfolio wall:** hand-composed spreads that mix large, wide, tall and small tiles, never a uniform grid. Video is never cropped: the wall is built on 9:16 cells, so every clip shows its whole frame and photos crop to fill around it. Each photo has a focus point so crops keep faces and vehicles in view. The four favorite stills lead.
 - **No gaps.** Photos and video cards in grids, strips and hero walls butt edge to edge and run the full screen width.
 - **Footage is square and flat:** no rounded corners, shadows or frames. The only gradient is the dark fade that keeps type readable over it.
 - **Hairlines** (`--line`, 1px) separate sections and stats. No boxes around text on the live pages.
