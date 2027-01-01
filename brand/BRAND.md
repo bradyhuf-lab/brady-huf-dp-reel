@@ -11,17 +11,17 @@ Visual version of this guide: `brand/index.html` (open it in a browser).
 | | |
 |---|---|
 | Name | **Brady Huf** |
-| Subtitle | **Content Expansion Shooter** |
+| Subtitle | **Content Creation** |
 | Contact | **brady@huf.media** |
 | Domain | **reel.huf.media** |
 
-### Positioning: Content Expansion Shooter
+### Positioning: Content Creation
 - **What it is:** an extra shooter on a production who gets a lot more content out of the same shoot, for social media and other uses.
 - **How it works:** shadow shooting behind the stills/photo team and the video/motion team.
 - **The promise:** more content from the shoot, without bothering motion or stills.
 - **About section (homepage, `#about`):** heading "About Brady", third-person copy beside the cutout portrait. The live copy is in `index.html`.
 - **Proof on the site:** the GM Fleet case study, and Autumn Spadaro's (Assistant Director) quote about anticipating the motion team and keeping the schedule.
-- Approved name (Dec 2026). Say "content expansion shooter" in running copy; capitalize it as a title (Content Expansion Shooter) in headings and pitches.
+- Approved tagline (Jan 2027). Say "content creation" in running copy ("I handled content creation"); capitalize it as a title (Content Creation) in headings and pitches.
 
 ### Wordmark
 - `BRADY HUF`, set in **Big Shoulders Display 900**, all caps, letter-spacing `0.015em`, line-height `1`.
@@ -71,7 +71,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | Element | Font / weight | Size | Line-height | Tracking |
 |---|---|---|---|---|
-| Homepage hero lockup ("Brady Huf" over "Content Expansion Shooter") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.3313em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
+| Homepage hero lockup ("Brady Huf" over "Content Creation") | Display 900 over Display 800 | Centered in the middle of the screen, 16px low to balance the nav. Name `12.3vw`; `20vw` on phones. Subtitle `.5272em` of the name, so both lines are the same width | `.78` / `.95` | `-0.012em` / `.05em` |
 | Case study hero title ("GM Fleet") | Display 900 | "GM Fleet" uses the custom straight-diagonal M ("Huf M"), here and on the homepage. Size type with `font-size` only, never stretch it. Fitted to the full width: `27.5vw`; `46vw` on two lines on phones | `.78` (`.87` phones) | `-0.012em` |
 | Case study hero subtitle ("Case study") and closing email | Display 800 / 900 | `clamp(2.5rem, 5vw, 7.5rem)`; `12vw` on phones | `.95` / `.84` | `0` / `-0.015em` |
 | Case study section titles and numbers ("Approach", "Video", "Stills", "3,509") | Display 900, **filled** | One size for all: `clamp(4.5rem, 10.4vw, 16rem)`; `16vw` on phones | `.8` | `-0.014em` (numbers `-0.02em`) |
@@ -137,7 +137,7 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 - `index.html` has its own `PHOTOS` list for the homepage.
 
 ### Share images
-- `og-reel.jpg` (homepage) and `og-chevy-fleet.jpg` (case study), 1200×630: five vertical frames side by side with no gaps, the giant Bone title along the bottom and the subtitle under it.
+- `og-content-creation.jpg` (homepage) and `og-chevy-fleet.jpg` (case study), 1200×630: five vertical frames side by side with no gaps, the giant Bone title along the bottom and the subtitle under it.
 
 ---
 
@@ -203,10 +203,10 @@ Fallbacks: `"Arial Narrow", Impact, sans-serif` (display) · `"Helvetica Neue", 
 
 | File | What it is |
 |---|---|
-| `index.html` | Live homepage (Content Expansion Shooter) |
+| `index.html` | Live homepage (Content Creation) |
 | `chevy-fleet.html` | Live GM Fleet case study, linked from the homepage |
 | `brand/BRAND.md` | This guide |
 | `brand/index.html` | Visual version of this guide (`noindex`) |
 | `media/` | Videos, posters, portrait, stills (`media/photos/<width>/`) |
-| `og-reel.jpg`, `og-chevy-fleet.jpg` | Share images |
+| `og-content-creation.jpg`, `og-chevy-fleet.jpg` | Share images |
 | `CNAME` | Custom domain: `reel.huf.media` |
